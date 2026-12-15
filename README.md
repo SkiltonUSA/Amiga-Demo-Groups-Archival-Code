@@ -8,7 +8,7 @@ In February 1990, the *Mystix1* source sent a greeting from Western Australia ac
 
 | Edition | Inside |
 | --- | --- |
-| [Original · 1990](original/Mystix1.asm) | The unmodified assembly listing. Its header credits Robert Nagajek and the scroll credits Roger Ramjet. Seven referenced files were missing. |
+| [Original · 1990](original/Mystix1.asm) | The unmodified assembly listing is credited to **Robert Nagajek**, aka **Roger Ramjet**. Seven referenced files were missing, including the original *Funky Cold Medina* riff, graphics and fonts. |
 | [Restored · 2026](restored/) | A PAL build with updated credits, Tarquin’s PARALAX artwork, replacement lettering and a four-channel player for the supplied *Funky Cold Medina* MOD. The original `alanta.mod` remains missing. |
 
 The video was captured in UAE at 1440 × 1080, 50 fps, with stereo audio. To run it yourself, extract the LHA and mount its `Mystix1-recovered` folder as a bootable drive in a PAL Amiga 500 emulator. Supply your own Kickstart 1.3 ROM. Left click to exit.

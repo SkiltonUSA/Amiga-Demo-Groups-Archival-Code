@@ -82,8 +82,8 @@ The seven missing referenced files are:
 - The program takes direct ownership of the classic Amiga custom chips and
   disables task switching while it runs. Test it in a PAL OCS/ECS emulator
   before trying it on modern or valuable hardware.
-- The original source header credits Robert Nagajek and its scroll credits
-  Roger Ramjet. This edition uses PARALAX in both titles and the import
+- Robert Nagajek, aka Roger Ramjet, wrote the original assembly.
+  This edition uses PARALAX in both titles and the import
   line. The final scroll reads `INTRO CODED BY ROGER RAMJET 90.   GRAPHICS BY TARQUIN`.
 
 ## Build
