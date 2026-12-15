@@ -1,0 +1,9 @@
+.DS_Store
+*.o
+/restored/Mystix1
+/tmp/
+*.rom
+*.adf
+*.hdf
+*.key
+.env*

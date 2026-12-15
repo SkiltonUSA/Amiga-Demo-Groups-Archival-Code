@@ -1,0 +1,8 @@
+original/Mystix1.asm -text
+*.command text eol=lf
+restored/S/startup-sequence text eol=lf
+*.mod binary
+*.mp4 binary
+*.lha binary
+*.bin binary
+*.png binary
