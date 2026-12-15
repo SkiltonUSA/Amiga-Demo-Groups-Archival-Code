@@ -1,0 +1,63 @@
+* { box-sizing: border-box }
+:root { color-scheme: dark; --rule: #2c3142; --dim: #aeb6cd; --ice: #a7c1ff }
+body {
+  margin: 0 auto; width: min(90%, 1216px); min-height: 100svh;
+  display: flex; flex-direction: column;
+  font: 16px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: radial-gradient(ellipse at 20% 44%, #151c38 0%, transparent 60%), #090b12;
+  color: #f6f7ff;
+}
+header, footer, figcaption, .brand, .downloads, dl div {
+  display: flex; align-items: center; justify-content: space-between;
+}
+header, footer { padding: 23px 0; font-size: 14px; gap: 20px }
+header { border-bottom: 1px solid var(--rule) }
+.brand, .kicker, figcaption, footer strong {
+  font: 600 12px/1.5 ui-monospace, Menlo, monospace;
+  text-transform: uppercase; letter-spacing: .1em;
+}
+.brand { gap: 15px }
+.stripes {
+  display: inline-block; width: 40px; height: 18px; transform: skew(-24deg); margin-left: 4px;
+  background: linear-gradient(90deg,#ff574b 20%,#ffa744 20% 40%,#ffe76f 40% 60%,#48dec8 60% 80%,#678cff 80%);
+}
+a { color: inherit; text-decoration: none; font-weight: 550 }
+a:hover { color: var(--ice); text-decoration: underline; text-underline-offset: 4px }
+:focus-visible { outline: 3px solid #ffcd6a; outline-offset: 5px }
+main {
+  display: grid; grid-template-columns: minmax(0, 1.85fr) minmax(330px,1fr);
+  align-items: center; gap: clamp(32px,5vw,84px); padding: 46px 0; flex: 1;
+}
+figure { grid-column: 1; grid-row: 1; margin: 0; align-self: center }
+video { display: block; background: black; width: 100%; height: auto; box-shadow: 0 0 0 1px #39415a, 0 24px 65px #0005 }
+figcaption { font-size: 11px; margin-top: 16px; color: var(--dim) }
+section { grid-column: 2; grid-row: 1 }
+.kicker { color: var(--ice); margin: 0 0 17px }
+h1 { font: italic 950 clamp(52px,5.8vw,78px)/1 Arial,sans-serif; letter-spacing: -.055em; margin: 0 }
+h1 span { display: block; font: 500 .54em/1.2 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; letter-spacing: -.045em; color: #c6ccdd; margin-top: 4px }
+.intro { color: #c0c8da; margin: 22px 0 }
+dl { font-size: 14px; margin: 0 0 26px; border-top: 1px solid var(--rule) }
+dl div { border-bottom: 1px solid var(--rule); padding: 9px 0 }
+dt,footer strong { color: var(--dim) }
+dd { margin: 0; font-weight: 550 }
+small { font: 11px ui-monospace,monospace; color: var(--ice) }
+.downloads { flex-direction: column; gap: 15px; font-size: 14px }
+.primary { width: 100%; display: flex; align-items: center; justify-content: space-between; font-weight: 700; font-size: 16px; padding: 12px 19px; color: #0b1020; background: var(--ice); border-radius: 5px }
+.primary span { font-size: 21px }
+.primary:hover { background: #c7daff; color: #0b1020; text-decoration: none }
+footer { border-top: 1px solid var(--rule); flex-wrap: wrap }
+footer strong { margin-right: auto }
+@media(max-width: 840px) {
+  body { max-width: 640px }
+  main { display: flex; flex-direction: column; align-items: stretch; gap: 20px; padding: 28px 0 }
+  section { display: contents }
+  .kicker { display: none }
+  h1 { order: -2; font-size: clamp(30px,7.8vw,48px) }
+  h1 span { display: inline; font-size: .75em }
+  figure { order: -1; width: 100% }
+  .intro,dl { margin: 0 }
+  header,footer { font-size: 13px; padding: 17px 0; gap: 10px }
+  footer { align-items: flex-start; flex-direction: column }
+  .brand,figcaption { font-size: 10px; letter-spacing: .045em }
+  .stripes { width: 28px; height: 14px }
+}
