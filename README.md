@@ -6,7 +6,7 @@
 
 [Download the MP4](https://skiltonusa.github.io/PARALAX-1990-Intro/paralax.mp4) · [Get the Amiga archive](https://skiltonusa.github.io/PARALAX-1990-Intro/PARALAX.lha)
 
-Dated 1990, the original PARALAX ASM was recovered in 2026. The source was in the process of being adapted for MYSTIX.
+Dated 1990, the original PARALAX ASM was recovered in 2026. The source was in the process of being adapted for MYSTIX. Although the code references MYSTIX, it is not proprietary to MYSTIX.
 
 | Edition | Inside |
 | --- | --- |
