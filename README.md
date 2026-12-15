@@ -1,8 +1,10 @@
 # PARALAX 1990 Intro
 
-[**Watch the three-minute intro**](https://skiltonusa.github.io/PARALAX-1990-Intro/) · [Download the MP4](https://skiltonusa.github.io/PARALAX-1990-Intro/paralax.mp4) · [Get the Amiga archive](https://skiltonusa.github.io/PARALAX-1990-Intro/PARALAX.lha)
+## [▶ Watch the PARALAX 1990 Intro video (3:00)](https://skiltonusa.github.io/PARALAX-1990-Intro/)
 
 [![Watch PARALAX on an emulated PAL Amiga 500. A sine scroller crosses the silver logo and its blue reflection passes behind it.](docs/paralax-1990.png)](https://skiltonusa.github.io/PARALAX-1990-Intro/)
+
+[Download the MP4](https://skiltonusa.github.io/PARALAX-1990-Intro/paralax.mp4) · [Get the Amiga archive](https://skiltonusa.github.io/PARALAX-1990-Intro/PARALAX.lha)
 
 In February 1990, the *Mystix1* source sent a greeting from Western Australia across a field of 96 stars. This archive preserves that 68000 source and a working PARALAX restoration.
 
