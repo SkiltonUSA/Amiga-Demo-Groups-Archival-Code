@@ -28,8 +28,10 @@ nav {
   align-self: center; display: flex; margin-top: 24px; padding: 4px;
   border: 1px solid var(--rule); border-radius: 10px; background: #080c16;
 }
-nav a { font-size: 14px; padding: 10px clamp(14px,3vw,32px); color: #bdc4d6; border-radius: 6px }
+nav a { font-size: 14px; padding: 10px clamp(12px,2vw,32px); white-space: nowrap; color: #bdc4d6; border-radius: 6px }
 nav a[aria-current="true"] { color: #0b1020; background: var(--ice) }
+nav a[href="#paralax-gold"][aria-current="true"] { background: #ffbf60 }
+article[data-edition="paralax-gold"] { --ice: #ffbf60 }
 nav a[href="#mystix"][aria-current="true"] { background: #ffcd76 }
 nav a[href="#tdw"][aria-current="true"] { background: #c7abff }
 article[data-edition="tdw"] { --ice: #c7abff }
@@ -66,7 +68,7 @@ footer strong { margin-right: auto }
   .kicker { display: none }
   h1 { order: -2; font-size: clamp(30px,7.8vw,48px) }
   h1 span { display: inline; font-size: .75em }
-  #tdw-title span { display: block }
+  #paralax-gold-title span, #tdw-title span { display: block }
   figure { order: -1; width: 100% }
   .intro,dl { margin: 0 }
   header,footer { font-size: 13px; padding: 17px 0; gap: 10px }
@@ -86,8 +88,9 @@ article[data-edition="warhammer"] { --ice: #ffe56b }
   #warhammer-title { font-size: clamp(30px, 7.8vw, 48px) }
   #warhammer-title span { display: block }
 }
-@media (max-width: 540px) {
+@media (max-width: 680px) {
   nav { display: grid; grid-template-columns: repeat(2, 1fr); width: 100% }
   nav a { font-size: 13px }
+  nav a:last-child { grid-column: 1 / -1 }
   .primary { font-size: 14px; padding: 12px }
 }

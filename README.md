@@ -1,6 +1,14 @@
 # PARALAX 1990 Intro
 
-## [▶ Watch the PARALAX 1990 Intro video (3:00)](https://skiltonusa.github.io/PARALAX-1990-Intro/)
+## [▶ Watch PARALAX Gold · Original disk intro (3:00)](https://skiltonusa.github.io/PARALAX-1990-Intro/#paralax-gold)
+
+[![Wolf’s gold PARALAX logo over a starfield and reflected scrolling text.](docs/paralax-gold.png)](https://skiltonusa.github.io/PARALAX-1990-Intro/#paralax-gold)
+
+Recorded from `intro1` on the original PARALAX GFX Demo Disk. Code by Roger Ramjet, graphics by Wolf, music by Orpheus of D-Mob and scroll text by Pink Panther.
+
+[Download the MP4](https://skiltonusa.github.io/PARALAX-1990-Intro/paralax-gold.mp4) · [Original logo artwork and extracted bitmap](artwork/paralax-gold/)
+
+## [▶ Watch the PARALAX 1990 Intro restoration (3:00)](https://skiltonusa.github.io/PARALAX-1990-Intro/)
 
 [![Watch PARALAX on an emulated PAL Amiga 500. A sine scroller crosses the silver logo and its blue reflection passes behind it.](docs/paralax-1990.png)](https://skiltonusa.github.io/PARALAX-1990-Intro/)
 
@@ -41,7 +49,7 @@ The disk also supplied six of its seven missing dependencies, including both fon
 
 [Warhammer 1990](warhammer/) survives as the original packed `tdw-m2` executable. The scroll credits Warhammer for the arrangement and thanks TST for the code. The 2026 disassembly and extracted assets rebuild the full executable byte for byte.
 
-All four recordings use PAL Amiga 500 emulation at 1440 × 1080, 50 fps, with stereo audio.
+All five recordings use PAL Amiga 500 emulation at 1440 × 1080, 50 fps, with stereo audio.
 Extract the LHA or ZIP and mount the corresponding folder (`Mystix1-recovered`, `MystixGold`, `TDW-WA-1990` or `TDW-Warhammer-1990`) as a bootable drive.
 Supply your own Kickstart 1.3 ROM. Left click to exit.
 

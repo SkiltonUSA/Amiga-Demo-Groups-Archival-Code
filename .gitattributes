@@ -19,3 +19,6 @@ warhammer/assets/scroll.txt -text -whitespace
 warhammer/tdw-m2 binary
 warhammer/S/startup-sequence text eol=lf
 warhammer/src/*.asm text eol=lf
+artwork/paralax-gold/PARALAX_16 binary
+artwork/paralax-gold/PARALAX_16.data binary
+*.iff binary
