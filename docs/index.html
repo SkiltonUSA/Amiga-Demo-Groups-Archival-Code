@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#090b12">
   <title>PARALAX 1990 Intro</title>
-  <meta name="description" content="Watch the original PARALAX Gold intro, the PARALAX restoration, MYSTIX Gold and two Dream Warriors intros, including Warhammer 1990. Download the Amiga builds and explore the recovered 68000 assembly.">
+  <meta name="description" content="Watch the PARALAX GFX Demo Disk menu tour, the original Gold intro, the PARALAX restoration, MYSTIX Gold and two Dream Warriors intros, including Warhammer 1990. Download the Amiga builds and explore the recovered 68000 assembly.">
   <meta property="og:title" content="PARALAX 1990 Intro">
   <meta property="og:image" content="https://skiltonusa.github.io/PARALAX-1990-Intro/paralax-1990.png">
   <meta property="og:url" content="https://skiltonusa.github.io/PARALAX-1990-Intro/">
@@ -16,9 +16,10 @@
     <div class="brand"><span class="stripes" aria-hidden="true"></span>Amiga archive</div>
     <a href="https://github.com/SkiltonUSA/PARALAX-1990-Intro#readme">GitHub README <span aria-hidden="true">↗</span></a>
   </header>
-  <nav aria-label="Choose an intro">
+  <nav aria-label="Choose a video">
     <a href="#paralax" aria-current="true">PARALAX</a>
     <a href="#paralax-gold">PARALAX Gold</a>
+    <a href="#paralax-menu">Menu tour</a>
     <a href="#mystix">MYSTIX Gold</a>
     <a href="#tdw">Dream Warriors</a>
     <a href="#warhammer">Warhammer</a>
@@ -70,6 +71,30 @@
         </video>
         <figcaption><span>Amiga 500 &nbsp; / &nbsp; PAL</span><span>03:00 &nbsp; · &nbsp; 50 FPS &nbsp; · &nbsp; Stereo</span></figcaption>
         <p id="paralax-gold-description" hidden>A gold PARALAX logo undulates above pink and white lettering with a blue reflection. The scroll credits the team and greets other Amiga groups.</p>
+      </figure>
+    </article>
+    <article data-edition="paralax-menu" hidden>
+      <section aria-labelledby="menu-title">
+        <p class="kicker">GFX Demo Disk &nbsp; / &nbsp; No. 1</p>
+        <h1 id="menu-title">PARALAX <span>Menu tour</span></h1>
+        <p class="intro">Explore all ten menu entries, including two blank rows that open hidden greetings. At 2:38, a right-click on the first entry starts the Gold intro.</p>
+        <dl>
+          <div><dt>Recording</dt><dd>UAE · 12 chapters</dd></div>
+          <div><dt>Music</dt><dd>Orpheus of D-Mob</dd></div>
+        </dl>
+        <p class="intro">We trimmed repeated loads and resets, then added the Gold soundtrack to the silent menu.</p>
+        <div class="downloads">
+          <a class="primary" href="paralax-menu.mp4" download="PARALAX-Menu-Tour-3min.mp4">Save MP4 · 27.6 MB <span aria-hidden="true">↓</span></a>
+          <a href="#paralax-gold">Watch the full Gold intro</a>
+        </div>
+      </section>
+      <figure>
+        <video controls playsinline preload="none" poster="paralax-menu.png" width="1440" height="1080" aria-label="PARALAX GFX Demo Disk menu tour" aria-describedby="menu-description">
+          <source src="paralax-menu.mp4" type="video/mp4">
+          <a href="paralax-menu.mp4">Watch the MP4</a>
+        </video>
+        <figcaption><span>Amiga 500 &nbsp; / &nbsp; PAL</span><span>03:00 &nbsp; · &nbsp; 50 FPS &nbsp; · &nbsp; Stereo</span></figcaption>
+        <p id="menu-description" hidden>A blue selection bar highlights each entry in turn. The menu opens three PARALAX logos, greetings, The Scene, Seaside, Planet No. 1 and two Punishers pictures before returning to the top for the Gold intro.</p>
       </figure>
     </article>
     <article data-edition="mystix" hidden>
@@ -144,7 +169,7 @@
         <p id="warhammer-description" hidden>A striped TDW logo and yellow 1990 digits glide over a red and grey gradient. Blue letters scroll past to the original four-channel music.</p>
       </figure>
     </article>
-    <noscript><p><a href="paralax-gold.mp4">Watch PARALAX Gold</a></p><p><a href="warhammer.mp4">Watch Warhammer 1990</a> · <a href="TDW-Warhammer-1990.zip">Download Warhammer and assets</a></p><p><a href="tdw.mp4">Watch The Dream Warriors</a> · <a href="TDW-WA-1990.zip">Download the Dream Warriors build and source</a></p><p><a href="mystix.mp4">Watch MYSTIX Gold</a> · <a href="MYSTIX.lha">Download the MYSTIX Amiga build</a></p></noscript>
+    <noscript><p><a href="paralax-menu.mp4">Watch the PARALAX menu tour</a></p><p><a href="paralax-gold.mp4">Watch PARALAX Gold</a></p><p><a href="warhammer.mp4">Watch Warhammer 1990</a> · <a href="TDW-Warhammer-1990.zip">Download Warhammer and assets</a></p><p><a href="tdw.mp4">Watch The Dream Warriors</a> · <a href="TDW-WA-1990.zip">Download the Dream Warriors build and source</a></p><p><a href="mystix.mp4">Watch MYSTIX Gold</a> · <a href="MYSTIX.lha">Download the MYSTIX Amiga build</a></p></noscript>
   </main>
   <footer>
     <strong>Source archive</strong>
@@ -165,8 +190,11 @@
         link.setAttribute('aria-current', String(link.hash === '#' + edition))
       }
       document.title = edition === 'paralax' ? 'PARALAX 1990 Intro' : selected.textContent + ' | PARALAX 1990 Intro'
-      const archive = { 'paralax-gold': 'artwork/paralax-gold', tdw: 'tdw', warhammer: 'warhammer' }
-      document.getElementById('source-link').href = 'https://github.com/SkiltonUSA/PARALAX-1990-Intro/tree/main/' + (archive[edition] || 'restored')
+      const archive = { 'paralax-menu': 'docs/paralax-menu.mp4', 'paralax-gold': 'artwork/paralax-gold', tdw: 'tdw', warhammer: 'warhammer' }
+      const sourceLink = document.getElementById('source-link')
+      const menu = edition === 'paralax-menu'
+      sourceLink.firstChild.textContent = menu ? 'View video on GitHub ' : 'View source on GitHub '
+      sourceLink.href = 'https://github.com/SkiltonUSA/PARALAX-1990-Intro/' + (menu ? 'blob' : 'tree') + '/main/' + (archive[edition] || 'restored')
     }
     window.addEventListener('hashchange', showEdition)
     showEdition()
