@@ -20,7 +20,7 @@ Dated 1990, the original PARALAX ASM was recovered in 2026. The source was in th
 | --- | --- |
 | [Original · 1990](original/Mystix1.asm) | The unmodified assembly listing is credited to **Robert Nagajek**, aka **Roger Ramjet**. Seven referenced files were missing, including the original *Funky Cold Medina* riff, graphics and fonts. |
 | [Restored · 2026](restored/) | A PAL build with updated credits, Tarquin’s PARALAX artwork, replacement lettering and a four-channel player for the supplied *Funky Cold Medina* MOD. The original `alanta.mod` remains missing. |
-| [MYSTIX Gold · 2026](artwork/Mystix.pic1) | A new variation using the gold sign from the supplied Amiga artwork. The reflection shimmers and fades beneath the sign. The PARALAX scroll text and music are unchanged. |
+| [MYSTIX Gold · 2026](artwork/Mystix.pic1) | Early proposed MYSTIX intro based on the original PARALAX intro code. The original graphics and code were never released. The PARALAX scroll text and music are unchanged for archival purposes. |
 
 Both videos were captured in UAE at 1440 × 1080, 50 fps, with stereo audio. To run either edition, extract its LHA and mount the `Mystix1-recovered` or `MystixGold` folder as a bootable drive in a PAL Amiga 500 emulator. Supply your own Kickstart 1.3 ROM. Left click to exit.
 
