@@ -18,6 +18,12 @@
 
 [Download the MP4](https://skiltonusa.github.io/PARALAX-1990-Intro/tdw.mp4) · [Get the build and source ZIP](https://skiltonusa.github.io/PARALAX-1990-Intro/TDW-WA-1990.zip) · [Read the recovered assembly](tdw/src/TdwIntroMusic.asm)
 
+## [▶ Watch The Dream Warriors · Warhammer 1990 (3:00)](https://skiltonusa.github.io/PARALAX-1990-Intro/#warhammer)
+
+[![The Dream Warriors logo, yellow year sprites and oversized blue lettering above a red and grey gradient.](docs/warhammer.png)](https://skiltonusa.github.io/PARALAX-1990-Intro/#warhammer)
+
+[Download the MP4](https://skiltonusa.github.io/PARALAX-1990-Intro/warhammer.mp4) · [Get the executable, ASM and assets](https://skiltonusa.github.io/PARALAX-1990-Intro/TDW-Warhammer-1990.zip) · [Read the disassembly](warhammer/src/Warhammer.asm)
+
 ## Source history
 
 Dated 1990, the original PARALAX ASM was recovered in 2026. The source was in the process of being adapted for MYSTIX. Although the code references MYSTIX, it is not proprietary to MYSTIX.
@@ -33,8 +39,10 @@ The [GenAm listing](tdw/TdwIntroMusic.LST) and recovered disk assets allowed us 
 The first 912 lines of the loose music source match `Mystix1.asm`.
 The disk also supplied six of its seven missing dependencies, including both fonts and the NoiseTracker player.
 
-All three recordings use PAL Amiga 500 emulation at 1440 × 1080, 50 fps, with stereo audio.
-Extract the LHA or ZIP and mount the corresponding folder (`Mystix1-recovered`, `MystixGold` or `TDW-WA-1990`) as a bootable drive.
+[Warhammer 1990](warhammer/) survives as the original packed `tdw-m2` executable. The scroll credits Warhammer for the arrangement and thanks TST for the code. The 2026 disassembly and extracted assets rebuild the full executable byte for byte.
+
+All four recordings use PAL Amiga 500 emulation at 1440 × 1080, 50 fps, with stereo audio.
+Extract the LHA or ZIP and mount the corresponding folder (`Mystix1-recovered`, `MystixGold`, `TDW-WA-1990` or `TDW-Warhammer-1990`) as a bootable drive.
 Supply your own Kickstart 1.3 ROM. Left click to exit.
 
 [Build and restoration notes](restored/README.md) · [Archive checksums](SHA256SUMS) · [Original tag](https://github.com/SkiltonUSA/PARALAX-1990-Intro/tree/original-1990) · [Restored tag](https://github.com/SkiltonUSA/PARALAX-1990-Intro/tree/restored-2026)

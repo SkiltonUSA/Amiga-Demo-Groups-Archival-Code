@@ -15,3 +15,7 @@ tdw/src/data/* binary
 tdw/S/startup-sequence text eol=lf
 # Preserve the blank final source row from the GenAm listing.
 tdw/src/TdwIntroMusic.asm whitespace=-blank-at-eof
+warhammer/assets/scroll.txt -text -whitespace
+warhammer/tdw-m2 binary
+warhammer/S/startup-sequence text eol=lf
+warhammer/src/*.asm text eol=lf

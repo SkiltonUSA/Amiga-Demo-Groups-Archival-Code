@@ -78,3 +78,16 @@ footer strong { margin-right: auto }
   .brand,figcaption { font-size: 10px; letter-spacing: .045em }
   .stripes { width: 28px; height: 14px }
 }
+
+nav a[href="#warhammer"][aria-current="true"] { background: #ffe56b }
+article[data-edition="warhammer"] { --ice: #ffe56b }
+#warhammer-title { font-size: clamp(42px, 4.5vw, 60px) }
+@media (max-width: 840px) {
+  #warhammer-title { font-size: clamp(30px, 7.8vw, 48px) }
+  #warhammer-title span { display: block }
+}
+@media (max-width: 540px) {
+  nav { display: grid; grid-template-columns: repeat(2, 1fr); width: 100% }
+  nav a { font-size: 13px }
+  .primary { font-size: 14px; padding: 12px }
+}
