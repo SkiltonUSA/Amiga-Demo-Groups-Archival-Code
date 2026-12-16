@@ -26,3 +26,6 @@ paralax-gold/intro1 binary
 paralax-gold/assets/scroll.txt -text -whitespace
 paralax-gold/S/startup-sequence text eol=lf
 paralax-gold/src/*.asm text eol=lf
+tdw-documentation/TDW-Documentation.adf binary
+tdw-documentation/assets/menu.txt -text -whitespace
+tdw-documentation/src/*.asm text eol=lf

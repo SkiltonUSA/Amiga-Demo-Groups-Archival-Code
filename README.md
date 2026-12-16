@@ -40,6 +40,14 @@ The tour opens all ten entries, including the greetings hidden on two blank line
 
 [Download the MP4](https://skiltonusa.github.io/PARALAX-1990-Intro/warhammer.mp4) · [Get the executable, ASM and assets](https://skiltonusa.github.io/PARALAX-1990-Intro/TDW-Warhammer-1990.zip) · [Read the disassembly](warhammer/src/Warhammer.asm)
 
+## [▶ Watch The Dream Warriors · Documentation Disk 1 (3:00)](https://skiltonusa.github.io/PARALAX-1990-Intro/#tdw-documentation)
+
+[![The gold TDW logo above the Documentation Disk 1 menu and starfield.](docs/tdw-documentation.png)](https://skiltonusa.github.io/PARALAX-1990-Intro/#tdw-documentation)
+
+The walkthrough scrolls through all 27 titles, from Cabal to Zombie. The reconstructed 68000 assembly reproduces the original 38 boot sectors byte for byte. The bootable floppy contains the menu only. The game documents are missing.
+
+[Download the MP4](https://skiltonusa.github.io/PARALAX-1990-Intro/tdw-documentation.mp4) · [Get the bootable ADF, ASM and assets](https://skiltonusa.github.io/PARALAX-1990-Intro/TDW-Documentation-Source.zip) · [Read the recovery notes](tdw-documentation/)
+
 ## Source history
 
 Dated 1990, the original PARALAX ASM was recovered in 2026. The source was in the process of being adapted for MYSTIX. Although the code references MYSTIX, it is not proprietary to MYSTIX.
@@ -58,8 +66,11 @@ The disk also supplied six of its seven missing dependencies, including both fon
 
 [The Dream Warriors · Demo 1990](warhammer/) survives as the original packed `tdw-m2` executable. The scroll credits Warhammer for the arrangement and thanks TST for the code. The 2026 disassembly and extracted assets rebuild the full executable byte for byte.
 
-All six recordings use PAL Amiga 500 emulation at 1440 × 1080, 50 fps, with stereo audio.
-Extract the LHA or ZIP and mount the corresponding folder (`Mystix1-recovered`, `MystixGold`, `TDW-WA-1990`, `TDW-Warhammer-1990` or `PARALAX-Gold`) as a bootable drive.
+All seven recordings use PAL Amiga 500 emulation at 1440 × 1080, 50 fps. The first six have stereo audio. Documentation Disk 1 is silent.
+
+For **Documentation Disk 1**, insert the extracted ADF in DF0 and boot with your own Kickstart 1.3 ROM. Browse with the mouse or arrow keys. After a selection fades out, reset the emulator to return to the menu.
+
+For the other Amiga builds, extract the LHA or ZIP and mount the corresponding folder (`Mystix1-recovered`, `MystixGold`, `TDW-WA-1990`, `TDW-Warhammer-1990` or `PARALAX-Gold`) as a bootable drive.
 Supply your own Kickstart 1.3 ROM. Left click to exit.
 
 [Build and restoration notes](restored/README.md) · [Archive checksums](SHA256SUMS) · [Original tag](https://github.com/SkiltonUSA/PARALAX-1990-Intro/tree/original-1990) · [Restored tag](https://github.com/SkiltonUSA/PARALAX-1990-Intro/tree/restored-2026)
