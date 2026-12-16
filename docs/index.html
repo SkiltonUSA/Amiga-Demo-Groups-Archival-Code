@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#090b12">
   <title>PARALAX 1990 Intro</title>
-  <meta name="description" content="Watch the PARALAX 1990 Amiga intro and the MYSTIX Gold edition. Download both PAL Amiga builds and explore the restored 68000 source.">
+  <meta name="description" content="Watch PARALAX, MYSTIX Gold and The Dream Warriors. Download the Amiga builds and explore the recovered 68000 assembly.">
   <meta property="og:title" content="PARALAX 1990 Intro">
   <meta property="og:image" content="https://skiltonusa.github.io/PARALAX-1990-Intro/paralax-1990.png">
   <meta property="og:url" content="https://skiltonusa.github.io/PARALAX-1990-Intro/">
@@ -19,6 +19,7 @@
   <nav aria-label="Choose an intro">
     <a href="#paralax" aria-current="true">PARALAX</a>
     <a href="#mystix">MYSTIX Gold</a>
+    <a href="#tdw">Dream Warriors</a>
   </nav>
   <main>
     <article data-edition="paralax">
@@ -69,26 +70,55 @@
         <p id="gold-description" hidden>Red and yellow greetings travel over a gold MYSTIX sign. Its rippling reflection fades into black as blue text passes over it.</p>
       </figure>
     </article>
-    <noscript><p><a href="mystix.mp4">Watch MYSTIX Gold</a> · <a href="MYSTIX.lha">Download the MYSTIX Amiga build</a></p></noscript>
+    <article data-edition="tdw" hidden>
+      <section aria-labelledby="tdw-title">
+        <p class="kicker">Western Australia &nbsp; / &nbsp; 3 March 1990</p>
+        <h1 id="tdw-title">The Dream Warriors <span>Another W.A. Import</span></h1>
+        <p class="intro">The scroll dates this intro to 3 March 1990. We rebuilt it from a 31-page GenAm listing and reunited it with the fonts, graphics and music recovered from the DevPac disk.</p>
+        <dl>
+          <div><dt>Code</dt><dd>Robert Nagajek, aka Roger Ramjet</dd></div>
+          <div><dt>Music</dt><dd>mod.riff.wt <small>MOD</small></dd></div>
+          <div><dt>Source</dt><dd><a href="https://github.com/SkiltonUSA/PARALAX-1990-Intro/blob/main/tdw/src/TdwIntroMusic.asm">TdwIntroMusic.asm ↗</a></dd></div>
+        </dl>
+        <div class="downloads">
+          <a class="primary" href="TDW-WA-1990.zip" download>Amiga build and source · ZIP <span aria-hidden="true">↓</span></a>
+          <a href="tdw.mp4" download="The-Dream-Warriors-Another-WA-Import.mp4">Save MP4 · 73.3 MB</a>
+        </div>
+      </section>
+      <figure>
+        <video controls playsinline preload="none" poster="tdw.png" width="1440" height="1080" aria-label="The Dream Warriors, Another W.A. Import, three-minute Amiga capture" aria-describedby="tdw-description">
+          <source src="tdw.mp4" type="video/mp4">
+          <a href="tdw.mp4">Watch the MP4</a>
+        </video>
+        <figcaption><span>Amiga 500 &nbsp; / &nbsp; PAL</span><span>03:00 &nbsp; · &nbsp; 50 FPS &nbsp; · &nbsp; Stereo</span></figcaption>
+        <p id="tdw-description" hidden>Rainbow lettering and a blue reflection sweep through a starfield. The Dream Warriors name their members and greet other Amiga groups over a four-channel drum loop.</p>
+      </figure>
+    </article>
+    <noscript><p><a href="tdw.mp4">Watch The Dream Warriors</a> · <a href="TDW-WA-1990.zip">Download the Dream Warriors build and source</a></p><p><a href="mystix.mp4">Watch MYSTIX Gold</a> · <a href="MYSTIX.lha">Download the MYSTIX Amiga build</a></p></noscript>
   </main>
+  <footer>
+    <strong>Source archive</strong>
+    <a id="source-link" href="https://github.com/SkiltonUSA/PARALAX-1990-Intro/tree/main/restored">2026 · Restored source <span aria-hidden="true">↗</span></a>
+  </footer>
   <script>
     function showEdition() {
-      const edition = location.hash === '#mystix' ? 'mystix' : 'paralax'
+      const links = [...document.querySelectorAll('nav a')]
+      const selected = links.find(link => link.hash === location.hash) || links[0]
+      const edition = selected.hash.slice(1)
       for (const article of document.querySelectorAll('article')) {
         article.hidden = article.dataset.edition !== edition
-        if (article.hidden) article.querySelector('video').pause()
+        const video = article.querySelector('video')
+        if (article.hidden) video.pause()
+        else video.preload = 'metadata'
       }
-      for (const link of document.querySelectorAll('nav a')) {
+      for (const link of links) {
         link.setAttribute('aria-current', String(link.hash === '#' + edition))
       }
-      document.title = edition === 'mystix' ? 'MYSTIX Gold | PARALAX 1990 Intro' : 'PARALAX 1990 Intro'
+      document.title = edition === 'paralax' ? 'PARALAX 1990 Intro' : selected.textContent + ' | PARALAX 1990 Intro'
+      document.getElementById('source-link').href = 'https://github.com/SkiltonUSA/PARALAX-1990-Intro/tree/main/' + (edition === 'tdw' ? 'tdw' : 'restored')
     }
     window.addEventListener('hashchange', showEdition)
     showEdition()
   </script>
-  <footer>
-    <strong>Source archive</strong>
-    <a href="https://github.com/SkiltonUSA/PARALAX-1990-Intro/tree/main/restored">2026 · Restored source <span aria-hidden="true">↗</span></a>
-  </footer>
 </body>
 </html>

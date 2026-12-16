@@ -7,3 +7,11 @@ restored/S/startup-sequence text eol=lf
 *.bin binary
 *.png binary
 *.pic1 binary
+tdw/*.LST -text -whitespace
+tdw/*.txt -text -whitespace
+tdw/src/**/*.asm text eol=lf
+tdw/src/data/* binary
+*.zip binary
+tdw/S/startup-sequence text eol=lf
+# Preserve the blank final source row from the GenAm listing.
+tdw/src/TdwIntroMusic.asm whitespace=-blank-at-eof

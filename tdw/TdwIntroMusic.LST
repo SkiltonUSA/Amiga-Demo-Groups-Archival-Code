@@ -1,0 +1,1881 @@
+HiSoft GenAm 680x0 Macro Assembler v2.08      Page 1
+
+
+
+    1 00.00000000                      ; The Dream Warriors Intro  -  Coded by Robert Nagajek - February 1990
+    2 00.00000000                      
+    3 00.00000000                                  incdir      ram:Includes/
+    4 00.00000000                                  incdir      "Nagajek1:Includes/"
+    0 00.00000000                                  include     "df0:includes/Registers.asm"
+    1   =00DFF000                      _custom     equ         $dff000
+    2   =0000009E                      adkcon      EQU         $09E
+    3   =00000010                      adkconr     EQU         $010
+    4   =000000A0                      aud0lch     EQU         $0A0
+    5   =000000A2                      aud0lcl     EQU         $0A2
+    6   =000000B0                      aud1lch     EQU         $0B0
+    7   =000000B2                      aud1lcl     EQU         $0B2
+    8   =000000C0                      aud2lch     EQU         $0C0
+    9   =000000C2                      aud2lcl     EQU         $0C2
+   10   =000000D0                      aud3lch     EQU         $0D0
+   11   =000000D2                      aud3lcl     EQU         $0D2
+   12   =000000A4                      aud0len     EQU         $0A4
+   13   =000000B4                      aud1len     EQU         $0B4
+   14   =000000C4                      aud2len     EQU         $0C4
+   15   =000000D4                      aud3len     EQU         $0D4
+   16   =000000A6                      aud0per     EQU         $0A6
+   17   =000000B6                      aud1per     EQU         $0B6
+   18   =000000C6                      aud2per     EQU         $0C6
+   19   =000000D6                      aud3per     EQU         $0D6
+   20   =000000A8                      aud0vol     EQU         $0A8
+   21   =000000B8                      aud1vol     EQU         $0B8
+   22   =000000C8                      aud2vol     EQU         $0C8
+   23   =000000D8                      aud3vol     EQU         $0D8
+   24   =000000AA                      aud0dat     EQU         $0AA
+   25   =000000BA                      aud1dat     EQU         $0BA
+   26   =000000CA                      aud2dat     EQU         $0CA
+   27   =000000DA                      aud3dat     EQU         $0DA
+   28   =00000050                      bltapth     EQU         $050
+   29   =00000052                      bltaptl     EQU         $052
+   30   =0000004C                      bltbpth     EQU         $04C
+   31   =0000004E                      bltbptl     EQU         $04E
+   32   =00000048                      bltcpth     EQU         $048
+   33   =0000004A                      bltcptl     EQU         $04A
+   34   =00000054                      bltdpth     EQU         $054
+   35   =00000056                      bltdptl     EQU         $056
+   36   =00000064                      bltamod     EQU         $064
+   37   =00000062                      bltbmod     EQU         $062
+   38   =00000060                      bltcmod     EQU         $060
+   39   =00000066                      bltdmod     EQU         $066
+   40   =00000044                      bltafwm     EQU         $044
+   41   =00000046                      bltalwm     EQU         $046
+   42   =00000074                      bltadat     EQU         $074
+   43   =00000072                      bltbdat     EQU         $072
+   44   =00000070                      bltcdat     EQU         $070
+   45   =00000000                      bltddat     EQU         $000
+   46   =00000040                      bltcon0     EQU         $040
+   47   =00000042                      bltcon1     EQU         $042
+   48   =00000058                      bltsize     EQU         $058
+   49   =000000E0                      bpl1pth     EQU         $0E0
+   50   =000000E2                      bpl1ptl     EQU         $0E2
+   51   =000000E4                      bpl2pth     EQU         $0E4
+   52   =000000E4                      bpl2ptl     EQU         $0E4
+HiSoft GenAm 680x0 Macro Assembler v2.08      Page 2
+DF0:INCLUDES/REGISTERS.ASM
+
+
+   53   =000000E8                      bpl3pth     EQU         $0E8
+   54   =000000EA                      bpl3ptl     EQU         $0EA
+   55   =000000EC                      bpl4pth     EQU         $0EC
+   56   =000000EE                      bpl4ptl     EQU         $0EE
+   57   =000000F0                      bpl5pth     EQU         $0F0
+   58   =000000F2                      bpl5ptl     EQU         $0F2
+   59   =000000F4                      bpl6pth     EQU         $0F4
+   60   =000000F6                      bpl6ptl     EQU         $0F6
+   61   =00000110                      bpl1dat     EQU         $110
+   62   =00000112                      bpl2dat     EQU         $112
+   63   =00000114                      bpl3dat     EQU         $114
+   64   =00000116                      bpl4dat     EQU         $116
+   65   =00000118                      bpl5dat     EQU         $118
+   66   =0000011A                      bpl6dat     EQU         $11A
+   67   =00000108                      bpl1mod     EQU         $108
+   68   =0000010A                      bpl2mod     EQU         $10a
+   69   =00000100                      bplcon0     EQU         $100
+   70   =00000102                      bplcon1     EQU         $102
+   71   =00000104                      bplcon2     EQU         $104
+   72   =00000098                      clxcon      EQU         $098
+   73   =0000000E                      clxdat      EQU         $00E
+   74   =00000180                      color00     EQU         $180
+   75   =00000182                      color01     EQU         $182
+   76   =00000184                      color02     EQU         $184
+   77   =00000186                      color03     EQU         $186
+   78   =00000188                      color04     EQU         $188
+   79   =0000018A                      color05     EQU         $18A
+   80   =0000018C                      color06     EQU         $18C
+   81   =0000018E                      color07     EQU         $18E
+   82   =00000190                      color08     EQU         $190
+   83   =00000192                      color09     EQU         $192
+   84   =00000194                      color10     EQU         $194
+   85   =00000196                      color11     EQU         $196
+   86   =00000198                      color12     EQU         $198
+   87   =0000019A                      color13     EQU         $19A
+   88   =0000019C                      color14     EQU         $19C
+   89   =0000019E                      color15     EQU         $19E
+   90   =000001A0                      color16     EQU         $1A0
+   91   =000001A2                      color17     EQU         $1A2
+   92   =000001A4                      color18     EQU         $1A4
+   93   =000001A6                      color19     EQU         $1A6
+   94   =000001A8                      color20     EQU         $1A8
+   95   =000001AA                      color21     EQU         $1AA
+   96   =000001AC                      color22     EQU         $1AC
+   97   =000001AE                      color23     EQU         $1AE
+   98   =000001B0                      color24     EQU         $1B0
+   99   =000001B2                      color25     EQU         $1B2
+  100   =000001B4                      color26     EQU         $1B4
+  101   =000001B6                      color27     EQU         $1B6
+  102   =000001B8                      color28     EQU         $1B8
+  103   =000001BA                      color29     EQU         $1BA
+  104   =000001BC                      color30     EQU         $1BC
+  105   =000001BE                      color31     EQU         $1BE
+  106   =0000002E                      copcon      EQU         $02E
+  107   =00000088                      copjmp1     EQU         $088
+  108   =0000008A                      copjmp2     EQU         $08A
+  109   =00000080                      cop1lch     EQU         $080
+HiSoft GenAm 680x0 Macro Assembler v2.08      Page 3
+DF0:INCLUDES/REGISTERS.ASM
+
+
+  110   =00000082                      cop1lcl     EQU         $082
+  111   =00000084                      cop2lch     EQU         $084
+  112   =00000086                      cop2lcl     EQU         $086
+  113   =0000008C                      copins      EQU         $08C
+  114   =0000008E                      diwstrt     EQU         $08E
+  115   =00000090                      diwstop     EQU         $090
+  116   =00000092                      ddfstrt     EQU         $092
+  117   =00000094                      ddfstop     EQU         $094
+  118   =00000096                      dmacon      EQU         $096
+  119   =00000002                      dmaconr     EQU         $002
+  120   =00000020                      dskpth      EQU         $020
+  121   =00000022                      dskptl      EQU         $022
+  122   =00000024                      dsklen      EQU         $024
+  123   =00000026                      dskdat      EQU         $026
+  124   =00000008                      dskdatr     EQU         $008
+  125   =0000001A                      dskbytr     EQU         $01A
+  126   =0000007E                      dsksync     EQU         $07E
+  127   =0000009C                      intreq      EQU         $09C
+  128   =0000001E                      intreqr     EQU         $01E
+  129   =0000009A                      intena      EQU         $09A
+  130   =0000001C                      intenar     EQU         $01C
+  131   =0000000A                      joy0dat     EQU         $00A
+  132   =0000000C                      joy1dat     EQU         $00C
+  133   =00000036                      joytest     EQU         $036
+  134   =00000012                      pot0dat     EQU         $012
+  135   =00000014                      pot1dat     EQU         $014
+  136   =00000034                      potgo       EQU         $034
+  137   =00000016                      potgor      EQU         $016
+  138   =00000028                      refptr      EQU         $028
+  139   =00000030                      serdat      EQU         $030
+  140   =00000018                      serdatr     EQU         $018
+  141   =00000032                      serper      EQU         $032
+  142   =00000120                      spr0pth     EQU         $120
+  143   =00000122                      spr0ptl     EQU         $122
+  144   =00000124                      spr1pth     EQU         $124
+  145   =00000126                      spr1ptl     EQU         $126
+  146   =00000128                      spr2pth     EQU         $128
+  147   =0000012A                      spr2ptl     EQU         $12A
+  148   =0000012C                      spr3pth     EQU         $12C
+  149   =0000012E                      spr3ptl     EQU         $12E
+  150   =00000130                      spr4pth     EQU         $130
+  151   =00000132                      spr4ptl     EQU         $132
+  152   =00000134                      spr5pth     EQU         $134
+  153   =00000136                      spr5ptl     EQU         $136
+  154   =00000138                      spr6pth     EQU         $138
+  155   =0000013A                      spr6ptl     EQU         $13A
+  156   =0000013C                      spr7pth     EQU         $13C
+  157   =0000013E                      spr7ptl     EQU         $13E
+  158   =00000140                      spr0pos     EQU         $140
+  159   =00000148                      spr1pos     EQU         $148
+  160   =00000150                      spr2pos     EQU         $150
+  161   =00000158                      spr3pos     EQU         $158
+  162   =00000160                      spr4pos     EQU         $160
+  163   =00000168                      spr5pos     EQU         $168
+  164   =00000170                      spr6pos     EQU         $170
+  165   =00000178                      spr7pos     EQU         $178
+  166   =00000142                      spr0ctl     EQU         $142
+HiSoft GenAm 680x0 Macro Assembler v2.08      Page 4
+DF0:INCLUDES/REGISTERS.ASM
+
+
+  167   =0000014A                      spr1ctl     EQU         $14A
+  168   =00000152                      spr2ctl     EQU         $152
+  169   =0000015A                      spr3ctl     EQU         $15A
+  170   =00000162                      spr4ctl     EQU         $162
+  171   =0000016A                      spr5ctl     EQU         $16A
+  172   =00000172                      spr6ctl     EQU         $172
+  173   =0000017A                      spr7ctl     EQU         $17A
+  174   =00000144                      spr0data    EQU         $144
+  175   =00000146                      spr0datb    EQU         $146
+  176   =0000014C                      spr1data    EQU         $14C
+  177   =0000014E                      spr1datb    EQU         $14E
+  178   =00000154                      spr2data    EQU         $154
+  179   =00000156                      spr2datb    EQU         $156
+  180   =0000015C                      spr3data    EQU         $15C
+  181   =0000015E                      spr3datb    EQU         $15E
+  182   =00000164                      spr4data    EQU         $164
+  183   =00000166                      spr4datb    EQU         $166
+  184   =0000016C                      spr5data    EQU         $16C
+  185   =0000016E                      spr5datb    EQU         $16E
+  186   =00000174                      spr6data    EQU         $174
+  187   =00000176                      spr6datb    EQU         $176
+  188   =0000017C                      spr7data    EQU         $17C
+  189   =0000017E                      spr7datb    EQU         $17E
+  190   =00000038                      strequ      EQU         $038
+  191   =0000003A                      strvbl      EQU         $03A
+  192   =0000003C                      strhor      EQU         $03C
+  193   =0000003E                      strlong     EQU         $03E
+  194   =00000004                      vposr       EQU         $004
+  195   =0000002A                      vposw       EQU         $02A
+  196   =00000006                      vhposr      EQU         $006
+  197   =0000002C                      vhposw      EQU         $02C
+    0 00.00000000                                  include     "df0:includes/AmigaLib.asm"
+    1 00.00000000                      ; this include file has some system routine equates
+    2 00.00000000                      
+    3 00.00000000                      ; exec.library
+    4 00.00000000                      
+    5   =FFFFFDD8                      _LVOOpenLibrary     equ     -$228
+    6   =FFFFFE62                      _LVOCloseLibrary    equ     -$19e
+    7   =FFFFFF88                      _LVODisable         equ     -$78
+    8   =FFFFFF82                      _LVOEnable          equ     -$7e
+    9 00.00000000                      
+   10 00.00000000                      ; graphics.library
+   11 00.00000000                      
+   12   =FFFFFF1C                      _LVOWaitBlit        equ     -$e4
+   13   =FFFFFE38                      _LVOOwnBlitter      equ     -$1c8
+   14   =FFFFFE32                      _LVODisownBlitter   equ     -$1ce
+    7 00.00000000                      
+    8   =00000004                      GlowSpeed   equ         4
+    9   =00000003                      GlowDepth   equ         3
+   10   =00000004                      PauseLength equ         4
+   11   =00000002                      ScrollSpeed equ         2                   ; speed of text
+   12   =00000001                      WaveSpeed   equ         1                   ; speed of wave
+   13   =00000001                      WaveWidth   equ         1                   ; width of wave
+   14   =0000000F                      MaxTwist    equ         $f                  ; maximum "twisting"
+   15   =00000001                      VertTwist   equ         1                   ; vertical twist count
+   16   =0000000A                      Wave2Speed  equ         10                  ; how many vblanks to wait
+   17   =00000001                      Wave2Depth  equ         1                   ; depth of top wave
+HiSoft GenAm 680x0 Macro Assembler v2.08      Page 5
+
+
+
+   18   =00000001                      Wave3Speed  equ         1
+   19 00.00000000                      
+   20   =00000160                      sWidth      equ         352
+   21   =00000122                      sHeight     equ         290
+   22   =00000001                      sDepth      equ         1
+   23   =00000001                      sDepth2     equ         1                   ; second bitplane depth
+   24   =000031D8                      sMemory     equ         sWidth*sHeight/8
+   25 00.00000000                      
+   26   =00003FFF                      Fwm         equ         $ffff>>ScrollSpeed
+   27   =0000E000                      Bshift      equ         (16-ScrollSpeed)<<12
+   28   =00000008                      ScrCount    equ         16/ScrollSpeed
+   29 00.00000000                      
+   30   =00000002                      ColThick    equ         2
+   31 00.00000000                      
+   32 00.00000000                                  section     TdwIntro1,code
+   33 00.00000000                      
+   34 00.00000000                      ; turn off interrupts, own blitter
+   35 00.00000000                      
+   36 00.00000000 2C7900000004                     movea.l     4,a6
+   37 00.00000006 43F900000000                     lea         Glib,a1
+   38 00.0000000C 7000                             moveq       #0,d0
+   39 00.0000000E 4EAEFDD8                         jsr         _LVOOpenLibrary(a6) ; open graphics.library
+   40 00.00000012                      
+   41 00.00000012 23C000000012                     move.l      d0,GlibVal
+   42 00.00000018 2C7900000012                     movea.l     GlibVal,a6
+   43 00.0000001E 4EAEFF1C                         jsr         _LVOWaitBlit(a6)
+   44 00.00000022                      
+   45 00.00000022 2C7900000012                     movea.l     GlibVal,a6
+   46 00.00000028 4EAEFE38                         jsr         _LVOOwnBlitter(a6)  ; own blitter
+   47 00.0000002C                      
+   48 00.0000002C 2C7900000004                     movea.l     4,a6                ; addr of exec.library
+   49 00.00000032 4EAEFF88                         jsr         _LVODisable(a6)     ; turn off interrupts
+   50 00.00000036                      
+   51 00.00000036                      ; point copper list to the screen
+   52 00.00000036                      
+   53 00.00000036 203C0000001A                     move.l      #Picture,d0
+   54 00.0000003C 41F900000016                     lea         CopList,a0
+   55 00.00000042 31400006                         move.w      d0,6(a0)
+   56 00.00000046 4840                             swap        d0
+   57 00.00000048 31400002                         move.w      d0,2(a0)
+   58 00.0000004C 41E80008                         lea         8(a0),a0
+   59 00.00000050 203C000031F2                     move.l      #Picture2,d0
+   60 00.00000056 31400006                         move.w      d0,6(a0)
+   61 00.0000005A 4840                             swap        d0
+   62 00.0000005C 31400002                         move.w      d0,2(a0)
+   63 00.00000060                      
+   64 00.00000060 41F9000067B2         InitSpr:    lea         Sprites,a0          ; sprite data structure
+   65 00.00000066 43F9000037F2                     lea         SpritePos,a1        ; sprite positions
+   66 00.0000006C 45F9000038B2                     lea         SpriteCol,a2        ; sprite colours
+   67 00.00000072 47F900003972                     lea         ColTab,a3           ; table for colours
+   68 00.00000078 303C001A                         move.w      #26,d0              ; vertical position
+   69 00.0000007C 3E3C005F                         move.w      #95,d7              ; do it 96 times
+   70 00.00000080                      
+   71 00.00000080 10C0                 InitSpr1:   move.b      d0,(a0)+            ; store vstart low 8 bits
+   72 00.00000082 3219                             move.w      (a1)+,d1            ; get sprite position
+   73 00.00000084 06410071                         add.w       #113,d1             ; get correct screen position
+   74 00.00000088 3401                             move.w      d1,d2
+HiSoft GenAm 680x0 Macro Assembler v2.08      Page 6
+
+
+
+   75 00.0000008A E24A                             lsr.w       d2                  ; store upper 8 bits
+   76 00.0000008C 10C2                             move.b      d2,(a0)+
+   77 00.0000008E 3400                             move.w      d0,d2               ; vert pos
+   78 00.00000090 5242                             addq.w      #1,d2               ; increment vert pos by 1
+   79 00.00000092 10C2                             move.b      d2,(a0)+
+   80 00.00000094 E04A                             lsr.w       #8,d2
+   81 00.00000096 02020001                         and.b       #$01,d2
+   82 00.0000009A E30A                             lsl.b       d2
+   83 00.0000009C 02010001                         and.b       #$01,d1
+   84 00.000000A0 8202                             or.b        d2,d1
+   85 00.000000A2 3400                             move.w      d0,d2
+   86 00.000000A4 E04A                             lsr.w       #8,d2
+   87 00.000000A6 02020001                         and.b       #$01,d2
+   88 00.000000AA E50A                             lsl.b       #2,d2
+   89 00.000000AC 8202                             or.b        d2,d1
+   90 00.000000AE 10C1                             move.b      d1,(a0)+
+   91 00.000000B0 321A                             move.w      (a2)+,d1            ; get sprite colour
+   92 00.000000B2 E549                             lsl.w       #2,d1
+   93 00.000000B4 20F31000                         move.l      0(a3,d1),(a0)+      ; store value
+   94 00.000000B8 5640                             addq.w      #3,d0               ; increment vertical count
+   95 00.000000BA 51CFFFC4                         dbf         d7,InitSpr1
+   96 00.000000BE                      
+   97 00.000000BE 41F900000038                     lea         CopSpr+2,a0
+   98 00.000000C4 203C000067B2                     move.l      #Sprites,d0
+   99 00.000000CA 31400004                         move.w      d0,4(a0)
+  100 00.000000CE 4840                             swap        d0
+  101 00.000000D0 3080                             move.w      d0,(a0)
+  102 00.000000D2 41E80008                         lea         8(a0),a0
+  103 00.000000D6 7E06                             moveq       #6,d7
+  104 00.000000D8 203C00003A3E                     move.l      #BlankSprite,d0
+  105 00.000000DE                      
+  106 00.000000DE 31400004             InitSpr2:   move.w      d0,4(a0)
+  107 00.000000E2 4840                             swap        d0
+  108 00.000000E4 3080                             move.w      d0,(a0)
+  109 00.000000E6 4840                             swap        d0
+  110 00.000000E8 41E80008                         lea         8(a0),a0
+  111 00.000000EC 51CFFFF0                         dbf         d7,InitSpr2
+  112 00.000000F0                      
+  113 00.000000F0 41F900000D24                     lea         Reflect+6,a0
+  114 00.000000F6 203C000025EA                     move.l      #Picture+44*220,d0
+  115 00.000000FC 263C00000018                     move.l      #24,d3
+  116 00.00000102 343C0047                         move.w      #71,d2              ; do 72 lines
+  117 00.00000106                      
+  118 00.00000106 2200                 Mirror:     move.l      d0,d1
+  119 00.00000108 31410004                         move.w      d1,4(a0)
+  120 00.0000010C 4841                             swap        d1
+  121 00.0000010E 31410000                         move.w      d1,0(a0)
+  122 00.00000112 048000000058                     subi.l      #88,d0
+  123 00.00000118 D1C3                             adda.l      d3,a0
+  124 00.0000011A B1FC00001036                     cmp.l       #Reflect2,a0
+  125 00.00000120 6D000008                         blt         Mirror2
+  126 00.00000124 263C00000010                     move.l      #16,d3
+  127 00.0000012A 51CAFFDA             Mirror2:    dbf         d2,Mirror
+  128 00.0000012E                      
+  129 00.0000012E                      ; this sets up the large text on the background screen
+  130 00.0000012E                      
+  131 00.0000012E 43F9000037C4                     lea         Text1,a1
+HiSoft GenAm 680x0 Macro Assembler v2.08      Page 7
+
+
+
+  132 00.00000134 45F9000037DB                     lea         Picture2+44*34+Text1Pos,a2
+  133 00.0000013A 6100065C                         bsr         DrawFont
+  134 00.0000013E                      
+  135 00.0000013E 43F9000037C8                     lea         Text2,a1
+  136 00.00000144 45F900003D4B                     lea         Picture2+44*66+Text2Pos,a2
+  137 00.0000014A 6100064C                         bsr         DrawFont
+  138 00.0000014E                      
+  139 00.0000014E 43F9000037D7                     lea         Text3,a1
+  140 00.00000154 45F90000485E                     lea         Picture2+44*130+Text3Pos,a2
+  141 00.0000015A 6100063C                         bsr         DrawFont
+  142 00.0000015E                      
+  143 00.0000015E 43F9000037D9                     lea         Text4,a1
+  144 00.00000164 45F900005355                     lea         Picture2+44*194+Text4Pos,a2
+  145 00.0000016A 6100062C                         bsr         DrawFont
+  146 00.0000016E                      
+  147 00.0000016E 43F9000037E1                     lea         Text5,a1
+  148 00.00000174 45F900005877                     lea         Picture2+44*224+Text5Pos,a2
+  149 00.0000017A 6100061C                         bsr         DrawFont
+  150 00.0000017E                      
+  151 00.0000017E                      ; point top text to correct screen position
+  152 00.0000017E                      
+  153 00.0000017E 203C000037CA                     move.l      #Picture2+44*34,d0      ; addr of top text
+  154 00.00000184 41F900000076                     lea         Wave,a0                 ; addr of copper list
+  155 00.0000018A 43F9000063CA                     lea         WaveAddr,a1             ; put screen addr here also
+  156 00.00000190 223C00000014                     move.l      #20,d1                  ; how much to add to a0
+  157 00.00000196 3E3C0039                         move.w      #57,d7                  ; do 58 lines
+  158 00.0000019A                      
+  159 00.0000019A 3140000A             WaveText:   move.w      d0,10(a0)               ; store addrs in copper list
+  160 00.0000019E 4840                             swap        d0
+  161 00.000001A0 31400006                         move.w      d0,6(a0)
+  162 00.000001A4 4840                             swap        d0
+  163 00.000001A6 22C0                             move.l      d0,(a1)+                ; store to WaveAddr
+  164 00.000001A8 06800000002C                     add.l       #44,d0
+  165 00.000001AE D1C1                             add.l       d1,a0
+  166 00.000001B0 B1FC000003D2                     cmp.l       #Main,a0
+  167 00.000001B6 66000008                         bne         WaveText1
+  168 00.000001BA 223C00000018                     move.l      #24,d1
+  169 00.000001C0 51CFFFD8             WaveText1:  dbf         d7,WaveText
+  170 00.000001C4                      
+  171 00.000001C4 41F900DFF000                     lea         _custom,a0
+  172 00.000001CA 217CFFFFFFFF0044                 move.l      #$ffffffff,bltafwm(a0)
+  173 00.000001D2 42680064                         clr.w       bltamod(a0)
+  174 00.000001D6 317C00180066                     move.w      #24,bltdmod(a0)
+  175 00.000001DC 217C000012BA0050                 move.l      #Logo,bltapth(a0)
+  176 00.000001E4 217C0000495E0054                 move.l      #Picture2+46*130+16,bltdpth(a0)
+  177 00.000001EC 317C09F00040                     move.w      #$09f0,bltcon0(a0)
+  178 00.000001F2 317C00000042                     move.w      #$0000,bltcon1(a0)
+  179 00.000001F8 317C054A0058                     move.w      #$054a,bltsize(a0)
+  180 00.000001FE                      
+  181 00.000001FE 43F900DFF000                     lea         _custom,a1
+  182 00.00000204 237C000000160080                 move.l      #CopList,cop1lch(a1)    ; use copper list
+  183 00.0000020C 337C00000088                     move.w      #0,copjmp1(a1)          ; start copper going
+  184 00.00000212                      
+  185 00.00000212                      ; initialize screen values
+  186 00.00000212                      
+  187 00.00000212 337C26000100                     move.w      #$2600,bplcon0(a1)  ; lo-res
+  188 00.00000218 337C00000102                     move.w      #$0000,bplcon1(a1)  ; no horizontal scroll
+HiSoft GenAm 680x0 Macro Assembler v2.08      Page 8
+
+
+
+  189 00.0000021E 337C00000104                     move.w      #$0000,bplcon2(a1)  ; normal priority
+  190 00.00000224 337C1771008E                     move.w      #$1771,diwstrt(a1)  ; start of display
+  191 00.0000022A 337C39D10090                     move.w      #$39d1,diwstop(a1)  ; end of display
+  192 00.00000230 337C00300092                     move.w      #$0030,ddfstrt(a1)  ; write to DDFSTRT
+  193 00.00000236 337C00D40094                     move.w      #$00d4,ddfstop(a1)  ; write to DDFSTOP
+  194 00.0000023C 337C00000108                     move.w      #$0000,bpl1mod(a1)  ; set modulo to 0 for odd bpls
+  195 00.00000242 337C0000010A                     move.w      #$0000,bpl2mod(a1)  ; sed modulo to 0 for even bpls
+  196 00.00000248 337C85E00096                     move.w      #%1000010111100000,dmacon(a1)
+  197 00.0000024E 337C08470192                     move.w      #$0847,color09(a1)
+  198 00.00000254 337C044401A2                     move.w      #$0444,color17(a1)
+  199 00.0000025A 337C088801A4                     move.w      #$0888,color18(a1)
+  200 00.00000260 337C0CCC01A6                     move.w      #$0ccc,color19(a1)
+  201 00.00000266                      
+  202 00.00000266 7001                             moveq       #(1<<sDepth)-1,d0   ; do 2 times
+  203 00.00000268 41F9000037EE                     lea         Colours,a0          ; address of screen colours
+  204 00.0000026E 43E90180                         lea         color00(a1),a1      ; chip colour registers
+  205 00.00000272 32D8                 CopyCol:    move.w      (a0)+,(a1)+         ; copy colours across
+  206 00.00000274 51C8FFFC                         dbf         d0,CopyCol
+  207 00.00000278                      
+  208 00.00000278 23FC000034F600000004 InitScroll: move.l      #Text,TextPtr       ; set pointer to begin of text
+  209 00.00000282 33FC000100000000                 move.w      #1,ScrollCount      ; scroll counter
+  210 00.0000028A 23FC000034420000343E             move.l      #SineTable,SinePtr  ; beginning of sine table
+  211 00.00000294 4279000034F4                     clr.w       PauseValue
+  212 00.0000029A 33FC000A00000008                 move.w      #Wave2Speed,WaveSpeed2
+  213 00.000002A2 33FC00010000000A                 move.w      #1,WaveDepth
+  214 00.000002AA 42790000000C                     clr.w       Wavy
+  215 00.000002B0 33FC00100000000E                 move.w      #$10,WavyDir
+  216 00.000002B8 33FC000200000012                 move.w      #2,WavyDir2
+  217 00.000002C0 33FC000100000010                 move.w      #Wave3Speed,WavyCount
+  218 00.000002C8 33FC011100000014                 move.w      #$111,GlowDir
+  219 00.000002D0 33FC000300000016                 move.w      #GlowDepth,GlowCount
+  220 00.000002D8 33FC000400000018                 move.w      #GlowSpeed,GlowCount2
+  221 00.000002E0                      
+  222 00.000002E0 61000500                         bsr         mt_init
+  223 00.000002E4                      
+  224 00.000002E4 203900DFF004         WaitScan:   move.l      _custom+vposr,d0
+  225 00.000002EA 02800001FF00                     and.l       #$0001ff00,d0
+  226 00.000002F0 B0BC0000FA00                     cmp.l       #$0000fa00,d0
+  227 00.000002F6 6600FFEC                         bne         WaitScan
+  228 00.000002FA                      
+  229 00.000002FA 537900000018                     subq.w      #1,GlowCount2
+  230 00.00000300 66000044                         bne         Glow1
+  231 00.00000304 33FC000400000018                 move.w      #GlowSpeed,GlowCount2
+  232 00.0000030C 41F90000002A                     lea         StarCols,a0
+  233 00.00000312 3E3900000014                     move.w      GlowDir,d7
+  234 00.00000318 DF680002                         add.w       d7,2(a0)
+  235 00.0000031C DF680006                         add.w       d7,6(a0)
+  236 00.00000320 DF68000A                         add.w       d7,10(a0)
+  237 00.00000324 537900000016                     subq.w      #1,GlowCount
+  238 00.0000032A 6600001A                         bne         Glow1
+  239 00.0000032E 33FC000300000016                 move.w      #GlowDepth,GlowCount
+  240 00.00000336 3C3900000014                     move.w      GlowDir,d6
+  241 00.0000033C CDFCFFFF                         muls        #-1,d6
+  242 00.00000340 33C600000014                     move.w      d6,GlowDir
+  243 00.00000346                      Glow1:
+  244 00.00000346                      
+  245 00.00000346                      ;           move.w      #$df2,_custom+color00
+HiSoft GenAm 680x0 Macro Assembler v2.08      Page 9
+
+
+
+  246 00.00000346                      
+  247 00.00000346 537900000008                     subq.w      #1,WaveSpeed2
+  248 00.0000034C 6C0000E6                         bge         NoWave
+  249 00.00000350 33FC000A00000008                 move.w      #Wave2Speed,WaveSpeed2
+  250 00.00000358                      
+  251 00.00000358 41F900003A42                     lea         WaveStatus,a0
+  252 00.0000035E 43F9000063CA                     lea         WaveAddr,a1
+  253 00.00000364 45F900000076                     lea         Wave,a2
+  254 00.0000036A 243C00000014                     move.l      #20,d2
+  255 00.00000370 7E06                             moveq       #6,d7               ; do 7 times
+  256 00.00000372                      
+  257 00.00000372 3010                 NewWave:    move.w      (a0),d0             ; get current wave status
+  258 00.00000374 B07C0007                         cmp.w       #7,d0               ; at normal position?
+  259 00.00000378 6600002A                         bne         NewWave2            ; no, jump forward
+  260 00.0000037C 5340                             subq.w      #1,d0               ; yes, decrease by 1
+  261 00.0000037E 3C3C0007                         move.w      #7,d6               ; do 8 lines
+  262 00.00000382                      
+  263 00.00000382 35590006             NewWave0:   move.w      (a1)+,6(a2)
+  264 00.00000386 3559000A                         move.w      (a1)+,10(a2)
+  265 00.0000038A D5C2                             add.l       d2,a2
+  266 00.0000038C B5FC000003D2                     cmp.l       #Main,a2
+  267 00.00000392 6D000008                         blt         NewWave1
+  268 00.00000396 243C00000018                     move.l      #24,d2
+  269 00.0000039C 51CEFFE4             NewWave1:   dbf         d6,NewWave0
+  270 00.000003A0                      
+  271 00.000003A0 60000072                         bra         NewWave8
+  272 00.000003A4                      
+  273 00.000003A4 3200                 NewWave2:   move.w      d0,d1               ; d1 = wave graphic offset
+  274 00.000003A6 3601                             move.w      d1,d3               ; d3 = WaveAddr offset
+  275 00.000003A8 D6790000000A                     add.w       WaveDepth,d3
+  276 00.000003AE B67C0006                         cmp.w       #6,d3
+  277 00.000003B2 6F000006                         ble         NewWave21
+  278 00.000003B6 363C0006                         move.w      #6,d3
+  279 00.000003BA C6FC0004             NewWave21:  mulu        #4,d3
+  280 00.000003BE 4A41                             tst.w       d1
+  281 00.000003C0 6700001A                         beq         NewWave5
+  282 00.000003C4 5341                             subq.w      #1,d1
+  283 00.000003C6                      
+  284 00.000003C6 D5C2                 NewWave3:   add.l       d2,a2
+  285 00.000003C8 B5FC000003D2                     cmp.l       #Main,a2
+  286 00.000003CE 6D000008                         blt         NewWave4
+  287 00.000003D2 243C00000018                     move.l      #24,d2
+  288 00.000003D8 51C9FFEC             NewWave4:   dbf         d1,NewWave3
+  289 00.000003DC                      
+  290 00.000003DC 357130000006         NewWave5:   move.w      0(a1,d3.w),6(a2)
+  291 00.000003E2 35713002000A                     move.w      2(a1,d3.w),10(a2)
+  292 00.000003E8 D3FC00000020                     add.l       #32,a1
+  293 00.000003EE 383C0007                         move.w      #7,d4
+  294 00.000003F2 9840                             sub.w       d0,d4
+  295 00.000003F4                      
+  296 00.000003F4 D5C2                 NewWave6:   add.l       d2,a2
+  297 00.000003F6 B5FC000003D2                     cmp.l       #Main,a2
+  298 00.000003FC 6D000008                         blt         NewWave7
+  299 00.00000400 243C00000018                     move.l      #24,d2
+  300 00.00000406 51CCFFEC             NewWave7:   dbf         d4,NewWave6
+  301 00.0000040A                      
+  302 00.0000040A 5340                             subq        #1,d0
+HiSoft GenAm 680x0 Macro Assembler v2.08      Page 10
+
+
+
+  303 00.0000040C 6C000006                         bge         NewWave8
+  304 00.00000410 303C0007                         move.w      #7,d0
+  305 00.00000414                      
+  306 00.00000414 30C0                 NewWave8:   move.w      d0,(a0)+
+  307 00.00000416 51CFFF5A                         dbf         d7,NewWave
+  308 00.0000041A                      
+  309 00.0000041A 52790000000A                     addq.w      #1,WaveDepth
+  310 00.00000420 0C7900020000000A                 cmp.w       #Wave2Depth+1,WaveDepth
+  311 00.00000428 6600000A                         bne         NoWave
+  312 00.0000042C 33FC00010000000A                 move.w      #1,WaveDepth
+  313 00.00000434                      
+  314 00.00000434 537900000010         NoWave:     subq.w      #1,WavyCount
+  315 00.0000043A 660000C8                         bne         Wavy4
+  316 00.0000043E 33FC000100000010                 move.w      #Wave3Speed,WavyCount
+  317 00.00000446                      
+  318 00.00000446 41F900000076                     lea         Wave,a0
+  319 00.0000044C 30390000000C                     move.w      Wavy,d0
+  320 00.00000452 323CFF0F                         move.w      #$ff0f,d1
+  321 00.00000456 36390000000E                     move.w      WavyDir,d3
+  322 00.0000045C 3A3900000012                     move.w      WavyDir2,d5
+  323 00.00000462 2C3C00000014                     move.l      #20,d6
+  324 00.00000468 3E3C0037                         move.w      #55,d7              ; do 56 times
+  325 00.0000046C                      
+  326 00.0000046C 3428000E             Wavy1:      move.w      14(a0),d2
+  327 00.00000470 C441                             and.w       d1,d2
+  328 00.00000472 8440                             or.w        d0,d2
+  329 00.00000474 3142000E                         move.w      d2,14(a0)
+  330 00.00000478 5345                             subq.w      #1,d5
+  331 00.0000047A 6600002A                         bne         Wavy12
+  332 00.0000047E 3A3C0002                         move.w      #2,d5
+  333 00.00000482 D043                             add.w       d3,d0
+  334 00.00000484 B07C0030                         cmp.w       #$30,d0
+  335 00.00000488 6600000E                         bne         Wavy11
+  336 00.0000048C 303C0010                         move.w      #$10,d0
+  337 00.00000490 363CFFF0                         move.w      #-$10,d3
+  338 00.00000494 60000010                         bra         Wavy12
+  339 00.00000498 4A40                 Wavy11:     tst.w       d0
+  340 00.0000049A 6C00000A                         bge         Wavy12
+  341 00.0000049E 303C0010                         move.w      #$10,d0
+  342 00.000004A2 363C0010                         move.w      #$10,d3
+  343 00.000004A6                      
+  344 00.000004A6 D1C6                 Wavy12:     add.l       d6,a0
+  345 00.000004A8 B1FC000003D2                     cmp.l       #Main,a0
+  346 00.000004AE 6D000008                         blt         Wavy2
+  347 00.000004B2 2C3C00000018                     move.l      #24,d6
+  348 00.000004B8 51CFFFB2             Wavy2:      dbf         d7,Wavy1
+  349 00.000004BC                      
+  350 00.000004BC 537900000012                     subq.w      #1,WavyDir2
+  351 00.000004C2 66000040                         bne         Wavy4
+  352 00.000004C6 33FC000200000012                 move.w      #2,WavyDir2
+  353 00.000004CE                      
+  354 00.000004CE 30390000000E                     move.w      WavyDir,d0
+  355 00.000004D4 D1790000000C                     add.w       d0,Wavy
+  356 00.000004DA 0C7900200000000C                 cmp.w       #$20,Wavy
+  357 00.000004E2 6600000E                         bne         Wavy3
+  358 00.000004E6 33FCFFF00000000E                 move.w      #-$10,WavyDir
+  359 00.000004EE 60000014                         bra         Wavy4
+HiSoft GenAm 680x0 Macro Assembler v2.08      Page 11
+
+
+
+  360 00.000004F2 4A790000000C         Wavy3:      tst.w       Wavy
+  361 00.000004F8 6600000A                         bne         Wavy4
+  362 00.000004FC 33FC00100000000E                 move.w      #$10,WavyDir
+  363 00.00000504                      Wavy4:
+  364 00.00000504                      
+  365 00.00000504                      ;           move.w      #$000,_custom+color00
+  366 00.00000504                      
+  367 00.00000504 203900DFF004         WaitScan2:  move.l      _custom+vposr,d0
+  368 00.0000050A 02800001FF00                     and.l       #$0001ff00,d0
+  369 00.00000510 B0BC00011A00                     cmp.l       #$00011a00,d0
+  370 00.00000516 6600FFEC                         bne         WaitScan2
+  371 00.0000051A                      
+  372 00.0000051A                      ;           move.w      #$a97,_custom+color00
+  373 00.0000051A                      
+  374 00.0000051A 41F90000397E         MoveSpr:    lea         SprSpeed,a0
+  375 00.00000520 43F9000037F2                     lea         SpritePos,a1
+  376 00.00000526 45F9000067B3                     lea         Sprites+1,a2
+  377 00.0000052C 3E3C005F                         move.w      #95,d7              ; do 96 times
+  378 00.00000530                      
+  379 00.00000530 3011                 MoveSpr1:   move.w      (a1),d0             ; get position
+  380 00.00000532 9058                             sub.w       (a0)+,d0            ; subtract x pos
+  381 00.00000534 6C000006                         bge         MoveSpr2            ; OK if x>=0
+  382 00.00000538 0640015F                         add.w       #351,d0             ; put back to right
+  383 00.0000053C 32C0                 MoveSpr2:   move.w      d0,(a1)+            ; store new x pos
+  384 00.0000053E 06400071                         add.w       #113,d0             ; calc real position
+  385 00.00000542 3200                             move.w      d0,d1
+  386 00.00000544 E249                             lsr.w       d1
+  387 00.00000546 14C1                             move.b      d1,(a2)+
+  388 00.00000548 528A                             addq.l      #1,a2
+  389 00.0000054A 02000001                         and.b       #$01,d0
+  390 00.0000054E 021200FE                         and.b       #%11111110,(a2)
+  391 00.00000552 8112                             or.b        d0,(a2)
+  392 00.00000554 45EA0006                         lea         6(a2),a2
+  393 00.00000558 51CFFFD6                         dbf         d7,MoveSpr1
+  394 00.0000055C                      
+  395 00.0000055C                      
+  396 00.0000055C                      ;           move.w      #$f27,_custom+color00
+  397 00.0000055C                      
+  398 00.0000055C 4A79000034F4                     tst.w       PauseValue
+  399 00.00000562 6700000C                         beq         TheScroll
+  400 00.00000566 5379000034F4                     subq.w      #1,PauseValue
+  401 00.0000056C 600000D4                         bra         CopySin
+  402 00.00000570                      
+  403 00.00000570 537900000000         TheScroll:  subq.w      #1,ScrollCount
+  404 00.00000576 66000080                         bne         Scroll
+  405 00.0000057A 33FC000800000000                 move.w      #ScrCount,ScrollCount
+  406 00.00000582                      
+  407 00.00000582                      ; this bit gets the next letter
+  408 00.00000582                      
+  409 00.00000582 4280                 NoPause:    clr.l       d0
+  410 00.00000584 207900000004                     movea.l     TextPtr,a0
+  411 00.0000058A 1018                             move.b      (a0)+,d0
+  412 00.0000058C B03C00FF                         cmp.b       #255,d0
+  413 00.00000590 6600000C                         bne         NotEnd
+  414 00.00000594 207C000034F6                     movea.l     #Text,a0
+  415 00.0000059A 103C0020                         move.b      #32,d0
+  416 00.0000059E                      
+HiSoft GenAm 680x0 Macro Assembler v2.08      Page 12
+
+
+
+  417 00.0000059E B03C0040             NotEnd:     cmp.b       #'@',d0
+  418 00.000005A2 66000014                         bne         NotEnd0
+  419 00.000005A6 33FC00C8000034F4                 move.w      #PauseLength*50,PauseValue
+  420 00.000005AE 23C800000004                     move.l      a0,TextPtr
+  421 00.000005B4 6000008C                         bra         CopySin
+  422 00.000005B8                      
+  423 00.000005B8 23C800000004         NotEnd0:    move.l      a0,TextPtr
+  424 00.000005BE 04000020                         sub.b       #32,d0
+  425 00.000005C2 4281                             clr.l       d1
+  426 00.000005C4 80FC0014                         divu        #20,d0
+  427 00.000005C8 1200                             move.b      d0,d1
+  428 00.000005CA 4240                             clr.w       d0
+  429 00.000005CC 4840                             swap        d0
+  430 00.000005CE 207C0000145E                     movea.l     #Font,a0
+  431 00.000005D4 C2FC0280                         mulu        #640,d1
+  432 00.000005D8 D080                             add.l       d0,d0
+  433 00.000005DA D1C0                             add.l       d0,a0
+  434 00.000005DC D1C1                             add.l       d1,a0
+  435 00.000005DE                      
+  436 00.000005DE                      ; a0 now points to the font graphic in memory
+  437 00.000005DE                      
+  438 00.000005DE 700F                             moveq       #15,d0              ; font is 16 lines high
+  439 00.000005E0 43F9000064DE                     lea         Backup+44,a1        ; destination
+  440 00.000005E6                      
+  441 00.000005E6                      ; copy the font to the backup screen
+  442 00.000005E6                      
+  443 00.000005E6 3290                 CopyFont:   move.w      (a0),(a1)
+  444 00.000005E8 D1FC00000028                     adda.l      #40,a0
+  445 00.000005EE D3FC00000030                     adda.l      #48,a1
+  446 00.000005F4 51C8FFF0                         dbf         d0,CopyFont
+  447 00.000005F8                      
+  448 00.000005F8                      ; now move the scroll to the left
+  449 00.000005F8                      
+  450 00.000005F8 41F900DFF000         Scroll:     lea         _custom,a0
+  451 00.000005FE                      
+  452 00.000005FE 082800060002         WaitBlit:   btst        #6,dmaconr(a0)
+  453 00.00000604 6600FFF8                         bne         WaitBlit
+  454 00.00000608                      
+  455 00.00000608 217C000064B20050                 move.l      #Backup,bltapth(a0)
+  456 00.00000610 217C000064B00054                 move.l      #Backup-2,bltdpth(a0)
+  457 00.00000618 317C00000064                     move.w      #0,bltamod(a0)
+  458 00.0000061E 317C00000066                     move.w      #0,bltdmod(a0)
+  459 00.00000624 317C3FFF0044                     move.w      #Fwm,bltafwm(a0)
+  460 00.0000062A 317CFFFF0046                     move.w      #$ffff,bltalwm(a0)
+  461 00.00000630 317CE9F00040                     move.w      #$09f0!Bshift,bltcon0(a0)
+  462 00.00000636 317C00000042                     move.w      #$0000,bltcon1(a0)
+  463 00.0000063C 317C04180058                     move.w      #$0418,bltsize(a0)
+  464 00.00000642                      
+  465 00.00000642 41F900DFF000         CopySin:    lea         _custom,a0
+  466 00.00000648                      
+  467 00.00000648 082800060002         WaitBlit2:  btst        #6,dmaconr(a0)
+  468 00.0000064E 6600FFF8                         bne         WaitBlit2
+  469 00.00000652                      
+  470 00.00000652                      ; first, clear the viewing screen
+  471 00.00000652                      
+  472 00.00000652 217C00000CD20054                 move.l      #Picture+44*74,bltdpth(a0)
+  473 00.0000065A 317C00000066                     move.w      #$0000,bltdmod(a0)
+HiSoft GenAm 680x0 Macro Assembler v2.08      Page 13
+
+
+
+  474 00.00000660 317C01000040                     move.w      #$0100,bltcon0(a0)
+  475 00.00000666 317C00000042                     move.w      #$0000,bltcon1(a0)
+  476 00.0000066C 317C24160058                     move.w      #$2416,bltsize(a0)
+  477 00.00000672                      
+  478 00.00000672 082800060002         WaitBlit3:  btst        #6,dmaconr(a0)
+  479 00.00000678 6600FFF8                         bne         WaitBlit3
+  480 00.0000067C                      
+  481 00.0000067C 22790000343E                     movea.l     SinePtr,a1          ; current sine position
+  482 00.00000682 247C000064B2                     movea.l     #Backup,a2          ; source bitmap
+  483 00.00000688 267C000017A6                     movea.l     #Picture+44*137,a3
+  484 00.0000068E 3E3C0057                         move.w      #87,d7              ; do 88 times
+  485 00.00000692 3C3CF000                         move.w      #%1111000000000000,d6   ; mask value
+  486 00.00000696 317C002E0064                     move.w      #46,bltamod(a0)
+  487 00.0000069C 317C002A0060                     move.w      #42,bltcmod(a0)
+  488 00.000006A2 317C002A0066                     move.w      #42,bltdmod(a0)
+  489 00.000006A8 317C0BFA0040                     move.w      #$0bfa,bltcon0(a0)
+  490 00.000006AE 317C00000042                     move.w      #$0000,bltcon1(a0)
+  491 00.000006B4 317CFFFF0046                     move.w      #$ffff,bltalwm(a0)
+  492 00.000006BA                      
+  493 00.000006BA 082800060002         DrawSin:    btst        #6,dmaconr(a0)
+  494 00.000006C0 6600FFF8                         bne         DrawSin
+  495 00.000006C4 4240                             clr.w       d0
+  496 00.000006C6 1011                             move.b      (a1),d0             ; get sine value
+  497 00.000006C8 43E90001                         lea         WaveWidth(a1),a1    ; go to next
+  498 00.000006CC B3FC000034F2                     cmp.l       #EndOfSine,a1       ; end of sine table?
+  499 00.000006D2 6D000008                         blt         NotEnd1             ; no, keep going
+  500 00.000006D6 227C00003442                     move.l      #SineTable,a1       ; yes, reset pointer
+  501 00.000006DC                      
+  502 00.000006DC 4880                 NotEnd1:    ext.w       d0                  ; change d0 into word value
+  503 00.000006DE C1FC002C                         muls        #44,d0              ; get screen offset
+  504 00.000006E2 D08B                             add.l       a3,d0               ; d0 now has dest address
+  505 00.000006E4                      
+  506 00.000006E4 214A0050                         move.l      a2,bltapth(a0)      ; source to blitter a
+  507 00.000006E8 21400048                         move.l      d0,bltcpth(a0)
+  508 00.000006EC 21400054                         move.l      d0,bltdpth(a0)      ; dest to blitter d
+  509 00.000006F0 31460044                         move.w      d6,bltafwm(a0)      ; mask bits
+  510 00.000006F4 317C04010058                     move.w      #$0401,bltsize(a0)  ; start blitter
+  511 00.000006FA                      
+  512 00.000006FA E84E                             lsr.w       #4,d6               ; rotate d6 4 bits to the right
+  513 00.000006FC 66000012                         bne         NotRotated          ; no, go forward
+  514 00.00000700 3C3CF000                         move.w      #%1111000000000000,d6   ; reset d6's value
+  515 00.00000704 D5FC00000002                     adda.l      #2,a2               ; increment source address
+  516 00.0000070A D7FC00000002                     adda.l      #2,a3               ; increment destination address
+  517 00.00000710                      
+  518 00.00000710 51CFFFA8             NotRotated: dbf         d7,DrawSin
+  519 00.00000714                      
+  520 00.00000714 20390000343E                     move.l      SinePtr,d0
+  521 00.0000071A 068000000001                     add.l       #WaveSpeed,d0
+  522 00.00000720 B0BC000034F2                     cmp.l       #EndOfSine,d0
+  523 00.00000726 6D000008                         blt         NotEnd2
+  524 00.0000072A 203C00003442                     move.l      #SineTable,d0
+  525 00.00000730 23C00000343E         NotEnd2:    move.l      d0,SinePtr
+  526 00.00000736                      
+  527 00.00000736 203900DFF004         WaitScan3:  move.l      _custom+vposr,d0
+  528 00.0000073C 02800001FF00                     and.l       #$0001ff00,d0
+  529 00.00000742 B0BC00009000                     cmp.l       #$00009000,d0
+  530 00.00000748 6600FFEC                         bne         WaitScan3
+HiSoft GenAm 680x0 Macro Assembler v2.08      Page 14
+
+
+
+  531 00.0000074C                      
+  532 00.0000074C 61000142                         bsr         mt_music
+  533 00.00000750                      
+  534 00.00000750                      ;           move.w      #$000,_custom+color00
+  535 00.00000750                      
+  536 00.00000750 0839000600BFE001                 btst        #6,$bfe001          ; wait for user to press
+  537 00.00000758 6600FB8A                         bne         WaitScan            ; mouse button
+  538 00.0000075C                      
+  539 00.0000075C                      
+  540 00.0000075C                      ; restore the system
+  541 00.0000075C                      
+  542 00.0000075C 61000110                         bsr         mt_end
+  543 00.00000760                      
+  544 00.00000760 2C7900000004                     movea.l     4,a6
+  545 00.00000766 4EAEFF82                         jsr         _LVOEnable(a6)
+  546 00.0000076A                      
+  547 00.0000076A 2C7900000012                     movea.l     GlibVal,a6
+  548 00.00000770 23EE002600DFF080                 move.l      $26(a6),_custom+cop1lch ; restore copper-list pointer
+  549 00.00000778                      
+  550 00.00000778 4EAEFE32                         jsr         _LVODisownBlitter(a6)
+  551 00.0000077C 33FC803000DFF096                 move.w      #%1000000000110000,_custom+dmacon   ; sprite disk on
+  552 00.00000784                      
+  553 00.00000784 103900BFE001                     move.b      $bfe001,d0          ; get the power led value
+  554 00.0000078A 020000FD                         and.b       #%11111101,d0       ; turn on the power led
+  555 00.0000078E 13C000BFE001                     move.b      d0,$bfe001          ; place it back
+  556 00.00000794                      
+  557 00.00000794 7000                             moveq       #0,d0               ; tell AmigaDOS everything's OK
+  558 00.00000796 4E75                             rts                             ; end of program
+  559 00.00000798                      
+  560 00.00000798                      
+  561 00.00000798                      ; this subroutine some large text onto the screen
+  562 00.00000798                      
+  563 00.00000798 264A                 DrawFont:   move.l      a2,a3
+  564 00.0000079A 4280                             clr.l       d0
+  565 00.0000079C 1019                             move.b      (a1)+,d0
+  566 00.0000079E 67000040                         beq         DrawFont2
+  567 00.000007A2 04000020             CalcFont:   sub.b       #32,d0
+  568 00.000007A6 4281                             clr.l       d1
+  569 00.000007A8 80FC000D                         divu        #13,d0
+  570 00.000007AC 1200                             move.b      d0,d1
+  571 00.000007AE 4240                             clr.w       d0
+  572 00.000007B0 4840                             swap        d0
+  573 00.000007B2 207C00001E5E                     movea.l     #Font2,a0
+  574 00.000007B8 C2FC0460                         mulu        #1120,d1
+  575 00.000007BC C0FC0003                         mulu        #3,d0
+  576 00.000007C0 D1C0                             add.l       d0,a0
+  577 00.000007C2 D1C1                             add.l       d1,a0
+  578 00.000007C4 3E3C001B                         move.w      #27,d7              ; do 28 times
+  579 00.000007C8 16D8                 DrawFont1:  move.b      (a0)+,(a3)+
+  580 00.000007CA 16D8                             move.b      (a0)+,(a3)+
+  581 00.000007CC 16D8                             move.b      (a0)+,(a3)+
+  582 00.000007CE 41E80025                         lea         37(a0),a0
+  583 00.000007D2 47EB0029                         lea         41(a3),a3
+  584 00.000007D6 51CFFFF0                         dbf         d7,DrawFont1
+  585 00.000007DA 568A                             addq.l      #3,a2
+  586 00.000007DC 6000FFBA                         bra         DrawFont
+  587 00.000007E0 4E75                 DrawFont2:  rts
+HiSoft GenAm 680x0 Macro Assembler v2.08      Page 15
+
+
+
+  588 00.000007E2                      
+    0 00.000007E2                                  include     df0:includes/NoiseTrackerCode.asm
+    1 00.000007E2 41F900003BB2         mt_init:    lea     mt_data,a0
+    2 00.000007E8 2248                             move.l  a0,a1
+    3 00.000007EA D3FC000003B8                     add.l   #$3b8,a1
+    4 00.000007F0 707F                             moveq   #$7f,d0
+    5 00.000007F2 7200                             moveq   #0,d1
+    6 00.000007F4 2401                 mt_loop:    move.l  d1,d2
+    7 00.000007F6 5340                             subq.w  #1,d0
+    8 00.000007F8 1219                 mt_lop2:    move.b  (a1)+,d1
+    9 00.000007FA B202                             cmp.b   d2,d1
+   10 00.000007FC 6EF6                             bgt.s   mt_loop
+   11 00.000007FE 51C8FFF8                         dbf     d0,mt_lop2
+   12 00.00000802 5202                             addq.b  #1,d2
+   13 00.00000804                      
+   14 00.00000804 43F900003AC6                     lea     mt_samplestarts,a1
+   15 00.0000080A E182                             asl.l   #8,d2
+   16 00.0000080C E582                             asl.l   #2,d2
+   17 00.0000080E 06820000043C                     add.l   #$43c,d2
+   18 00.00000814 D488                             add.l   a0,d2
+   19 00.00000816 2442                             move.l  d2,a2
+   20 00.00000818 701E                             moveq   #$1e,d0
+   21 00.0000081A 4292                 mt_lop3:    clr.l   (a2)
+   22 00.0000081C 22CA                             move.l  a2,(a1)+
+   23 00.0000081E 7200                             moveq   #0,d1
+   24 00.00000820 3228002A                         move.w  42(a0),d1
+   25 00.00000824 E381                             asl.l   #1,d1
+   26 00.00000826 D5C1                             add.l   d1,a2
+   27 00.00000828 D1FC0000001E                     add.l   #$1e,a0
+   28 00.0000082E 51C8FFEA                         dbf     d0,mt_lop3
+   29 00.00000832                      
+   30 00.00000832 0039000200BFE001                 or.b    #$2,$bfe001
+   31 00.0000083A 13FC000600003ABE                 move.b  #$6,mt_speed
+   32 00.00000842 427900DFF0A8                     clr.w   $dff0a8
+   33 00.00000848 427900DFF0B8                     clr.w   $dff0b8
+   34 00.0000084E 427900DFF0C8                     clr.w   $dff0c8
+   35 00.00000854 427900DFF0D8                     clr.w   $dff0d8
+   36 00.0000085A 423900003ABF                     clr.b   mt_songpos
+   37 00.00000860 423900003AC2                     clr.b   mt_counter
+   38 00.00000866 427900003AC0                     clr.w   mt_pattpos
+   39 00.0000086C 4E75                             rts
+   40 00.0000086E                      
+   41 00.0000086E 427900DFF0A8         mt_end:     clr.w   $dff0a8
+   42 00.00000874 427900DFF0B8                     clr.w   $dff0b8
+   43 00.0000087A 427900DFF0C8                     clr.w   $dff0c8
+   44 00.00000880 427900DFF0D8                     clr.w   $dff0d8
+   45 00.00000886 33FC000F00DFF096                 move.w  #$f,$dff096
+   46 00.0000088E 4E75                             rts
+   47 00.00000890                      
+   48 00.00000890 48E7F8F6             mt_music:   movem.l d0-d4/a0-a3/a5-a6,-(a7)
+   49 00.00000894 41F900003BB2                     lea     mt_data,a0
+   50 00.0000089A 523900003AC2                     addq.b  #$1,mt_counter
+   51 00.000008A0 103900003AC2                     move.b  mt_counter,D0
+   52 00.000008A6 B03900003ABE                     cmp.b   mt_speed,D0
+   53 00.000008AC 6D0A                             blt.s   mt_nonew
+   54 00.000008AE 423900003AC2                     clr.b   mt_counter
+   55 00.000008B4 600000A2                         bra     mt_getnew
+HiSoft GenAm 680x0 Macro Assembler v2.08      Page 16
+DF0:INCLUDES/NOISETRACKERCODE.ASM
+
+
+   56 00.000008B8                      
+   57 00.000008B8                      mt_nonew:
+   58 00.000008B8 4DF900003B42                     lea     mt_voice1,a6
+   59 00.000008BE 4BF900DFF0A0                     lea     $dff0a0,a5
+   60 00.000008C4 61000384                         bsr     mt_checkcom
+   61 00.000008C8 4DF900003B5E                     lea     mt_voice2,a6
+   62 00.000008CE 4BF900DFF0B0                     lea     $dff0b0,a5
+   63 00.000008D4 61000374                         bsr     mt_checkcom
+   64 00.000008D8 4DF900003B7A                     lea     mt_voice3,a6
+   65 00.000008DE 4BF900DFF0C0                     lea     $dff0c0,a5
+   66 00.000008E4 61000364                         bsr     mt_checkcom
+   67 00.000008E8 4DF900003B96                     lea     mt_voice4,a6
+   68 00.000008EE 4BF900DFF0D0                     lea     $dff0d0,a5
+   69 00.000008F4 61000354                         bsr     mt_checkcom
+   70 00.000008F8 60000264                         bra     mt_endr
+   71 00.000008FC                      
+   72 00.000008FC                      mt_arpeggio:
+   73 00.000008FC 7000                             moveq   #0,d0
+   74 00.000008FE 103900003AC2                     move.b  mt_counter,d0
+   75 00.00000904 81FC0003                         divs    #$3,d0
+   76 00.00000908 4840                             swap    d0
+   77 00.0000090A B07C0000                         cmp.w   #$0,d0
+   78 00.0000090E 671C                             beq.s   mt_arp2
+   79 00.00000910 B07C0002                         cmp.w   #$2,d0
+   80 00.00000914 670A                             beq.s   mt_arp1
+   81 00.00000916                      
+   82 00.00000916 7000                             moveq   #0,d0
+   83 00.00000918 102E0003                         move.b  $3(a6),d0
+   84 00.0000091C E808                             lsr.b   #4,d0
+   85 00.0000091E 6012                             bra.s   mt_arp3
+   86 00.00000920 7000                 mt_arp1:    moveq   #0,d0
+   87 00.00000922 102E0003                         move.b  $3(a6),d0
+   88 00.00000926 0200000F                         and.b   #$f,d0
+   89 00.0000092A 6006                             bra.s   mt_arp3
+   90 00.0000092C 342E0010             mt_arp2:    move.w  $10(a6),d2
+   91 00.00000930 6020                             bra.s   mt_arp4
+   92 00.00000932 E340                 mt_arp3:    asl.w   #1,d0
+   93 00.00000934 7200                             moveq   #0,d1
+   94 00.00000936 322E0010                         move.w  $10(a6),d1
+   95 00.0000093A 41F900003A72                     lea     mt_periods,a0
+   96 00.00000940 7E24                             moveq   #$24,d7
+   97 00.00000942                      mt_arploop:
+   98 00.00000942 34300000                         move.w  0(a0,d0.w),d2
+   99 00.00000946 B250                             cmp.w   (a0),d1
+  100 00.00000948 6C08                             bge.s   mt_arp4
+  101 00.0000094A 5488                             addq.l  #2,a0
+  102 00.0000094C 51CFFFF4                         dbf     d7,mt_arploop
+  103 00.00000950 4E75                             rts
+  104 00.00000952 3B420006             mt_arp4:    move.w  d2,$6(a5)
+  105 00.00000956 4E75                             rts
+  106 00.00000958                      
+  107 00.00000958                      mt_getnew:
+  108 00.00000958 41F900003BB2                     lea     mt_data,a0
+  109 00.0000095E 2648                             move.l  a0,a3
+  110 00.00000960 2448                             move.l  a0,a2
+  111 00.00000962 D7FC0000000C                     add.l   #$c,a3
+  112 00.00000968 D5FC000003B8                     add.l   #$3b8,a2
+HiSoft GenAm 680x0 Macro Assembler v2.08      Page 17
+DF0:INCLUDES/NOISETRACKERCODE.ASM
+
+
+  113 00.0000096E D1FC0000043C                     add.l   #$43c,a0
+  114 00.00000974                      
+  115 00.00000974 7000                             moveq   #0,d0
+  116 00.00000976 2200                             move.l  d0,d1
+  117 00.00000978 103900003ABF                     move.b  mt_songpos,d0
+  118 00.0000097E 12320000                         move.b  0(a2,d0.w),d1
+  119 00.00000982 E181                             asl.l   #8,d1
+  120 00.00000984 E581                             asl.l   #2,d1
+  121 00.00000986 D27900003AC0                     add.w   mt_pattpos,d1
+  122 00.0000098C 427900003AC4                     clr.w   mt_dmacon
+  123 00.00000992                      
+  124 00.00000992 4BF900DFF0A0                     lea     $dff0a0,a5
+  125 00.00000998 4DF900003B42                     lea     mt_voice1,a6
+  126 00.0000099E 612E                             bsr.s   mt_playvoice
+  127 00.000009A0 4BF900DFF0B0                     lea     $dff0b0,a5
+  128 00.000009A6 4DF900003B5E                     lea     mt_voice2,a6
+  129 00.000009AC 6120                             bsr.s   mt_playvoice
+  130 00.000009AE 4BF900DFF0C0                     lea     $dff0c0,a5
+  131 00.000009B4 4DF900003B7A                     lea     mt_voice3,a6
+  132 00.000009BA 6112                             bsr.s   mt_playvoice
+  133 00.000009BC 4BF900DFF0D0                     lea     $dff0d0,a5
+  134 00.000009C2 4DF900003B96                     lea     mt_voice4,a6
+  135 00.000009C8 6104                             bsr.s   mt_playvoice
+  136 00.000009CA 600000E4                         bra     mt_setdma
+  137 00.000009CE                      
+  138 00.000009CE                      mt_playvoice:
+  139 00.000009CE 2CB01800                         move.l  0(a0,d1.l),(a6)
+  140 00.000009D2 5881                             addq.l  #4,d1
+  141 00.000009D4 7400                             moveq   #0,d2
+  142 00.000009D6 142E0002                         move.b  $2(a6),d2
+  143 00.000009DA 020200F0                         and.b   #$f0,d2
+  144 00.000009DE E80A                             lsr.b   #4,d2
+  145 00.000009E0 1016                             move.b  (a6),d0
+  146 00.000009E2 020000F0                         and.b   #$f0,d0
+  147 00.000009E6 8400                             or.b    d0,d2
+  148 00.000009E8 4A02                             tst.b   d2
+  149 00.000009EA 6768                             beq.s   mt_setregs
+  150 00.000009EC 7600                             moveq   #0,d3
+  151 00.000009EE 43F900003AC6                     lea     mt_samplestarts,a1
+  152 00.000009F4 2802                             move.l  d2,d4
+  153 00.000009F6 5382                             subq.l  #$1,d2
+  154 00.000009F8 E582                             asl.l   #2,d2
+  155 00.000009FA C8FC001E                         mulu    #$1e,d4
+  156 00.000009FE 2D7128000004                     move.l  0(a1,d2.l),$4(a6)
+  157 00.00000A04 3D7348000008                     move.w  0(a3,d4.l),$8(a6)
+  158 00.00000A0A 3D7348020012                     move.w  $2(a3,d4.l),$12(a6)
+  159 00.00000A10 36334804                         move.w  $4(a3,d4.l),d3
+  160 00.00000A14 4A43                             tst.w   d3
+  161 00.00000A16 6726                             beq.s   mt_noloop
+  162 00.00000A18 242E0004                         move.l  $4(a6),d2
+  163 00.00000A1C E343                             asl.w   #1,d3
+  164 00.00000A1E D483                             add.l   d3,d2
+  165 00.00000A20 2D42000A                         move.l  d2,$a(a6)
+  166 00.00000A24 30334804                         move.w  $4(a3,d4.l),d0
+  167 00.00000A28 D0734806                         add.w   $6(a3,d4.l),d0
+  168 00.00000A2C 3D400008                         move.w  d0,8(a6)
+  169 00.00000A30 3D734806000E                     move.w  $6(a3,d4.l),$e(a6)
+HiSoft GenAm 680x0 Macro Assembler v2.08      Page 18
+DF0:INCLUDES/NOISETRACKERCODE.ASM
+
+
+  170 00.00000A36 3B6E00120008                     move.w  $12(a6),$8(a5)
+  171 00.00000A3C 6016                             bra.s   mt_setregs
+  172 00.00000A3E                      mt_noloop:
+  173 00.00000A3E 242E0004                         move.l  $4(a6),d2
+  174 00.00000A42 D483                             add.l   d3,d2
+  175 00.00000A44 2D42000A                         move.l  d2,$a(a6)
+  176 00.00000A48 3D734806000E                     move.w  $6(a3,d4.l),$e(a6)
+  177 00.00000A4E 3B6E00120008                     move.w  $12(a6),$8(a5)
+  178 00.00000A54                      mt_setregs:
+  179 00.00000A54 3016                             move.w  (a6),d0
+  180 00.00000A56 02400FFF                         and.w   #$fff,d0
+  181 00.00000A5A 670002D8                         beq     mt_checkcom2
+  182 00.00000A5E 102E0002                         move.b  $2(a6),d0
+  183 00.00000A62 0200000F                         and.b   #$F,d0
+  184 00.00000A66 B03C0003                         cmp.b   #$3,d0
+  185 00.00000A6A 6608                             bne.s   mt_setperiod
+  186 00.00000A6C 610000FE                         bsr     mt_setmyport
+  187 00.00000A70 600002C2                         bra     mt_checkcom2
+  188 00.00000A74                      mt_setperiod:
+  189 00.00000A74 3D560010                         move.w  (a6),$10(a6)
+  190 00.00000A78 026E0FFF0010                     and.w   #$fff,$10(a6)
+  191 00.00000A7E 302E0014                         move.w  $14(a6),d0
+  192 00.00000A82 33C000DFF096                     move.w  d0,$dff096
+  193 00.00000A88 422E001B                         clr.b   $1b(a6)
+  194 00.00000A8C                      
+  195 00.00000A8C 2AAE0004                         move.l  $4(a6),(a5)
+  196 00.00000A90 3B6E00080004                     move.w  $8(a6),$4(a5)
+  197 00.00000A96 302E0010                         move.w  $10(a6),d0
+  198 00.00000A9A 02400FFF                         and.w   #$fff,d0
+  199 00.00000A9E 3B400006                         move.w  d0,$6(a5)
+  200 00.00000AA2 302E0014                         move.w  $14(a6),d0
+  201 00.00000AA6 817900003AC4                     or.w    d0,mt_dmacon
+  202 00.00000AAC 60000286                         bra     mt_checkcom2
+  203 00.00000AB0                      
+  204 00.00000AB0                      mt_setdma:
+  205 00.00000AB0 303C012C                         move.w  #$12c,d0
+  206 00.00000AB4 51C8FFFE             mt_wait:    dbf     d0,mt_wait
+  207 00.00000AB8 303900003AC4                     move.w  mt_dmacon,d0
+  208 00.00000ABE 00408000                         or.w    #$8000,d0
+  209 00.00000AC2 33C000DFF096                     move.w  d0,$dff096
+  210 00.00000AC8 303C012C                         move.w  #$12c,d0
+  211 00.00000ACC 51C8FFFE             mt_wai2:    dbf     d0,mt_wai2
+  212 00.00000AD0 4BF900DFF000                     lea     $dff000,a5
+  213 00.00000AD6 4DF900003B96                     lea     mt_voice4,a6
+  214 00.00000ADC 2B6E000A00D0                     move.l  $a(a6),$d0(a5)
+  215 00.00000AE2 3B6E000E00D4                     move.w  $e(a6),$d4(a5)
+  216 00.00000AE8 4DF900003B7A                     lea     mt_voice3,a6
+  217 00.00000AEE 2B6E000A00C0                     move.l  $a(a6),$c0(a5)
+  218 00.00000AF4 3B6E000E00C4                     move.w  $e(a6),$c4(a5)
+  219 00.00000AFA 4DF900003B5E                     lea     mt_voice2,a6
+  220 00.00000B00 2B6E000A00B0                     move.l  $a(a6),$b0(a5)
+  221 00.00000B06 3B6E000E00B4                     move.w  $e(a6),$b4(a5)
+  222 00.00000B0C 4DF900003B42                     lea     mt_voice1,a6
+  223 00.00000B12 2B6E000A00A0                     move.l  $a(a6),$a0(a5)
+  224 00.00000B18 3B6E000E00A4                     move.w  $e(a6),$a4(a5)
+  225 00.00000B1E                      
+  226 00.00000B1E 0679001000003AC0                 add.w   #$10,mt_pattpos
+HiSoft GenAm 680x0 Macro Assembler v2.08      Page 19
+DF0:INCLUDES/NOISETRACKERCODE.ASM
+
+
+  227 00.00000B26 0C79040000003AC0                 cmp.w   #$400,mt_pattpos
+  228 00.00000B2E 662E                             bne.s   mt_endr
+  229 00.00000B30 427900003AC0         mt_nex:     clr.w   mt_pattpos
+  230 00.00000B36 423900003AC3                     clr.b   mt_break
+  231 00.00000B3C 523900003ABF                     addq.b  #1,mt_songpos
+  232 00.00000B42 0239007F00003ABF                 and.b   #$7f,mt_songpos
+  233 00.00000B4A 123900003ABF                     move.b  mt_songpos,d1
+  234 00.00000B50 B23900003F68                     cmp.b   mt_data+$3b6,d1
+  235 00.00000B56 6606                             bne.s   mt_endr
+  236 00.00000B58 423900003ABF                     clr.b   mt_songpos
+  237 00.00000B5E 4A3900003AC3         mt_endr:    tst.b   mt_break
+  238 00.00000B64 66CA                             bne.s   mt_nex
+  239 00.00000B66 4CDF6F1F                         movem.l (a7)+,d0-d4/a0-a3/a5-a6
+  240 00.00000B6A 4E75                             rts
+  241 00.00000B6C                      
+  242 00.00000B6C                      mt_setmyport:
+  243 00.00000B6C 3416                             move.w  (a6),d2
+  244 00.00000B6E 02420FFF                         and.w   #$fff,d2
+  245 00.00000B72 3D420018                         move.w  d2,$18(a6)
+  246 00.00000B76 302E0010                         move.w  $10(a6),d0
+  247 00.00000B7A 422E0016                         clr.b   $16(a6)
+  248 00.00000B7E B440                             cmp.w   d0,d2
+  249 00.00000B80 670A                             beq.s   mt_clrport
+  250 00.00000B82 6C0C                             bge.s   mt_rt
+  251 00.00000B84 1D7C00010016                     move.b  #$1,$16(a6)
+  252 00.00000B8A 4E75                             rts
+  253 00.00000B8C                      mt_clrport:
+  254 00.00000B8C 426E0018                         clr.w   $18(a6)
+  255 00.00000B90 4E75                 mt_rt:      rts
+  256 00.00000B92                      
+  257 00.00000B92                      mt_myport:
+  258 00.00000B92 102E0003                         move.b  $3(a6),d0
+  259 00.00000B96 6708                             beq.s   mt_myslide
+  260 00.00000B98 1D400017                         move.b  d0,$17(a6)
+  261 00.00000B9C 422E0003                         clr.b   $3(a6)
+  262 00.00000BA0                      mt_myslide:
+  263 00.00000BA0 4A6E0018                         tst.w   $18(a6)
+  264 00.00000BA4 67EA                             beq.s   mt_rt
+  265 00.00000BA6 7000                             moveq   #0,d0
+  266 00.00000BA8 102E0017                         move.b  $17(a6),d0
+  267 00.00000BAC 4A2E0016                         tst.b   $16(a6)
+  268 00.00000BB0 6620                             bne.s   mt_mysub
+  269 00.00000BB2 D16E0010                         add.w   d0,$10(a6)
+  270 00.00000BB6 302E0018                         move.w  $18(a6),d0
+  271 00.00000BBA B06E0010                         cmp.w   $10(a6),d0
+  272 00.00000BBE 6E0A                             bgt.s   mt_myok
+  273 00.00000BC0 3D6E00180010                     move.w  $18(a6),$10(a6)
+  274 00.00000BC6 426E0018                         clr.w   $18(a6)
+  275 00.00000BCA 3B6E00100006         mt_myok:    move.w  $10(a6),$6(a5)
+  276 00.00000BD0 4E75                             rts
+  277 00.00000BD2                      mt_mysub:
+  278 00.00000BD2 916E0010                         sub.w   d0,$10(a6)
+  279 00.00000BD6 302E0018                         move.w  $18(a6),d0
+  280 00.00000BDA B06E0010                         cmp.w   $10(a6),d0
+  281 00.00000BDE 6DEA                             blt.s   mt_myok
+  282 00.00000BE0 3D6E00180010                     move.w  $18(a6),$10(a6)
+  283 00.00000BE6 426E0018                         clr.w   $18(a6)
+HiSoft GenAm 680x0 Macro Assembler v2.08      Page 20
+DF0:INCLUDES/NOISETRACKERCODE.ASM
+
+
+  284 00.00000BEA 3B6E00100006                     move.w  $10(a6),$6(a5)
+  285 00.00000BF0 4E75                             rts
+  286 00.00000BF2                      
+  287 00.00000BF2 102E0003             mt_vib:     move.b  $3(a6),d0
+  288 00.00000BF6 6704                             beq.s   mt_vi
+  289 00.00000BF8 1D40001A                         move.b  d0,$1a(a6)
+  290 00.00000BFC                      
+  291 00.00000BFC 102E001B             mt_vi:      move.b  $1b(a6),d0
+  292 00.00000C00 49F900003A52                     lea     mt_sin,a4
+  293 00.00000C06 E448                             lsr.w   #$2,d0
+  294 00.00000C08 0240001F                         and.w   #$1f,d0
+  295 00.00000C0C 7400                             moveq   #0,d2
+  296 00.00000C0E 14340000                         move.b  0(a4,d0.w),d2
+  297 00.00000C12 102E001A                         move.b  $1a(a6),d0
+  298 00.00000C16 0240000F                         and.w   #$f,d0
+  299 00.00000C1A C4C0                             mulu    d0,d2
+  300 00.00000C1C EC4A                             lsr.w   #$6,d2
+  301 00.00000C1E 302E0010                         move.w  $10(a6),d0
+  302 00.00000C22 4A2E001B                         tst.b   $1b(a6)
+  303 00.00000C26 6B04                             bmi.s   mt_vibmin
+  304 00.00000C28 D042                             add.w   d2,d0
+  305 00.00000C2A 6002                             bra.s   mt_vib2
+  306 00.00000C2C                      mt_vibmin:
+  307 00.00000C2C 9042                             sub.w   d2,d0
+  308 00.00000C2E 3B400006             mt_vib2:    move.w  d0,$6(a5)
+  309 00.00000C32 102E001A                         move.b  $1a(a6),d0
+  310 00.00000C36 E448                             lsr.w   #$2,d0
+  311 00.00000C38 0240003C                         and.w   #$3c,d0
+  312 00.00000C3C D12E001B                         add.b   d0,$1b(a6)
+  313 00.00000C40 4E75                             rts
+  314 00.00000C42                      
+  315 00.00000C42 3B6E00100006         mt_nop:     move.w  $10(a6),$6(a5)
+  316 00.00000C48 4E75                             rts
+  317 00.00000C4A                      
+  318 00.00000C4A                      mt_checkcom:
+  319 00.00000C4A 302E0002                         move.w  $2(a6),d0
+  320 00.00000C4E 02400FFF                         and.w   #$fff,d0
+  321 00.00000C52 67EE                             beq.s   mt_nop
+  322 00.00000C54 102E0002                         move.b  $2(a6),d0
+  323 00.00000C58 0200000F                         and.b   #$f,d0
+  324 00.00000C5C 4A00                             tst.b   d0
+  325 00.00000C5E 6700FC9C                         beq     mt_arpeggio
+  326 00.00000C62 B03C0001                         cmp.b   #$1,d0
+  327 00.00000C66 6768                             beq.s   mt_portup
+  328 00.00000C68 B03C0002                         cmp.b   #$2,d0
+  329 00.00000C6C 67000094                         beq     mt_portdown
+  330 00.00000C70 B03C0003                         cmp.b   #$3,d0
+  331 00.00000C74 6700FF1C                         beq     mt_myport
+  332 00.00000C78 B03C0004                         cmp.b   #$4,d0
+  333 00.00000C7C 6700FF74                         beq     mt_vib
+  334 00.00000C80 3B6E00100006                     move.w  $10(a6),$6(a5)
+  335 00.00000C86 B03C000A                         cmp.b   #$a,d0
+  336 00.00000C8A 6702                             beq.s   mt_volslide
+  337 00.00000C8C 4E75                             rts
+  338 00.00000C8E                      
+  339 00.00000C8E                      mt_volslide:
+  340 00.00000C8E 7000                             moveq   #0,d0
+HiSoft GenAm 680x0 Macro Assembler v2.08      Page 21
+DF0:INCLUDES/NOISETRACKERCODE.ASM
+
+
+  341 00.00000C90 102E0003                         move.b  $3(a6),d0
+  342 00.00000C94 E808                             lsr.b   #4,d0
+  343 00.00000C96 4A00                             tst.b   d0
+  344 00.00000C98 671A                             beq.s   mt_voldown
+  345 00.00000C9A D16E0012                         add.w   d0,$12(a6)
+  346 00.00000C9E 0C6E00400012                     cmp.w   #$40,$12(a6)
+  347 00.00000CA4 6B06                             bmi.s   mt_vol2
+  348 00.00000CA6 3D7C00400012                     move.w  #$40,$12(a6)
+  349 00.00000CAC 3B6E00120008         mt_vol2:    move.w  $12(a6),$8(a5)
+  350 00.00000CB2 4E75                             rts
+  351 00.00000CB4                      
+  352 00.00000CB4                      mt_voldown:
+  353 00.00000CB4 7000                             moveq   #0,d0
+  354 00.00000CB6 102E0003                         move.b  $3(a6),d0
+  355 00.00000CBA 0200000F                         and.b   #$f,d0
+  356 00.00000CBE 916E0012                         sub.w   d0,$12(a6)
+  357 00.00000CC2 6A04                             bpl.s   mt_vol3
+  358 00.00000CC4 426E0012                         clr.w   $12(a6)
+  359 00.00000CC8 3B6E00120008         mt_vol3:    move.w  $12(a6),$8(a5)
+  360 00.00000CCE 4E75                             rts
+  361 00.00000CD0                      
+  362 00.00000CD0                      mt_portup:
+  363 00.00000CD0 7000                             moveq   #0,d0
+  364 00.00000CD2 102E0003                         move.b  $3(a6),d0
+  365 00.00000CD6 916E0010                         sub.w   d0,$10(a6)
+  366 00.00000CDA 302E0010                         move.w  $10(a6),d0
+  367 00.00000CDE 02400FFF                         and.w   #$fff,d0
+  368 00.00000CE2 B07C0071                         cmp.w   #$71,d0
+  369 00.00000CE6 6A0C                             bpl.s   mt_por2
+  370 00.00000CE8 026EF0000010                     and.w   #$f000,$10(a6)
+  371 00.00000CEE 006E00710010                     or.w    #$71,$10(a6)
+  372 00.00000CF4 302E0010             mt_por2:    move.w  $10(a6),d0
+  373 00.00000CF8 02400FFF                         and.w   #$fff,d0
+  374 00.00000CFC 3B400006                         move.w  d0,$6(a5)
+  375 00.00000D00 4E75                             rts
+  376 00.00000D02                      
+  377 00.00000D02                      mt_portdown:
+  378 00.00000D02 4240                             clr.w   d0
+  379 00.00000D04 102E0003                         move.b  $3(a6),d0
+  380 00.00000D08 D16E0010                         add.w   d0,$10(a6)
+  381 00.00000D0C 302E0010                         move.w  $10(a6),d0
+  382 00.00000D10 02400FFF                         and.w   #$fff,d0
+  383 00.00000D14 B07C0358                         cmp.w   #$358,d0
+  384 00.00000D18 6B0C                             bmi.s   mt_por3
+  385 00.00000D1A 026EF0000010                     and.w   #$f000,$10(a6)
+  386 00.00000D20 006E03580010                     or.w    #$358,$10(a6)
+  387 00.00000D26 302E0010             mt_por3:    move.w  $10(a6),d0
+  388 00.00000D2A 02400FFF                         and.w   #$fff,d0
+  389 00.00000D2E 3B400006                         move.w  d0,$6(a5)
+  390 00.00000D32 4E75                             rts
+  391 00.00000D34                      
+  392 00.00000D34                      mt_checkcom2:
+  393 00.00000D34 102E0002                         move.b  $2(a6),d0
+  394 00.00000D38 0200000F                         and.b   #$f,d0
+  395 00.00000D3C B03C000E                         cmp.b   #$e,d0
+  396 00.00000D40 671A                             beq.s   mt_setfilt
+  397 00.00000D42 B03C000D                         cmp.b   #$d,d0
+HiSoft GenAm 680x0 Macro Assembler v2.08      Page 22
+DF0:INCLUDES/NOISETRACKERCODE.ASM
+
+
+  398 00.00000D46 672E                             beq.s   mt_pattbreak
+  399 00.00000D48 B03C000B                         cmp.b   #$b,d0
+  400 00.00000D4C 6730                             beq.s   mt_posjmp
+  401 00.00000D4E B03C000C                         cmp.b   #$c,d0
+  402 00.00000D52 673E                             beq.s   mt_setvol
+  403 00.00000D54 B03C000F                         cmp.b   #$f,d0
+  404 00.00000D58 674E                             beq.s   mt_setspeed
+  405 00.00000D5A 4E75                             rts
+  406 00.00000D5C                      
+  407 00.00000D5C                      mt_setfilt:
+  408 00.00000D5C 102E0003                         move.b  $3(a6),d0
+  409 00.00000D60 02000001                         and.b   #$1,d0
+  410 00.00000D64 E300                             asl.b   #$1,d0
+  411 00.00000D66 023900FD00BFE001                 and.b   #$fd,$bfe001
+  412 00.00000D6E 813900BFE001                     or.b    d0,$bfe001
+  413 00.00000D74 4E75                             rts
+  414 00.00000D76                      mt_pattbreak:
+  415 00.00000D76 463900003AC3                     not.b   mt_break
+  416 00.00000D7C 4E75                             rts
+  417 00.00000D7E                      mt_posjmp:
+  418 00.00000D7E 102E0003                         move.b  $3(a6),d0
+  419 00.00000D82 5300                             subq.b  #$1,d0
+  420 00.00000D84 13C000003ABF                     move.b  d0,mt_songpos
+  421 00.00000D8A 463900003AC3                     not.b   mt_break
+  422 00.00000D90 4E75                             rts
+  423 00.00000D92                      mt_setvol:
+  424 00.00000D92 0C2E00400003                     cmp.b   #$40,$3(a6)
+  425 00.00000D98 6F06                             ble.s   mt_vol4
+  426 00.00000D9A 1D7C00400003                     move.b  #$40,$3(a6)
+  427 00.00000DA0 1B6E00030008         mt_vol4:    move.b  $3(a6),$8(a5)
+  428 00.00000DA6 4E75                             rts
+  429 00.00000DA8                      mt_setspeed:
+  430 00.00000DA8 102E0003                         move.b  $3(a6),d0
+  431 00.00000DAC 0240001F                         and.w   #$1f,d0
+  432 00.00000DB0 670C                             beq.s   mt_rts2
+  433 00.00000DB2 423900003AC2                     clr.b   mt_counter
+  434 00.00000DB8 13C000003ABE                     move.b  d0,mt_speed
+  435 00.00000DBE 4E75                 mt_rts2:    rts
+  590 00.00000DC0                      
+  591 00.00000DC0                      ;------------------------------------------------------------------
+  592 00.00000DC0                      
+  593 01.00000000                                  section     TdwIntro2,data_c
+  594 01.00000000                      
+  595 01.00000000 67726170686963732E6C Glib        dc.b        'graphics.library',0
+  596 01.00000016                      GlibVal     ds.l        1
+  597 01.00000016                      
+  598 01.00000016                      ; the copper list
+  599 01.00000016                      
+  600 01.00000016                      CopList
+  601 01.00000016 00E0000000E2000000E4     dc.w $E0,$0,$E2,$0,$E4,$0,$E6,$0,$104,$0
+  602 01.0000002A                      
+  603 01.0000002A                      StarCols
+  604 01.0000002A 01A2044401A4088801A6     dc.w $1a2,$444,$1a4,$888,$1a6,$ccc
+  605 01.00000036                      
+  606 01.00000036                      CopSpr
+  607 01.00000036 01200000012200000124     dc.w $120,$0,$122,$0,$124,$0,$126,$0
+  608 01.00000046 01280000012A0000012C     dc.w $128,$0,$12A,$0,$12C,$0,$12E,$0
+HiSoft GenAm 680x0 Macro Assembler v2.08      Page 23
+
+
+
+  609 01.00000056 01300000013200000134     dc.w $130,$0,$132,$0,$134,$0,$136,$0
+  610 01.00000066 01380000013A0000013C     dc.w $138,$0,$13A,$0,$13C,$0,$13E,$0
+  611 01.00000076                      
+  612 01.00000076                      Wave
+  613 01.00000076 3801FF0000E4000000E6     dc.w $3801,$ff00,$00e4,$0000,$00e6,$0000,$0102,$00,$0192,$110
+  614 01.0000008A 3901FF0000E4000000E6     dc.w $3901,$ff00,$00e4,$0000,$00e6,$0000,$0102,$00,$0192,$221
+  615 01.0000009E 3A01FF0000E4000000E6     dc.w $3a01,$ff00,$00e4,$0000,$00e6,$0000,$0102,$10,$0192,$332
+  616 01.000000B2 3B01FF0000E4000000E6     dc.w $3b01,$ff00,$00e4,$0000,$00e6,$0000,$0102,$10,$0192,$443
+  617 01.000000C6 3C01FF0000E4000000E6     dc.w $3c01,$ff00,$00e4,$0000,$00e6,$0000,$0102,$20,$0192,$554
+  618 01.000000DA 3D01FF0000E4000000E6     dc.w $3d01,$ff00,$00e4,$0000,$00e6,$0000,$0102,$20,$0192,$665
+  619 01.000000EE 3E01FF0000E4000000E6     dc.w $3e01,$ff00,$00e4,$0000,$00e6,$0000,$0102,$10,$0192,$776
+  620 01.00000102 3F01FF0000E4000000E6     dc.w $3f01,$ff00,$00e4,$0000,$00e6,$0000,$0102,$10,$0192,$886
+  621 01.00000116 4001FF0000E4000000E6     dc.w $4001,$ff00,$00e4,$0000,$00e6,$0000,$0102,$00,$0192,$997
+  622 01.0000012A 4101FF0000E4000000E6     dc.w $4101,$ff00,$00e4,$0000,$00e6,$0000,$0102,$00,$0192,$aa8
+  623 01.0000013E 4201FF0000E4000000E6     dc.w $4201,$ff00,$00e4,$0000,$00e6,$0000,$0102,$10,$0192,$bb9
+  624 01.00000152 4301FF0000E4000000E6     dc.w $4301,$ff00,$00e4,$0000,$00e6,$0000,$0102,$10,$0192,$cca
+  625 01.00000166 4401FF0000E4000000E6     dc.w $4401,$ff00,$00e4,$0000,$00e6,$0000,$0102,$20,$0192,$ddb
+  626 01.0000017A 4501FF0000E4000000E6     dc.w $4501,$ff00,$00e4,$0000,$00e6,$0000,$0102,$20,$0192,$ffc
+  627 01.0000018E 4601FF0000E4000000E6     dc.w $4601,$ff00,$00e4,$0000,$00e6,$0000,$0102,$10,$0192,$ddb
+  628 01.000001A2 4701FF0000E4000000E6     dc.w $4701,$ff00,$00e4,$0000,$00e6,$0000,$0102,$10,$0192,$cca
+  629 01.000001B6 4801FF0000E4000000E6     dc.w $4801,$ff00,$00e4,$0000,$00e6,$0000,$0102,$00,$0192,$bb9
+  630 01.000001CA 4901FF0000E4000000E6     dc.w $4901,$ff00,$00e4,$0000,$00e6,$0000,$0102,$00,$0192,$aa8
+  631 01.000001DE 4A01FF0000E4000000E6     dc.w $4a01,$ff00,$00e4,$0000,$00e6,$0000,$0102,$10,$0192,$997
+  632 01.000001F2 4B01FF0000E4000000E6     dc.w $4b01,$ff00,$00e4,$0000,$00e6,$0000,$0102,$10,$0192,$886
+  633 01.00000206 4C01FF0000E4000000E6     dc.w $4c01,$ff00,$00e4,$0000,$00e6,$0000,$0102,$20,$0192,$776
+  634 01.0000021A 4D01FF0000E4000000E6     dc.w $4d01,$ff00,$00e4,$0000,$00e6,$0000,$0102,$20,$0192,$665
+  635 01.0000022E 4E01FF0000E4000000E6     dc.w $4e01,$ff00,$00e4,$0000,$00e6,$0000,$0102,$10,$0192,$554
+  636 01.00000242 4F01FF0000E4000000E6     dc.w $4f01,$ff00,$00e4,$0000,$00e6,$0000,$0102,$10,$0192,$443
+  637 01.00000256 5001FF0000E4000000E6     dc.w $5001,$ff00,$00e4,$0000,$00e6,$0000,$0102,$00,$0192,$332
+  638 01.0000026A 5101FF0000E4000000E6     dc.w $5101,$ff00,$00e4,$0000,$00e6,$0000,$0102,$00,$0192,$221
+  639 01.0000027E 5201FF0000E4000000E6     dc.w $5201,$ff00,$00e4,$0000,$00e6,$0000,$0102,$10,$0192,$110
+  640 01.00000292 5301FF0000E4000000E6     dc.w $5301,$ff00,$00e4,$0000,$00e6,$0000,$0102,$10,$0192,$847
+  641 01.000002A6 5401FF0000E4000000E6     dc.w $5401,$ff00,$00e4,$0000,$00e6,$0000,$0102,$20,$0192,$847
+  642 01.000002BA 5501FF0000E4000000E6     dc.w $5501,$ff00,$00e4,$0000,$00e6,$0000,$0102,$20,$0192,$847
+  643 01.000002CE 5601FF0000E4000000E6     dc.w $5601,$ff00,$00e4,$0000,$00e6,$0000,$0102,$10,$0192,$847
+  644 01.000002E2 5701FF0000E4000000E6     dc.w $5701,$ff00,$00e4,$0000,$00e6,$0000,$0102,$10,$0192,$847
+  645 01.000002F6 5801FF0000E4000000E6     dc.w $5801,$ff00,$00e4,$0000,$00e6,$0000,$0102,$00,$0192,$011
+  646 01.0000030A 5901FF0000E4000000E6     dc.w $5901,$ff00,$00e4,$0000,$00e6,$0000,$0102,$00,$0192,$011
+  647 01.0000031E 5A01FF0000E4000000E6     dc.w $5a01,$ff00,$00e4,$0000,$00e6,$0000,$0102,$10,$0192,$122
+  648 01.00000332 5B01FF0000E4000000E6     dc.w $5b01,$ff00,$00e4,$0000,$00e6,$0000,$0102,$10,$0192,$233
+  649 01.00000346 5C01FF0000E4000000E6     dc.w $5c01,$ff00,$00e4,$0000,$00e6,$0000,$0102,$20,$0192,$244
+  650 01.0000035A 5D01FF0000E4000000E6     dc.w $5d01,$ff00,$00e4,$0000,$00e6,$0000,$0102,$20,$0192,$355
+  651 01.0000036E 5E01FF0000E4000000E6     dc.w $5e01,$ff00,$00e4,$0000,$00e6,$0000,$0102,$10,$0192,$467
+  652 01.00000382 5F01FF0000E4000000E6     dc.w $5f01,$ff00,$00e4,$0000,$00e6,$0000,$0102,$10,$0192,$478
+  653 01.00000396 6001FF0000E4000000E6     dc.w $6001,$ff00,$00e4,$0000,$00e6,$0000,$0102,$00,$0192,$589
+  654 01.000003AA 6101FF0000E4000000E6     dc.w $6101,$ff00,$00e4,$0000,$00e6,$0000,$0102,$00,$0192,$69a
+  655 01.000003BE 6201FF0000E4000000E6     dc.w $6201,$ff00,$00e4,$0000,$00e6,$0000,$0102,$10,$0192,$6ab
+  656 01.000003D2                      
+  657 01.000003D2                      Main
+  658 01.000003D2 6301FF0000E4000000E6     dc.w $6301,$ff00,$00e4,$0000,$00e6,$0000,$0102,$1d,$0182,$100,$0192,$7bc
+  659 01.000003EA 6401FF0000E4000000E6     dc.w $6401,$ff00,$00e4,$0000,$00e6,$0000,$0102,$2e,$0182,$200,$0192,$8ce
+  660 01.00000402 6501FF0000E4000000E6     dc.w $6501,$ff00,$00e4,$0000,$00e6,$0000,$0102,$2f,$0182,$200,$0192,$bdf
+  661 01.0000041A 6601FF0000E4000000E6     dc.w $6601,$ff00,$00e4,$0000,$00e6,$0000,$0102,$1e,$0182,$300,$0192,$8ce
+  662 01.00000432 6701FF0000E4000000E6     dc.w $6701,$ff00,$00e4,$0000,$00e6,$0000,$0102,$1d,$0182,$300,$0192,$7bc
+  663 01.0000044A 6801FF0000E4000000E6     dc.w $6801,$ff00,$00e4,$0000,$00e6,$0000,$0102,$0c,$0182,$400,$0192,$6ab
+  664 01.00000462 6901FF0000E4000000E6     dc.w $6901,$ff00,$00e4,$0000,$00e6,$0000,$0102,$0b,$0182,$400,$0192,$69a
+  665 01.0000047A 6A01FF0000E4000000E6     dc.w $6A01,$ff00,$00e4,$0000,$00e6,$0000,$0102,$1a,$0182,$500,$0192,$589
+HiSoft GenAm 680x0 Macro Assembler v2.08      Page 24
+
+
+
+  666 01.00000492 6B01FF0000E4000000E6     dc.w $6B01,$ff00,$00e4,$0000,$00e6,$0000,$0102,$19,$0182,$500,$0192,$478
+  667 01.000004AA 6C01FF0000E4000000E6     dc.w $6C01,$ff00,$00e4,$0000,$00e6,$0000,$0102,$28,$0182,$600,$0192,$467
+  668 01.000004C2 6D01FF0000E4000000E6     dc.w $6D01,$ff00,$00e4,$0000,$00e6,$0000,$0102,$27,$0182,$600,$0192,$355
+  669 01.000004DA 6E01FF0000E4000000E6     dc.w $6E01,$ff00,$00e4,$0000,$00e6,$0000,$0102,$6,$0182,$700,$0192,$244
+  670 01.000004F2 6F01FF0000E4000000E6     dc.w $6F01,$ff00,$00e4,$0000,$00e6,$0000,$0102,$5,$0182,$700,$0192,$233
+  671 01.0000050A 7001FF0000E4000000E6     dc.w $7001,$ff00,$00e4,$0000,$00e6,$0000,$0102,$4,$0182,$800,$0192,$122
+  672 01.00000522 7101FF0000E4000000E6     dc.w $7101,$ff00,$00e4,$0000,$00e6,$0000,$0102,$3,$0182,$800,$0192,$011
+  673 01.0000053A 7201FF00010200020182     dc.w $7201,$ff00,$0102,$2,$0182,$900,$0192,$011
+  674 01.0000054A 7301FF00010200010182     dc.w $7301,$ff00,$0102,$1,$0182,$900,$0192,$847
+  675 01.0000055A 7401FF00010200000182     dc.w $7401,$ff00,$0102,$0,$0182,$A00,$0192,$847
+  676 01.0000056A 7501FF00010200010182     dc.w $7501,$ff00,$0102,$1,$0182,$A00,$0192,$847
+  677 01.0000057A 7601FF00010200020182     dc.w $7601,$ff00,$0102,$2,$0182,$B00,$0192,$847
+  678 01.0000058A 7701FF00010200030182     dc.w $7701,$ff00,$0102,$3,$0182,$B00,$0192,$847
+  679 01.0000059A 7801FF00010200040182     dc.w $7801,$ff00,$0102,$4,$0182,$C00,$0192,$847
+  680 01.000005AA 7901FF00010200050182     dc.w $7901,$ff00,$0102,$5,$0182,$C00,$0192,$847
+  681 01.000005BA 7A01FF00010200060182     dc.w $7A01,$ff00,$0102,$6,$0182,$D00,$0192,$847
+  682 01.000005CA 7B01FF00010200070182     dc.w $7B01,$ff00,$0102,$7,$0182,$D00,$0192,$847
+  683 01.000005DA 7C01FF00010200080182     dc.w $7C01,$ff00,$0102,$8,$0182,$E00,$0192,$847
+  684 01.000005EA 7D01FF00010200090182     dc.w $7D01,$ff00,$0102,$9,$0182,$E00,$0192,$847
+  685 01.000005FA 7E01FF000102000A0182     dc.w $7E01,$ff00,$0102,$a,$0182,$F00,$0192,$847
+  686 01.0000060A 7F01FF000102000B0182     dc.w $7F01,$ff00,$0102,$b,$0182,$F00,$0192,$847
+  687 01.0000061A 8001FF000102000C0182     dc.w $8001,$ff00,$0102,$c,$0182,$F10,$0192,$847
+  688 01.0000062A 8101FF000102000D0182     dc.w $8101,$ff00,$0102,$d,$0182,$F10,$0192,$847
+  689 01.0000063A 8201FF000102000E0182     dc.w $8201,$ff00,$0102,$e,$0182,$F20,$0192,$847
+  690 01.0000064A 8301FF000102000F0182     dc.w $8301,$ff00,$0102,$f,$0182,$F20,$0192,$847
+  691 01.0000065A 8401FF000102000E0182     dc.w $8401,$ff00,$0102,$e,$0182,$F30,$0192,$847
+  692 01.0000066A 8501FF000102000D0182     dc.w $8501,$ff00,$0102,$d,$0182,$F30,$0192,$847
+  693 01.0000067A 8601FF000102000C0182     dc.w $8601,$ff00,$0102,$c,$0182,$F40,$0192,$847
+  694 01.0000068A 8701FF000102000B0182     dc.w $8701,$ff00,$0102,$b,$0182,$F40,$0192,$847
+  695 01.0000069A 8801FF000102000A0182     dc.w $8801,$ff00,$0102,$a,$0182,$F50,$0192,$847
+  696 01.000006AA 8901FF00010200090182     dc.w $8901,$ff00,$0102,$9,$0182,$F50,$0192,$847
+  697 01.000006BA 8A01FF00010200080182     dc.w $8A01,$ff00,$0102,$8,$0182,$F60,$0192,$847
+  698 01.000006CA 8B01FF00010200070182     dc.w $8B01,$ff00,$0102,$7,$0182,$F60,$0192,$847
+  699 01.000006DA 8C01FF00010200060182     dc.w $8C01,$ff00,$0102,$6,$0182,$F70,$0192,$847
+  700 01.000006EA 8D01FF00010200050182     dc.w $8D01,$ff00,$0102,$5,$0182,$F70,$0192,$847
+  701 01.000006FA 8E01FF00010200040182     dc.w $8E01,$ff00,$0102,$4,$0182,$F80,$0192,$847
+  702 01.0000070A 8F01FF00010200030182     dc.w $8F01,$ff00,$0102,$3,$0182,$F80,$0192,$847
+  703 01.0000071A 9001FF00010200020182     dc.w $9001,$ff00,$0102,$2,$0182,$F90,$0192,$847
+  704 01.0000072A 9101FF00010200010182     dc.w $9101,$ff00,$0102,$1,$0182,$F90,$0192,$847
+  705 01.0000073A 9201FF00010200000182     dc.w $9201,$ff00,$0102,$0,$0182,$FA0,$0192,$847
+  706 01.0000074A 9301FF00010200010182     dc.w $9301,$ff00,$0102,$1,$0182,$FA0,$0192,$847
+  707 01.0000075A 9401FF00010200020182     dc.w $9401,$ff00,$0102,$2,$0182,$FB0,$0192,$847
+  708 01.0000076A 9501FF00010200030182     dc.w $9501,$ff00,$0102,$3,$0182,$FB0,$0192,$847
+  709 01.0000077A 9601FF00010200040182     dc.w $9601,$ff00,$0102,$4,$0182,$FC0,$0192,$847
+  710 01.0000078A 9701FF00010200050182     dc.w $9701,$ff00,$0102,$5,$0182,$FC0,$0192,$847
+  711 01.0000079A 9801FF00010200060182     dc.w $9801,$ff00,$0102,$6,$0182,$FD0,$0192,$847
+  712 01.000007AA 9901FF00010200070182     dc.w $9901,$ff00,$0102,$7,$0182,$FD0,$0192,$306
+  713 01.000007BA 9A01FF00010200080182     dc.w $9A01,$ff00,$0102,$8,$0182,$FE0,$0192,$60c
+  714 01.000007CA 9B01FF00010200090182     dc.w $9B01,$ff00,$0102,$9,$0182,$FE0,$0192,$72c
+  715 01.000007DA 9C01FF000102000A0182     dc.w $9C01,$ff00,$0102,$a,$0182,$FF0,$0192,$83c
+  716 01.000007EA 9D01FF000102000B0182     dc.w $9D01,$ff00,$0102,$b,$0182,$FF0,$0192,$94d
+  717 01.000007FA 9E01FF000102000C0182     dc.w $9E01,$ff00,$0102,$c,$0182,$FF1,$0192,$95d
+  718 01.0000080A 9F01FF000102000D0182     dc.w $9F01,$ff00,$0102,$d,$0182,$FF1,$0192,$a6d
+  719 01.0000081A A001FF000102000E0182     dc.w $A001,$ff00,$0102,$e,$0182,$FF2,$0192,$a7d
+  720 01.0000082A A101FF000102000F0182     dc.w $A101,$ff00,$0102,$f,$0182,$FF2,$0192,$b8e
+  721 01.0000083A A201FF000102000E0182     dc.w $A201,$ff00,$0102,$e,$0182,$FF3,$0192,$c9e
+  722 01.0000084A A301FF000102000D0182     dc.w $A301,$ff00,$0102,$d,$0182,$FF3,$0192,$cae
+HiSoft GenAm 680x0 Macro Assembler v2.08      Page 25
+
+
+
+  723 01.0000085A A401FF000102000C0182     dc.w $A401,$ff00,$0102,$c,$0182,$FF4,$0192,$dbe
+  724 01.0000086A A501FF000102000B0182     dc.w $A501,$ff00,$0102,$b,$0182,$FF4,$0192,$dbf
+  725 01.0000087A A601FF000102000A0182     dc.w $A601,$ff00,$0102,$a,$0182,$FF5,$0192,$dbe
+  726 01.0000088A A701FF00010200090182     dc.w $A701,$ff00,$0102,$9,$0182,$FF5,$0192,$cae
+  727 01.0000089A A801FF00010200080182     dc.w $A801,$ff00,$0102,$8,$0182,$FF6,$0192,$c9e
+  728 01.000008AA A901FF00010200070182     dc.w $A901,$ff00,$0102,$7,$0182,$FF6,$0192,$b8e
+  729 01.000008BA AA01FF00010200060182     dc.w $AA01,$ff00,$0102,$6,$0182,$FF7,$0192,$a7d
+  730 01.000008CA AB01FF00010200050182     dc.w $AB01,$ff00,$0102,$5,$0182,$FF7,$0192,$a6d
+  731 01.000008DA AC01FF00010200040182     dc.w $AC01,$ff00,$0102,$4,$0182,$FF8,$0192,$95d
+  732 01.000008EA AD01FF00010200030182     dc.w $AD01,$ff00,$0102,$3,$0182,$FF8,$0192,$94d
+  733 01.000008FA AE01FF00010200020182     dc.w $AE01,$ff00,$0102,$2,$0182,$FF9,$0192,$83c
+  734 01.0000090A AF01FF00010200010182     dc.w $AF01,$ff00,$0102,$1,$0182,$FF9,$0192,$72c
+  735 01.0000091A B001FF00010200000182     dc.w $B001,$ff00,$0102,$0,$0182,$FFA,$0192,$60c
+  736 01.0000092A B101FF00010200010182     dc.w $B101,$ff00,$0102,$1,$0182,$FFA,$0192,$60c
+  737 01.0000093A B201FF00010200020182     dc.w $B201,$ff00,$0102,$2,$0182,$FFB,$0192,$306
+  738 01.0000094A B301FF00010200030182     dc.w $B301,$ff00,$0102,$3,$0182,$FFB,$0192,$847
+  739 01.0000095A B401FF00010200040182     dc.w $B401,$ff00,$0102,$4,$0182,$FFC,$0192,$847
+  740 01.0000096A B501FF00010200050182     dc.w $B501,$ff00,$0102,$5,$0182,$FFC,$0192,$847
+  741 01.0000097A B601FF00010200060182     dc.w $B601,$ff00,$0102,$6,$0182,$FFD,$0192,$847
+  742 01.0000098A B701FF00010200070182     dc.w $B701,$ff00,$0102,$7,$0182,$FFD,$0192,$847
+  743 01.0000099A B801FF00010200080182     dc.w $B801,$ff00,$0102,$8,$0182,$FFE,$0192,$847
+  744 01.000009AA B901FF00010200090182     dc.w $B901,$ff00,$0102,$9,$0182,$FFE,$0192,$847
+  745 01.000009BA BA01FF000102000A0182     dc.w $BA01,$ff00,$0102,$a,$0182,$FFF,$0192,$847
+  746 01.000009CA BB01FF000102000B0182     dc.w $BB01,$ff00,$0102,$b,$0182,$FFF,$0192,$847
+  747 01.000009DA BC01FF000102000C0182     dc.w $BC01,$ff00,$0102,$c,$0182,$FEE,$0192,$847
+  748 01.000009EA BD01FF000102000D0182     dc.w $BD01,$ff00,$0102,$d,$0182,$FEE,$0192,$847
+  749 01.000009FA BE01FF000102000E0182     dc.w $BE01,$ff00,$0102,$e,$0182,$FDD,$0192,$847
+  750 01.00000A0A BF01FF000102000F0182     dc.w $BF01,$ff00,$0102,$f,$0182,$FDD,$0192,$847
+  751 01.00000A1A C001FF000102000E0182     dc.w $C001,$ff00,$0102,$e,$0182,$FCC,$0192,$847
+  752 01.00000A2A C101FF000102000D0182     dc.w $C101,$ff00,$0102,$d,$0182,$FCC,$0192,$847
+  753 01.00000A3A C201FF000102000C0182     dc.w $C201,$ff00,$0102,$c,$0182,$FBB,$0192,$847
+  754 01.00000A4A C301FF000102000B0182     dc.w $C301,$ff00,$0102,$b,$0182,$FBB,$0192,$847
+  755 01.00000A5A C401FF000102000A0182     dc.w $C401,$ff00,$0102,$a,$0182,$FAA,$0192,$847
+  756 01.00000A6A C501FF00010200090182     dc.w $C501,$ff00,$0102,$9,$0182,$FAA,$0192,$847
+  757 01.00000A7A C601FF00010200080182     dc.w $C601,$ff00,$0102,$8,$0182,$F88,$0192,$847
+  758 01.00000A8A C701FF00010200070182     dc.w $C701,$ff00,$0102,$7,$0182,$F88,$0192,$847
+  759 01.00000A9A C801FF00010200060182     dc.w $C801,$ff00,$0102,$6,$0182,$F66,$0192,$847
+  760 01.00000AAA C901FF00010200050182     dc.w $C901,$ff00,$0102,$5,$0182,$F66,$0192,$847
+  761 01.00000ABA CA01FF00010200040182     dc.w $CA01,$ff00,$0102,$4,$0182,$F44,$0192,$847
+  762 01.00000ACA CB01FF00010200030182     dc.w $CB01,$ff00,$0102,$3,$0182,$F44,$0192,$847
+  763 01.00000ADA CC01FF00010200020182     dc.w $CC01,$ff00,$0102,$2,$0182,$F22,$0192,$847
+  764 01.00000AEA CD01FF00010200010182     dc.w $CD01,$ff00,$0102,$1,$0182,$F22,$0192,$847
+  765 01.00000AFA CE01FF00010200000182     dc.w $CE01,$ff00,$0102,$0,$0182,$F00,$0192,$847
+  766 01.00000B0A CF01FF00010200010182     dc.w $CF01,$ff00,$0102,$1,$0182,$F00,$0192,$847
+  767 01.00000B1A D001FF00010200020182     dc.w $D001,$ff00,$0102,$2,$0182,$E00,$0192,$847
+  768 01.00000B2A D101FF00010200030182     dc.w $D101,$ff00,$0102,$3,$0182,$E00,$0192,$847
+  769 01.00000B3A D201FF00010200040182     dc.w $D201,$ff00,$0102,$4,$0182,$D00,$0192,$847
+  770 01.00000B4A D301FF00010200050182     dc.w $D301,$ff00,$0102,$5,$0182,$D00,$0192,$847
+  771 01.00000B5A D401FF00010200060182     dc.w $D401,$ff00,$0102,$6,$0182,$C00,$0192,$847
+  772 01.00000B6A D501FF00010200070182     dc.w $D501,$ff00,$0102,$7,$0182,$C00,$0192,$847
+  773 01.00000B7A D601FF00010200080182     dc.w $D601,$ff00,$0102,$8,$0182,$B00,$0192,$847
+  774 01.00000B8A D701FF00010200090182     dc.w $D701,$ff00,$0102,$9,$0182,$B00,$0192,$847
+  775 01.00000B9A D801FF000102000A0182     dc.w $D801,$ff00,$0102,$a,$0182,$A00,$0192,$847
+  776 01.00000BAA D901FF000102000B0182     dc.w $D901,$ff00,$0102,$b,$0182,$A00,$0192,$111
+  777 01.00000BBA DA01FF000102000C0182     dc.w $DA01,$ff00,$0102,$c,$0182,$900,$0192,$222
+  778 01.00000BCA DB01FF000102000D0182     dc.w $DB01,$ff00,$0102,$d,$0182,$900,$0192,$333
+  779 01.00000BDA DC01FF000102000E0182     dc.w $DC01,$ff00,$0102,$e,$0182,$800,$0192,$444
+HiSoft GenAm 680x0 Macro Assembler v2.08      Page 26
+
+
+
+  780 01.00000BEA DD01FF000102000F0182     dc.w $DD01,$ff00,$0102,$f,$0182,$800,$0192,$555
+  781 01.00000BFA DE01FF000102000E0182     dc.w $DE01,$ff00,$0102,$e,$0182,$700,$0192,$666
+  782 01.00000C0A DF01FF000102000D0182     dc.w $DF01,$ff00,$0102,$d,$0182,$700,$0192,$777
+  783 01.00000C1A E001FF000102000C0182     dc.w $E001,$ff00,$0102,$c,$0182,$600,$0192,$888
+  784 01.00000C2A E101FF000102000B0182     dc.w $E101,$ff00,$0102,$b,$0182,$600,$0192,$999
+  785 01.00000C3A E201FF000102000A0182     dc.w $E201,$ff00,$0102,$a,$0182,$500,$0192,$aaa
+  786 01.00000C4A E301FF00010200090182     dc.w $E301,$ff00,$0102,$9,$0182,$500,$0192,$bbb
+  787 01.00000C5A E401FF00010200080182     dc.w $E401,$ff00,$0102,$8,$0182,$400,$0192,$ddd
+  788 01.00000C6A E501FF00010200070182     dc.w $E501,$ff00,$0102,$7,$0182,$400,$0192,$eee
+  789 01.00000C7A E601FF00010200060182     dc.w $E601,$ff00,$0102,$6,$0182,$300,$0192,$fff
+  790 01.00000C8A E701FF00010200050182     dc.w $E701,$ff00,$0102,$5,$0182,$300,$0192,$eee
+  791 01.00000C9A E801FF00010200040182     dc.w $E801,$ff00,$0102,$4,$0182,$200,$0192,$ddd
+  792 01.00000CAA E901FF00010200030182     dc.w $E901,$ff00,$0102,$3,$0182,$200,$0192,$bbb
+  793 01.00000CBA EA01FF00010200020182     dc.w $EA01,$ff00,$0102,$2,$0182,$100,$0192,$aaa
+  794 01.00000CCA EB01FF00010200010182     dc.w $EB01,$ff00,$0102,$1,$0182,$100,$0192,$999
+  795 01.00000CDA EC01FF00010200010182     dc.w $ec01,$ff00,$0102,$1,$0182,$000,$0192,$888
+  796 01.00000CEA ED01FF00010200010182     dc.w $ed01,$ff00,$0102,$1,$0182,$000,$0192,$777
+  797 01.00000CFA EE01FF00010200010182     dc.w $ee01,$ff00,$0102,$1,$0182,$000,$0192,$666
+  798 01.00000D0A EF01FF00010200010182     dc.w $ef01,$ff00,$0102,$1,$0182,$000,$0192,$555,$104,$40
+  799 01.00000D1E                      
+  800 01.00000D1E                      Reflect
+  801 01.00000D1E F001FF0000E0000000E2     dc.w $F001,$FF00,$E0,$0,$E2,$0,$0102,$00,$182,$0,$0192,$0444
+  802 01.00000D36 F101FF0000E0000000E2     dc.w $F101,$FF00,$E0,$0,$E2,$0,$0102,$00,$182,$0,$0192,$0333
+  803 01.00000D4E F201FF0000E0000000E2     dc.w $F201,$FF00,$E0,$0,$E2,$0,$0102,$00,$182,$0,$0192,$0222
+  804 01.00000D66 F301FF0000E0000000E2     dc.w $F301,$FF00,$E0,$0,$E2,$0,$0102,$00,$182,$1,$0192,$0111
+  805 01.00000D7E F401FF0000E0000000E2     dc.w $F401,$FF00,$E0,$0,$E2,$0,$0102,$00,$182,$1,$0192,$0847
+  806 01.00000D96 F501FF0000E0000000E2     dc.w $F501,$FF00,$E0,$0,$E2,$0,$0102,$00,$182,$2,$0192,$0847
+  807 01.00000DAE F601FF0000E0000000E2     dc.w $F601,$FF00,$E0,$0,$E2,$0,$0102,$00,$182,$2,$0192,$0847
+  808 01.00000DC6 F701FF0000E0000000E2     dc.w $F701,$FF00,$E0,$0,$E2,$0,$0102,$00,$182,$3,$0192,$0111
+  809 01.00000DDE F801FF0000E0000000E2     dc.w $F801,$FF00,$E0,$0,$E2,$0,$0102,$00,$182,$3,$0192,$0222
+  810 01.00000DF6 F901FF0000E0000000E2     dc.w $F901,$FF00,$E0,$0,$E2,$0,$0102,$00,$182,$4,$0192,$0333
+  811 01.00000E0E FA01FF0000E0000000E2     dc.w $FA01,$FF00,$E0,$0,$E2,$0,$0102,$00,$182,$4,$0192,$0444
+  812 01.00000E26 FB01FF0000E0000000E2     dc.w $FB01,$FF00,$E0,$0,$E2,$0,$0102,$00,$182,$5,$0192,$0555
+  813 01.00000E3E FC01FF0000E0000000E2     dc.w $FC01,$FF00,$E0,$0,$E2,$0,$0102,$00,$182,$5,$0192,$0666
+  814 01.00000E56 FD01FF0000E0000000E2     dc.w $FD01,$FF00,$E0,$0,$E2,$0,$0102,$00,$182,$6,$0192,$0777
+  815 01.00000E6E FE01FF0000E0000000E2     dc.w $FE01,$FF00,$E0,$0,$E2,$0,$0102,$00,$182,$6,$0192,$0888
+  816 01.00000E86 FF01FF0000E0000000E2     dc.w $FF01,$FF00,$E0,$0,$E2,$0,$0102,$00,$182,$7,$0192,$0999
+  817 01.00000E9E FFDFFFFE00E0000000E2     dc.w $FFDF,$FFFE,$E0,$0,$E2,$0,$0102,$00,$182,$7,$0192,$0aaa
+  818 01.00000EB6 0101FF0000E0000000E2     dc.w $0101,$FF00,$E0,$0,$E2,$0,$0102,$00,$182,$8,$0192,$0bbb
+  819 01.00000ECE 0201FF0000E0000000E2     dc.w $0201,$FF00,$E0,$0,$E2,$0,$0102,$00,$182,$8,$0192,$0ddd
+  820 01.00000EE6 0301FF0000E0000000E2     dc.w $0301,$FF00,$E0,$0,$E2,$0,$0102,$00,$182,$9,$0192,$0eee
+  821 01.00000EFE 0401FF0000E0000000E2     dc.w $0401,$FF00,$E0,$0,$E2,$0,$0102,$00,$182,$9,$0192,$0fff
+  822 01.00000F16 0501FF0000E0000000E2     dc.w $0501,$FF00,$E0,$0,$E2,$0,$0102,$00,$182,$A,$0192,$0eee
+  823 01.00000F2E 0601FF0000E0000000E2     dc.w $0601,$FF00,$E0,$0,$E2,$0,$0102,$00,$182,$A,$0192,$0ddd
+  824 01.00000F46 0701FF0000E0000000E2     dc.w $0701,$FF00,$E0,$0,$E2,$0,$0102,$00,$182,$B,$0192,$0bbb
+  825 01.00000F5E 0801FF0000E0000000E2     dc.w $0801,$FF00,$E0,$0,$E2,$0,$0102,$00,$182,$B,$0192,$0aaa
+  826 01.00000F76 0901FF0000E0000000E2     dc.w $0901,$FF00,$E0,$0,$E2,$0,$0102,$00,$182,$C,$0192,$0999
+  827 01.00000F8E 0A01FF0000E0000000E2     dc.w $0A01,$FF00,$E0,$0,$E2,$0,$0102,$00,$182,$C,$0192,$0888
+  828 01.00000FA6 0B01FF0000E0000000E2     dc.w $0B01,$FF00,$E0,$0,$E2,$0,$0102,$00,$182,$D,$0192,$0777
+  829 01.00000FBE 0C01FF0000E0000000E2     dc.w $0C01,$FF00,$E0,$0,$E2,$0,$0102,$00,$182,$D,$0192,$0666
+  830 01.00000FD6 0D01FF0000E0000000E2     dc.w $0D01,$FF00,$E0,$0,$E2,$0,$0102,$00,$182,$E,$0192,$0555
+  831 01.00000FEE 0E01FF0000E0000000E2     dc.w $0E01,$FF00,$E0,$0,$E2,$0,$0102,$00,$182,$E,$0192,$0444
+  832 01.00001006 0F01FF0000E0000000E2     dc.w $0F01,$FF00,$E0,$0,$E2,$0,$0102,$00,$182,$F,$0192,$0333
+  833 01.0000101E 1001FF0000E0000000E2     dc.w $1001,$FF00,$E0,$0,$E2,$0,$0102,$00,$182,$F,$0192,$0222
+  834 01.00001036                      
+  835 01.00001036                      Reflect2
+  836 01.00001036 1101FF0000E0000000E2     dc.w $1101,$FF00,$E0,$0,$E2,$0,$182,$F
+HiSoft GenAm 680x0 Macro Assembler v2.08      Page 27
+
+
+
+  837 01.00001046 1201FF0000E0000000E2     dc.w $1201,$FF00,$E0,$0,$E2,$0,$182,$F
+  838 01.00001056 1301FF0000E0000000E2     dc.w $1301,$FF00,$E0,$0,$E2,$0,$182,$F
+  839 01.00001066 1401FF0000E0000000E2     dc.w $1401,$FF00,$E0,$0,$E2,$0,$182,$F
+  840 01.00001076 1501FF0000E0000000E2     dc.w $1501,$FF00,$E0,$0,$E2,$0,$182,$F
+  841 01.00001086 1601FF0000E0000000E2     dc.w $1601,$FF00,$E0,$0,$E2,$0,$182,$F
+  842 01.00001096 1701FF0000E0000000E2     dc.w $1701,$FF00,$E0,$0,$E2,$0,$182,$F
+  843 01.000010A6 1801FF0000E0000000E2     dc.w $1801,$FF00,$E0,$0,$E2,$0,$182,$F
+  844 01.000010B6 1901FF0000E0000000E2     dc.w $1901,$FF00,$E0,$0,$E2,$0,$182,$E
+  845 01.000010C6 1A01FF0000E0000000E2     dc.w $1A01,$FF00,$E0,$0,$E2,$0,$182,$E
+  846 01.000010D6 1B01FF0000E0000000E2     dc.w $1B01,$FF00,$E0,$0,$E2,$0,$182,$D
+  847 01.000010E6 1C01FF0000E0000000E2     dc.w $1C01,$FF00,$E0,$0,$E2,$0,$182,$D
+  848 01.000010F6 1D01FF0000E0000000E2     dc.w $1D01,$FF00,$E0,$0,$E2,$0,$182,$C
+  849 01.00001106 1E01FF0000E0000000E2     dc.w $1E01,$FF00,$E0,$0,$E2,$0,$182,$C
+  850 01.00001116 1F01FF0000E0000000E2     dc.w $1F01,$FF00,$E0,$0,$E2,$0,$182,$B
+  851 01.00001126 2001FF0000E0000000E2     dc.w $2001,$FF00,$E0,$0,$E2,$0,$182,$B
+  852 01.00001136 2101FF0000E0000000E2     dc.w $2101,$FF00,$E0,$0,$E2,$0,$182,$A
+  853 01.00001146 2201FF0000E0000000E2     dc.w $2201,$FF00,$E0,$0,$E2,$0,$182,$A
+  854 01.00001156 2301FF0000E0000000E2     dc.w $2301,$FF00,$E0,$0,$E2,$0,$182,$9
+  855 01.00001166 2401FF0000E0000000E2     dc.w $2401,$FF00,$E0,$0,$E2,$0,$182,$9
+  856 01.00001176 2501FF0000E0000000E2     dc.w $2501,$FF00,$E0,$0,$E2,$0,$182,$8
+  857 01.00001186 2601FF0000E0000000E2     dc.w $2601,$FF00,$E0,$0,$E2,$0,$182,$8
+  858 01.00001196 2701FF0000E0000000E2     dc.w $2701,$FF00,$E0,$0,$E2,$0,$182,$7
+  859 01.000011A6 2801FF0000E0000000E2     dc.w $2801,$FF00,$E0,$0,$E2,$0,$182,$7
+  860 01.000011B6 2901FF0000E0000000E2     dc.w $2901,$FF00,$E0,$0,$E2,$0,$182,$6
+  861 01.000011C6 2A01FF0000E0000000E2     dc.w $2A01,$FF00,$E0,$0,$E2,$0,$182,$6
+  862 01.000011D6 2B01FF0000E0000000E2     dc.w $2B01,$FF00,$E0,$0,$E2,$0,$182,$5
+  863 01.000011E6 2C01FF0000E0000000E2     dc.w $2C01,$FF00,$E0,$0,$E2,$0,$182,$5
+  864 01.000011F6 2D01FF0000E0000000E2     dc.w $2D01,$FF00,$E0,$0,$E2,$0,$182,$4
+  865 01.00001206 2E01FF0000E0000000E2     dc.w $2E01,$FF00,$E0,$0,$E2,$0,$182,$4
+  866 01.00001216 2F01FF0000E0000000E2     dc.w $2F01,$FF00,$E0,$0,$E2,$0,$182,$3
+  867 01.00001226 3001FF0000E0000000E2     dc.w $3001,$FF00,$E0,$0,$E2,$0,$182,$3
+  868 01.00001236 3101FF0000E0000000E2     dc.w $3101,$FF00,$E0,$0,$E2,$0,$182,$2
+  869 01.00001246 3201FF0000E0000000E2     dc.w $3201,$FF00,$E0,$0,$E2,$0,$182,$2
+  870 01.00001256 3301FF0000E0000000E2     dc.w $3301,$FF00,$E0,$0,$E2,$0,$182,$1
+  871 01.00001266 3401FF0000E0000000E2     dc.w $3401,$FF00,$E0,$0,$E2,$0,$182,$1
+  872 01.00001276 3501FF0000E0000000E2     dc.w $3501,$FF00,$E0,$0,$E2,$0,$182,$0
+  873 01.00001286 3601FF0000E0000000E2     dc.w $3601,$FF00,$E0,$0,$E2,$0,$182,$0
+  874 01.00001296 3701FF0000E0000000E2     dc.w $3701,$FF00,$E0,$0,$E2,$0,$182,$0
+  875 01.000012A6 3801FF0000E0000000E2     dc.w $3801,$FF00,$E0,$0,$E2,$0,$182,$FB7
+  876 01.000012B6                      
+  877 01.000012B6 FFFEFFFF                 dc.w $fffe,$ffff
+  878 01.000012BA                      
+  879 01.000012BA                      
+Error file not found at line 880
+  880 01.000012BA                      Logo        incbin      df0:data/logo
+  881 01.000012BA                      
+  882 01.000012BA                      ; the scrolly and main font
+  883 01.000012BA                      
+Error phasing error at line 884
+  884 01.00001CBA                      Font        incbin      "df0:Data/IntroFont"
+Error phasing error at line 885
+  885 01.00001CBA                      Font2       incbin      "df0:Data/OmegaFont"
+  886 01.00001CBA                      
+  887 01.00001CBA                                  even
+  888 01.00001CBA                      
+Error phasing error at line 889
+  889 01.00001CBE                      SinePtr     ds.l        1                   ; points to the sine table
+HiSoft GenAm 680x0 Macro Assembler v2.08      Page 28
+
+
+
+  890 01.00001CBE                      
+Error phasing error at line 891
+  891 01.00001CBE                      SineTable:
+  892 01.00001CBE 00020406080B0D0F1113     dc.b 0,2,4,6,8,11,13,15,17,19,22,24,26
+  893 01.00001CCB 1C1E2022232527292A2C     dc.b 28,30,32,34,35,37,39,41,42,44,46,47,49
+  894 01.00001CD8 323334363738393A3B3B     dc.b 50,51,52,54,55,56,57,58,59,59,60,61,61
+  895 01.00001CE5 3D3E3E3E3E3F3E3E3E3E     dc.b 61,62,62,62,62,63,62,62,62,62,61,61,61
+  896 01.00001CF2 3C3B3B3A393837363433     dc.b 60,59,59,58,57,56,55,54,52,51,50,49,47
+  897 01.00001CFF 2E2C2A2927252322201E     dc.b 46,44,42,41,39,37,35,34,32,30,28,26,24
+  898 01.00001D0C 1613110F0D0B08060402     dc.b 22,19,17,15,13,11,8,6,4,2,-1,-3,-5
+  899 01.00001D19 F9F7F4F2F0EEECE9E7E5     dc.b -7,-9,-12,-14,-16,-18,-20,-23,-25,-27,-29,-31,-33
+  900 01.00001D26 DDDCDAD8D6D5D3D1D0CE     dc.b -35,-36,-38,-40,-42,-43,-45,-47,-48,-50,-51,-52,-53
+  901 01.00001D33 C9C8C7C6C5C4C4C3C2C2     dc.b -55,-56,-57,-58,-59,-60,-60,-61,-62,-62,-62,-63,-63
+  902 01.00001D40 C1C1C1C1C1C1C1C2C2C2     dc.b -63,-63,-63,-63,-63,-63,-63,-62,-62,-62,-61,-60,-60
+  903 01.00001D4D C5C6C7C8C9CBCCCDCED0     dc.b -59,-58,-57,-56,-55,-53,-52,-51,-50,-48,-47,-45,-43
+  904 01.00001D5A D6D8DADCDDDFE1E3E5E7     dc.b -42,-40,-38,-36,-35,-33,-31,-29,-27,-25,-23,-20,-18
+  905 01.00001D67 F0F2F4F7F9FBFD           dc.b -16,-14,-12,-9,-7,-5,-3
+  906 01.00001D6E                      
+Error phasing error at line 907
+  907 01.00001D6F                      EndOfSine:  ds.b        1
+  908 01.00001D6F                      
+Error phasing error at line 909
+  909 01.00001D72                      PauseValue  ds.w        1
+  910 01.00001D72                      
+  911 01.00001D72                      ; the scrolly text goes here ...
+  912 01.00001D72                      
+Error phasing error at line 913
+  913 01.00001D72 54484520445245414D20 Text        dc.b        'THE DREAM WARRIORS PRESENTS ANOTHER IMPORT'
+  914 01.00001D9C 20494E544F20572E412E             dc.b        ' INTO W.A.    THE MEMBERS ARE        '
+  915 01.00001DC1 2057415248414D4D4552             dc.b        ' WARHAMMER       @    THE SHADOW MASTER   @'
+  916 01.00001DEC 20202044454154482048             dc.b        '   DEATH HOUND      @     HEADBANGER       @'
+  917 01.00001E18 2020435942455250554E             dc.b        '  CYBERPUNK       @     DR FEELGOOD      @   '
+  918 01.00001E45 20202020494D41474520             dc.b        '    IMAGE 90        @     ROJER RAMJET      @'
+  919 01.00001E72 2020202054484520504F             dc.b        '    THE POWERSLAVE     @       THIS SHORT'
+  920 01.00001E9B 20494E54524F20574153             dc.b        ' INTRO WAS CODED BY ROJER RAMJET AND FINISHED'
+  921 01.00001EC8 204F4E202033202D2033             dc.b        ' ON  3 - 3 - 90     TO CONTACT THE BEST SEND DISKS'
+  922 01.00001EFA 2020282020352E323522             dc.b        '  (  5.25"  OR  3.5"  )  TO        P.O. BOX 542'
+  923 01.00001F29 20202020202040202020             dc.b        '      @     GOSNELLS        @      WESTERN AUSTRALIA'
+  924 01.00001F5D 20202040202020202020             dc.b        '   @           6110          @   SPECIAL HALLOS GO TO'
+  925 01.00001F92 202020204D5953544958             dc.b        '    MYSTIX    ABILITY   TERMINATOR 43'
+  926 01.00001FB7 20202020414E44202020             dc.b        '    AND    GINNIE/ACU   TO SWAP HOT VIDEOS'
+  927 01.00001FE1 2053454E442041204C49             dc.b        ' SEND A LIST TO THE SAME ADDRESS          SEE YOU'
+  928 01.00002012 20494E20414E4F544845             dc.b        ' IN ANOTHER IMPORT......                     '
+  929 01.0000203F                                  
+  930 01.0000203F                                  
+  931 01.0000203F                                  
+  932 01.0000203F                      ; the 255 ends the text, so don't get rid of it!
+  933 01.0000203F                      
+  934 01.0000203F FF                               dc.b        255
+  935 01.00002040                      
+  936 01.00002040                      ; this is the main text - maximum of 14 chars per line
+  937 01.00002040                      
+Error phasing error at line 938
+  938 01.00002040 54484500             Text1       dc.b        'THE',0
+Error phasing error at line 939
+  939 01.00002044                      Text1.1
+  940   =00000011                      Text1Pos    equ         (44-3*(Text1.1-Text1-1))/2
+HiSoft GenAm 680x0 Macro Assembler v2.08      Page 29
+
+
+
+  941 01.00002044                      
+Error phasing error at line 942
+  942 01.00002044 445245414D2057415252 Text2       dc.b        'DREAM WARRIORS',0
+Error phasing error at line 943
+  943 01.00002053                      Text2.1
+  944   =00000001                      Text2Pos    equ         (44-3*(Text2.1-Text2-1))/2
+  945 01.00002053                      
+Error phasing error at line 946
+  946 01.00002053 2000                 Text3       dc.b        ' ',0
+Error phasing error at line 947
+  947 01.00002055                      Text3.1
+  948   =00000014                      Text3Pos    equ         (44-3*(Text3.1-Text3-1))/2
+  949 01.00002055                      
+Error phasing error at line 950
+  950 01.00002055 414E4F5448455200     Text4       dc.b        'ANOTHER',0
+Error phasing error at line 951
+  951 01.0000205D                      Text4.1
+  952   =0000000B                      Text4Pos    equ         (44-3*(Text4.1-Text4-1))/2
+  953 01.0000205D                      
+Error phasing error at line 954
+  954 01.0000205D 572E412E20494D504F52 Text5       dc.b        'W.A. IMPORT',0
+Error phasing error at line 955
+  955 01.00002069                      Text5.1
+  956   =00000005                      Text5Pos    equ         (44-3*(Text5.1-Text5-1))/2
+  957 01.00002069                      
+  958 01.00002069                      ; the colours
+  959 01.00002069                      
+  960 01.0000206A                                  even
+  961 01.0000206A                      
+Error phasing error at line 962
+  962 01.0000206A 00000C95             Colours     dc.w        $000,$c95
+  963 01.0000206E                      
+Error phasing error at line 964
+  964 01.0000206E                      SpritePos:
+  965 01.0000206E 007B0040000000090045     dc.w    123,64,0,9,69,312,137,211,173,67,56,180,125
+  966 01.00002088 001000B1015800FA015E     dc.w    16,177,344,250,350,309,159,260,279,22,143,208,112
+  967 01.000020A2 00AE007A007300F60129     dc.w    174,122,115,246,297,23,43,251,298,58,257,148,136
+  968 01.000020BC 0123003E0014011B0120     dc.w    291,62,20,283,288,249,65,176,270,5,21,261,236
+  969 01.000020D6 00E7006A010A00EC0117     dc.w    231,106,266,236,279,267,17,17,40,232,349,183,20
+  970 01.000020F0 000400E100FF005A004F     dc.w    4,225,255,90,79,286,2,86,5,153,149,143,190
+  971 01.0000210A 00200007003F01150134     dc.w    32,7,63,277,308,115,183,79,161,53,205,239,146
+  972 01.00002124 00C800F500A9011E0047     dc.w    200,245,169,286,71
+  973 01.0000212E                      
+Error phasing error at line 974
+  974 01.0000212E                      SpriteCol:
+  975 01.0000212E 00020001000200010002     dc.w    2,1,2,1,2,2,1,1,1,2,1,1,1
+  976 01.00002148 00010001000100000001     dc.w    1,1,1,0,1,2,1,0,2,1,1,2,0
+  977 01.00002162 00010000000200010000     dc.w    1,0,2,1,0,2,2,2,2,0,0,1,2
+  978 01.0000217C 00020000000100010002     dc.w    2,0,1,1,2,1,2,0,2,1,0,1,1
+  979 01.00002196 00010000000100010000     dc.w    1,0,1,1,0,2,0,1,2,0,1,0,2
+  980 01.000021B0 00020000000100020000     dc.w    2,0,1,2,0,1,2,0,2,1,1,1,0
+  981 01.000021CA 00000002000000000002     dc.w    0,2,0,0,2,2,1,1,1,1,0,0,1
+  982 01.000021E4 00000002000200020000     dc.w    0,2,2,2,0
+  983 01.000021EE                      
+Error phasing error at line 984
+  984 01.000021EE                      ColTab:
+  985 01.000021EE 10000000000010001000     dc.l    $10000000,$00001000,$10001000
+HiSoft GenAm 680x0 Macro Assembler v2.08      Page 30
+
+
+
+  986 01.000021FA                      
+Error phasing error at line 987
+  987 01.000021FA                      SprSpeed:
+  988 01.000021FA 00010002000300020003     dc.w    1,2,3,2,3,2,1,1,2,3,2,2,3
+  989 01.00002214 00010003000300020002     dc.w    1,3,3,2,2,2,2,2,2,1,1,3,2
+  990 01.0000222E 00020001000200030002     dc.w    2,1,2,3,2,2,2,2,3,1,3,1,2
+  991 01.00002248 00010002000300010002     dc.w    1,2,3,1,2,3,1,3,3,3,1,1,1
+  992 01.00002262 00020003000100030002     dc.w    2,3,1,3,2,2,3,1,2,1,2,1,2
+  993 01.0000227C 00030001000300020003     dc.w    3,1,3,2,3,1,1,2,1,2,2,3,2
+  994 01.00002296 00020002000100030001     dc.w    2,2,1,3,1,3,3,1,2,3,2,3,1
+  995 01.000022B0 00030002000200020003     dc.w    3,2,2,2,3
+  996 01.000022BA                      
+Error phasing error at line 997
+  997 01.000022BA 00000000             BlankSprite dc.w        $0000,$0000
+  998 01.000022BE                      
+  999 01.000022BE                      ; the wave status
+ 1000 01.000022BE                      
+Error phasing error at line 1001
+ 1001 01.000022BE 00060005000400030002 WaveStatus  dc.w        6,5,4,3,2,1,0,7
+ 1002 01.000022CE                      
+    0 01.000022CE                          include     df0:includes/NoiseTrackerData.asm
+    1 01.000022CE                        even
+    2 01.000022CE                      
+Error phasing error at line 3 in file DF0:INCLUDES/NOISETRACKERDATA.ASM
+    3 01.000022CE                      mt_sin:
+    4 01.000022CE 0018314A61788DA1B4C5   dc.b $00,$18,$31,$4a,$61,$78,$8d,$a1,$b4,$c5,$d4,$e0,$eb,$f4,$fa,$fd
+    5 01.000022DE FFFDFAF4EBE0D4C5B4A1   dc.b $ff,$fd,$fa,$f4,$eb,$e0,$d4,$c5,$b4,$a1,$8d,$78,$61,$4a,$31,$18
+    6 01.000022EE                      
+    7 01.000022EE                        even
+    8 01.000022EE                      
+Error phasing error at line 9 in file DF0:INCLUDES/NOISETRACKERDATA.ASM
+    9 01.000022EE                      mt_periods:
+   10 01.000022EE 0358032802FA02D002A6   dc.w $0358,$0328,$02fa,$02d0,$02a6,$0280,$025c,$023a,$021a,$01fc,$01e0
+   11 01.00002304 01C501AC0194017D0168   dc.w $01c5,$01ac,$0194,$017d,$0168,$0153,$0140,$012e,$011d,$010d,$00fe
+   12 01.0000231A 00F000E200D600CA00BE   dc.w $00f0,$00e2,$00d6,$00ca,$00be,$00b4,$00aa,$00a0,$0097,$008f,$0087
+   13 01.00002330 007F0078007100000000   dc.w $007f,$0078,$0071,$0000,$0000
+   14 01.0000233A                      
+Error phasing error at line 15 in file DF0:INCLUDES/NOISETRACKERDATA.ASM
+   15 01.0000233A 06                   mt_speed:   dc.b    $6
+Error phasing error at line 16 in file DF0:INCLUDES/NOISETRACKERDATA.ASM
+   16 01.0000233B 00                   mt_songpos: dc.b    $0
+Error phasing error at line 17 in file DF0:INCLUDES/NOISETRACKERDATA.ASM
+   17 01.0000233C 0000                 mt_pattpos: dc.w    $0
+Error phasing error at line 18 in file DF0:INCLUDES/NOISETRACKERDATA.ASM
+   18 01.0000233E 00                   mt_counter: dc.b    $0
+   19 01.0000233F                      
+Error phasing error at line 20 in file DF0:INCLUDES/NOISETRACKERDATA.ASM
+   20 01.0000233F 00                   mt_break:   dc.b    $0
+Error phasing error at line 21 in file DF0:INCLUDES/NOISETRACKERDATA.ASM
+   21 01.00002340 0000                 mt_dmacon:  dc.w    $0
+Error phasing error at line 22 in file DF0:INCLUDES/NOISETRACKERDATA.ASM
+   22 01.000023BE                      mt_samplestarts:    ds.l    $1f
+Error phasing error at line 23 in file DF0:INCLUDES/NOISETRACKERDATA.ASM
+   23 01.000023D2                      mt_voice1:  ds.w    10
+   24 01.000023D2 0001                             dc.w    $1
+   25 01.000023DA                                  ds.w    3
+Error phasing error at line 26 in file DF0:INCLUDES/NOISETRACKERDATA.ASM
+HiSoft GenAm 680x0 Macro Assembler v2.08      Page 31
+DF0:INCLUDES/NOISETRACKERDATA.ASM
+
+
+   26 01.000023EE                      mt_voice2:  ds.w    10
+   27 01.000023EE 0002                             dc.w    $2
+   28 01.000023F6                                  ds.w    3
+Error phasing error at line 29 in file DF0:INCLUDES/NOISETRACKERDATA.ASM
+   29 01.0000240A                      mt_voice3:  ds.w    10
+   30 01.0000240A 0004                             dc.w    $4
+   31 01.00002412                                  ds.w    3
+Error phasing error at line 32 in file DF0:INCLUDES/NOISETRACKERDATA.ASM
+   32 01.00002426                      mt_voice4:  ds.w    10
+   33 01.00002426 0008                             dc.w    $8
+   34 01.0000242E                                  ds.w    3
+Error phasing error at line 1004
+ 1004 01.0000242E                      mt_data:    incbin      df0:data/mod.riff.wt
+ 1005 01.0000242E                      
+ 1006 01.0000242E                      ;------------------------------------------------------------------
+ 1007 01.0000242E                      
+ 1008 02.00000000                                  section     TdwIntro3,bss_c
+ 1009 02.00000000                      
+ 1010 02.00000002                      ScrollCount ds.w        1
+ 1011 02.00000004                      ScrSpd      ds.w        1
+ 1012 02.00000008                      TextPtr     ds.l        1
+ 1013 02.0000000A                      WaveSpeed2  ds.w        1
+ 1014 02.0000000C                      WaveDepth   ds.w        1
+ 1015 02.0000000E                      Wavy        ds.w        1
+ 1016 02.00000010                      WavyDir     ds.w        1
+ 1017 02.00000012                      WavyCount   ds.w        1
+ 1018 02.00000014                      WavyDir2    ds.w        1
+ 1019 02.00000016                      GlowDir     ds.w        1
+ 1020 02.00000018                      GlowCount   ds.w        1
+ 1021 02.0000001A                      GlowCount2  ds.w        1
+ 1022 02.0000001A                      
+ 1023 02.000031F2                      Picture     ds.b        sMemory*sDepth
+ 1024 02.000063CA                      Picture2    ds.b        sMemory*sDepth2
+ 1025 02.000063CA                      
+ 1026 02.000063CA                      ; this stores the wave addresses
+ 1027 02.000063CA                      
+ 1028 02.000064B2                      WaveAddr    ds.l        58
+ 1029 02.000064B2                      
+ 1030 02.000064B2                      
+ 1031 02.000064B2                      ; this is the "backup" scroll, where the chars are first placed
+ 1032 02.000064B2                      
+ 1033 02.000067B2                      Backup      ds.b        48*16
+ 1034 02.000067B2                      
+ 1035 02.00006AB6                      Sprites     ds.w        96*4+2
+ 1036 02.00006AB6                      
+
+
