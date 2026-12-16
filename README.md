@@ -6,7 +6,7 @@
 
 Recorded from `intro1` on the original PARALAX GFX Demo Disk. Code by Roger Ramjet, graphics by Wolf, music by Orpheus of D-Mob and scroll text by Pink Panther.
 
-[Download the MP4](https://skiltonusa.github.io/PARALAX-1990-Intro/paralax-gold.mp4) · [Original logo artwork and extracted bitmap](artwork/paralax-gold/)
+[Download the MP4](https://skiltonusa.github.io/PARALAX-1990-Intro/paralax-gold.mp4) · [Download the executable, ASM and assets](https://skiltonusa.github.io/PARALAX-1990-Intro/PARALAX-Gold.zip) · [Read the disassembly](paralax-gold/src/Gold.asm) · [Original logo artwork and extracted bitmap](artwork/paralax-gold/)
 
 ## [▶ Watch the PARALAX GFX Demo Disk menu tour (3:00)](https://skiltonusa.github.io/PARALAX-1990-Intro/#paralax-menu)
 
@@ -47,6 +47,7 @@ Dated 1990, the original PARALAX ASM was recovered in 2026. The source was in th
 | Edition | Inside |
 | --- | --- |
 | [Original · 1990](original/Mystix1.asm) | The unmodified assembly listing is credited to **Robert Nagajek**, aka **Roger Ramjet**. Seven referenced files were missing, including the original *Funky Cold Medina* riff, graphics and fonts. |
+| [PARALAX Gold · GFX Demo Disk](paralax-gold/) | The reconstructed 68000 intro and overlay loader rebuild the original 103,180-byte `intro1` exactly. Includes Wolf’s logo, the font, the scroll and the four-channel `orpheus44` module. |
 | [Restored · 2026](restored/) | A PAL build with updated credits, Tarquin’s PARALAX artwork, replacement lettering and a four-channel player for the supplied *Funky Cold Medina* MOD. The original `alanta.mod` remains missing. |
 | [MYSTIX Gold · 2026](artwork/Mystix.pic1) | Early proposed MYSTIX intro based on the original PARALAX intro code. The original graphics and code were never released. The PARALAX scroll text and music are unchanged for archival purposes. |
 
@@ -58,7 +59,7 @@ The disk also supplied six of its seven missing dependencies, including both fon
 [Warhammer 1990](warhammer/) survives as the original packed `tdw-m2` executable. The scroll credits Warhammer for the arrangement and thanks TST for the code. The 2026 disassembly and extracted assets rebuild the full executable byte for byte.
 
 All six recordings use PAL Amiga 500 emulation at 1440 × 1080, 50 fps, with stereo audio.
-Extract the LHA or ZIP and mount the corresponding folder (`Mystix1-recovered`, `MystixGold`, `TDW-WA-1990` or `TDW-Warhammer-1990`) as a bootable drive.
+Extract the LHA or ZIP and mount the corresponding folder (`Mystix1-recovered`, `MystixGold`, `TDW-WA-1990`, `TDW-Warhammer-1990` or `PARALAX-Gold`) as a bootable drive.
 Supply your own Kickstart 1.3 ROM. Left click to exit.
 
 [Build and restoration notes](restored/README.md) · [Archive checksums](SHA256SUMS) · [Original tag](https://github.com/SkiltonUSA/PARALAX-1990-Intro/tree/original-1990) · [Restored tag](https://github.com/SkiltonUSA/PARALAX-1990-Intro/tree/restored-2026)

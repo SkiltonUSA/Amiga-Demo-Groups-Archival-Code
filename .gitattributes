@@ -22,3 +22,7 @@ warhammer/src/*.asm text eol=lf
 artwork/paralax-gold/PARALAX_16 binary
 artwork/paralax-gold/PARALAX_16.data binary
 *.iff binary
+paralax-gold/intro1 binary
+paralax-gold/assets/scroll.txt -text -whitespace
+paralax-gold/S/startup-sequence text eol=lf
+paralax-gold/src/*.asm text eol=lf

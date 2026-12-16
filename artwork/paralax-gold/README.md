@@ -18,6 +18,6 @@ The recording comes from the disk's `intro1` executable in PAL Amiga 500 emulati
 
 The top 91 rows of the smaller disk image align with the export after a three-pixel shift to the right. The colour indices differ at just 15 positions. This is why the archive preserves both the original artwork and the embedded version.
 
-The scroll credits Roger Ramjet of Wildside for code, Orpheus of D-Mob for music and Pink Panther for the text. We have the native bitmap sources. No matching assembly listing for this particular executable was identified in the recovery. The related Mystix listing and the 2026 silver-logo restoration are separate archive items.
+The scroll credits Roger Ramjet of Wildside for code, Orpheus of D-Mob for music and Pink Panther for the text. We have the native bitmap sources. The original assembly listing is still missing. The [2026 disassembly and build tools](../../paralax-gold/) reproduce the executable byte for byte. The related Mystix listing and the 2026 silver-logo restoration are separate archive items.
 
 Recorded executable SHA-256 · `ffdebf13790df2398e88499ba8546d123ca1b19961b265d84fbe5ccc3f7caebe`

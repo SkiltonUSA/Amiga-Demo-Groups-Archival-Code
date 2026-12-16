@@ -1,0 +1,17 @@
+[fs-uae]
+amiga_model = A500
+accuracy = 1
+chip_memory = 1024
+slow_memory = 512
+fast_memory = 0
+ntsc_mode = 0
+hard_drive_0_label = PARALAX
+hard_drive_0_priority = 10
+hard_drive_0_read_only = 1
+fullscreen = 0
+window_width = 960
+window_height = 720
+keep_aspect = 1
+scanlines = 0
+automatic_input_grab = 0
+initial_input_grab = 0
