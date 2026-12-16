@@ -7,3 +7,5 @@
 *.hdf
 *.key
 .env*
+/restored/MystixGold
+/restored/mystix.bin

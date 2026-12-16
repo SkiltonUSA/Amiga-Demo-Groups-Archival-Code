@@ -17,12 +17,19 @@ WaveWidth	equ			1					; width of wave
 sWidth      equ         352
 ScrollRows  equ         147             ; original source rows 74 through 220
 WaveTop     equ         37              ; display source row 85 here
+            ifd         MYSTIX_GOLD
+LogoTop     equ         136             ; PAL capture rows 110 through 176
+SignRows    equ         67
+WaterTop    equ         LogoTop+SignRows+3
+LogoRows    equ         SignRows*2+3
+            else
 LogoTop     equ         135             ; centred in the visible PAL area
 LogoRows    equ         68
+            endc
 LogoBottom  equ         LogoTop+LogoRows
 MirrorTop   equ         171
 MirrorRows  equ         113
-Ink         equ         $f12            ; contrast against the silver outline
+Ink         equ         $f12            ; contrast against the lettering
 LogoPlane   equ         sWidth*LogoRows/8
 sMemory     equ         sWidth*ScrollRows/8
 
@@ -64,7 +71,7 @@ OpenOK:     move.l      d0,GlibVal
             move.w      d0,-(sp)
             move.w      #$01e0,_custom+dmacon
 
-; Point the Copper at the four consecutive Chip RAM planes in paralax.bin.
+; Point the Copper at the four consecutive Chip RAM planes of the selected artwork.
             lea         LogoPointers,a0
             move.l      #LogoPixels,d0
             moveq       #3,d7
@@ -142,7 +149,7 @@ InitSpr2:	move.w		d0,4(a0)
 			lea			8(a0),a0
 			dbf			d7,InitSpr2
 
-            bra.s       StartDisplay
+            bra         StartDisplay
 
 ; Both the wave and its reflection must read the same completed frame.
 SetDisplay: move.l      Front,d0
@@ -154,6 +161,15 @@ SetDisplay: move.l      Front,d0
             lea         Reflect+6,a0
             move.l      Front,d0
             add.l       #44*(218-74),d0
+            ifd         MYSTIX_GOLD
+; Advance one phase every two PAL frames. The doubled delay nibble
+; shifts odd and even planes together, avoiding colour fringes.
+            addq.w      #1,RippleClock
+            move.w      RippleClock,d3
+            lsr.w       #1,d3
+            and.w       #31,d3
+            lea         RippleDelay(pc),a2
+            endc
             moveq       #MirrorRows-1,d2
 ; Point only the text plane backwards. A negative odd-plane modulo
 ; would reverse two of the four logo planes as well.
@@ -162,7 +178,22 @@ Mirror:     move.w      d0,4(a0)
             move.w      d0,(a0)
             swap        d0
             sub.l       #44,d0
+            ifd         MYSTIX_GOLD
+            cmp.w       #MirrorTop+MirrorRows-1-WaterTop,d2
+            bhi.s       DryRow
+            cmp.w       #MirrorTop+MirrorRows-LogoBottom,d2
+            blo.s       DryRow
+            move.b      0(a2,d3.w),13(a0)  ; low byte of BPLCON1
+            addq.w      #2,d3
+            and.w       #31,d3
+DryRow:     lea         20(a0),a0
+            cmp.w       #MirrorTop+MirrorRows-1-(LogoTop+SignRows),d2
+            bne.s       NoWaterPens
+            lea         WaterPensEnd-WaterPens(a0),a0
+NoWaterPens:
+            else
             lea         16(a0),a0
+            endc
             cmp.w       #MirrorRows-(LogoBottom-MirrorTop),d2
             bne.s       NoBandEnd
             lea         20(a0),a0      ; single plane and sprite colours
@@ -171,6 +202,14 @@ NoBandEnd:  cmp.w       #MirrorRows-(256-MirrorTop),d2
             addq.l      #4,a0          ; Copper wait at the PAL wrap
 NoWrap:     dbf         d2,Mirror
             rts
+
+            ifd         MYSTIX_GOLD
+RippleClock: dc.w       0
+RippleDelay: dc.b       $11,$11,$11,$22,$22,$22,$22,$22
+             dc.b       $22,$22,$22,$22,$22,$11,$11,$11
+             dc.b       $11,$11,$11,$00,$00,$00,$00,$00
+             dc.b       $00,$00,$00,$00,$00,$11,$11,$11
+            endc
 
 StartDisplay:
             lea         _custom,a1
@@ -500,7 +539,7 @@ Reflect:
 Line        set MirrorTop
     rept MirrorRows
     ifeq Line-LogoBottom
-    dc.w Line*256+1,$fffe,$100,$1200
+    dc.w ((Line&255)*256)+1,$fffe,$100,$1200
 LowerStars:
     dc.w $1a2,$444,$1a4,$888,$1a6,$ccc
     endc
@@ -513,6 +552,20 @@ LowerStars:
     else
     dc.w $182,$00f+((Line-224)/8)*$10
     endc
+    ifd MYSTIX_GOLD
+    dc.w $102,0              ; patched only on the surface of the water
+    ifeq Line-LogoTop-SignRows
+; Reuse the gold pens for a darker gradient during the gap. The blue
+; scroller passes behind the solid sign and over the water.
+WaterPens:
+    dc.w $184,$100,$186,$13f,$188,$110,$18a,$13f,$18c,$210,$18e,$13f
+    dc.w $190,$310,$192,$13f,$194,$320,$196,$13f,$198,$420,$19a,$13f
+    dc.w $19c,$431,$19e,$13f,$1a0,$531,$1a2,$13f,$1a4,$541,$1a6,$13f
+    dc.w $1a8,$642,$1aa,$13f,$1ac,$752,$1ae,$13f,$1b0,$863,$1b2,$13f
+    dc.w $1b4,$974,$1b6,$13f,$1b8,$a85,$1ba,$13f,$1bc,$b96,$1be,$13f
+WaterPensEnd:
+    endc
+    endc
 Line        set Line+1
     endr
 ; Without a stop here, DMA walks forwards again from the final mirror
@@ -520,11 +573,16 @@ Line        set Line+1
     dc.w ((Line&255)*256)+1,$fffe,$100,$0200
     dc.w $ffff,$fffe
 
+            ifd         MYSTIX_GOLD
+LogoPalette: incbin     "mystix.bin",0,64
+LogoPixels: incbin      "mystix.bin",64
+            else
 LogoPalette: incbin     "paralax.bin",0,64
 LogoPixels: incbin      "paralax.bin",64
+            endc
 LogoEnd:
             ifne        LogoEnd-LogoPixels-LogoPlane*4
-            fail        "Wrong size for PARALAX bitplanes"
+            fail        "Wrong size for logo bitplanes"
             endc
 
 ; The surviving sine scroller uses 16x16 replacement letters.

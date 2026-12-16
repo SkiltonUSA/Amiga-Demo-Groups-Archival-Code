@@ -34,6 +34,25 @@ behind the artwork. The reflection reads the same completed frame
 in reverse row order at full height. The old horizontal raster wobble is
 disabled because it would also distort the logo.
 
+## MYSTIX Gold
+
+Run `make mystix` in this directory to build and test `MystixGold` with
+the same tools as the PARALAX version. Run `MystixGold` from AmigaDOS or
+boot the separate MYSTIX.lha download in a PAL Amiga 500 emulator.
+The standard `make check` target still builds the silver PARALAX version.
+
+The new edition takes just the upper 244 × 67 MYSTIX sign from
+[`Mystix.pic1`](../artwork/Mystix.pic1), a 320 × 256 Amiga ILBM.
+The lower Punishers sign stays in the artwork. The converter unpacks
+ByteRun1, maps the sign to 15 gold shades plus transparency, and adds a
+vertically flipped copy with a fade to black. The Copper changes the
+palette in the three blank lines below the sign. A 64-frame cycle shifts
+the reflected rows by one pixel either side of centre. The sign stays
+still while the red wave passes in front and the blue wave behind it.
+
+This 2026 variation retains the PARALAX scroll text and soundtrack.
+[Watch both captures](https://skiltonusa.github.io/PARALAX-1990-Intro/#mystix).
+
 ## Soundtrack
 
 `medina.mod` is a byte-for-byte copy of the supplied `funky cold medina.mod`.

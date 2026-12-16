@@ -36,5 +36,5 @@ for (let offset = 1084; offset < sampleStart; offset += 4) {
 }
 assert.equal(instruments.size, 6)
 assert.equal(mod.readUInt16BE(1086) & 0xfff, 0xf03)
-assert(readFileSync('Mystix1').includes(mod), 'embedded MOD mismatch')
+assert(readFileSync(process.argv[2] || 'Mystix1').includes(mod), 'embedded MOD mismatch')
 console.log('Embedded four-channel MOD verified, 31 positions, 18 patterns, 6 instruments')

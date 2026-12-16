@@ -24,7 +24,17 @@ header { border-bottom: 1px solid var(--rule) }
 a { color: inherit; text-decoration: none; font-weight: 550 }
 a:hover { color: var(--ice); text-decoration: underline; text-underline-offset: 4px }
 :focus-visible { outline: 3px solid #ffcd6a; outline-offset: 5px }
-main {
+nav {
+  align-self: center; display: flex; margin-top: 24px; padding: 4px;
+  border: 1px solid var(--rule); border-radius: 10px; background: #080c16;
+}
+nav a { font-size: 14px; padding: 10px clamp(14px,3vw,32px); color: #bdc4d6; border-radius: 6px }
+nav a[aria-current="true"] { color: #0b1020; background: var(--ice) }
+nav a[href="#mystix"][aria-current="true"] { background: #ffcd76 }
+main { flex: 1; display: flex; flex-direction: column }
+article[data-edition="mystix"] { --ice: #ffcd76 }
+article[hidden] { display: none }
+article {
   display: grid; grid-template-columns: minmax(0, 1.85fr) minmax(330px,1fr);
   align-items: center; gap: clamp(32px,5vw,84px); padding: 46px 0; flex: 1;
 }
@@ -49,7 +59,7 @@ footer { border-top: 1px solid var(--rule); flex-wrap: wrap }
 footer strong { margin-right: auto }
 @media(max-width: 840px) {
   body { max-width: 640px }
-  main { display: flex; flex-direction: column; align-items: stretch; gap: 20px; padding: 28px 0 }
+  article { display: flex; flex-direction: column; align-items: stretch; gap: 20px; padding: 28px 0 }
   section { display: contents }
   .kicker { display: none }
   h1 { order: -2; font-size: clamp(30px,7.8vw,48px) }
@@ -58,6 +68,9 @@ footer strong { margin-right: auto }
   .intro,dl { margin: 0 }
   header,footer { font-size: 13px; padding: 17px 0; gap: 10px }
   footer { align-items: flex-start; flex-direction: column }
+  nav { margin-top: 16px }
+  dl div { gap: 12px }
+  dd { text-align: right }
   .brand,figcaption { font-size: 10px; letter-spacing: .045em }
   .stripes { width: 28px; height: 14px }
 }

@@ -6,3 +6,4 @@ restored/S/startup-sequence text eol=lf
 *.lha binary
 *.bin binary
 *.png binary
+*.pic1 binary
