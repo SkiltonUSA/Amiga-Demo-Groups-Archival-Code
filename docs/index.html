@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#090b12">
   <title>PARALAX 1990 Intro</title>
-  <meta name="description" content="Watch the PARALAX GFX Demo Disk menu tour, the original Gold intro, the PARALAX restoration, MYSTIX Gold and two Dream Warriors intros, including Warhammer 1990. Download the Amiga builds and explore the recovered 68000 assembly.">
+  <meta name="description" content="Watch the PARALAX GFX Demo Disk menu tour, the original Gold intro, the PARALAX restoration, MYSTIX Gold and two productions by The Dream Warriors, Another W.A. Import and Demo 1990. Download the Amiga builds and explore the recovered 68000 assembly.">
   <meta property="og:title" content="PARALAX 1990 Intro">
   <meta property="og:image" content="https://skiltonusa.github.io/PARALAX-1990-Intro/paralax-1990.png">
   <meta property="og:url" content="https://skiltonusa.github.io/PARALAX-1990-Intro/">
@@ -21,8 +21,8 @@
     <a href="#paralax-gold">PARALAX Gold</a>
     <a href="#paralax-menu">Menu tour</a>
     <a href="#mystix">MYSTIX Gold</a>
-    <a href="#tdw">Dream Warriors</a>
-    <a href="#warhammer">Warhammer</a>
+    <a href="#tdw" aria-label="The Dream Warriors · Another W.A. Import">TDW · W.A. Import</a>
+    <a href="#warhammer" aria-label="The Dream Warriors · Demo 1990">TDW · Demo 1990</a>
   </nav>
   <main>
     <article data-edition="paralax">
@@ -148,8 +148,8 @@
     </article>
     <article data-edition="warhammer" hidden>
       <section aria-labelledby="warhammer-title">
-        <p class="kicker">The Dream Warriors &nbsp; / &nbsp; 1990</p>
-        <h1 id="warhammer-title">Warhammer <span>1990 Intro</span></h1>
+        <p class="kicker">Recovered executable &nbsp; / &nbsp; tdw-m2</p>
+        <h1 id="warhammer-title">The Dream Warriors <span>Demo 1990</span></h1>
         <p class="intro">The original <strong>tdw-m2</strong> brings the TDW logo, four yellow digits and a giant blue scroller back to life. The 2026 disassembly and extracted assets reproduce the executable byte for byte.</p>
         <dl>
           <div><dt>Arrangement</dt><dd>Warhammer</dd></div>
@@ -157,12 +157,12 @@
           <div><dt>Source</dt><dd><a href="https://github.com/SkiltonUSA/PARALAX-1990-Intro/blob/main/warhammer/src/Warhammer.asm">68000 disassembly ↗</a></dd></div>
         </dl>
         <div class="downloads">
-          <a class="primary" href="TDW-Warhammer-1990.zip" download>Amiga build, ASM and assets · ZIP <span aria-hidden="true">↓</span></a>
-          <a href="warhammer.mp4" download="TDW-Warhammer-1990.mp4">Save MP4 · 33.2 MB</a>
+          <a class="primary" href="TDW-Warhammer-1990.zip" download="The-Dream-Warriors-Demo-1990.zip">Amiga build, ASM and assets · ZIP <span aria-hidden="true">↓</span></a>
+          <a href="warhammer.mp4" download="The-Dream-Warriors-Demo-1990.mp4">Save MP4 · 33.2 MB</a>
         </div>
       </section>
       <figure>
-        <video controls playsinline preload="none" poster="warhammer.png" width="1440" height="1080" aria-label="The Dream Warriors, Warhammer 1990, three-minute Amiga capture" aria-describedby="warhammer-description">
+        <video controls playsinline preload="none" poster="warhammer.png" width="1440" height="1080" aria-label="The Dream Warriors, Demo 1990, three-minute Amiga capture" aria-describedby="warhammer-description">
           <source src="warhammer.mp4" type="video/mp4">
           <a href="warhammer.mp4">Watch the MP4</a>
         </video>
@@ -170,7 +170,7 @@
         <p id="warhammer-description" hidden>A striped TDW logo and yellow 1990 digits glide over a red and grey gradient. Blue letters scroll past to the original four-channel music.</p>
       </figure>
     </article>
-    <noscript><p><a href="paralax-menu.mp4">Watch the PARALAX menu tour</a></p><p><a href="paralax-gold.mp4">Watch PARALAX Gold</a> · <a href="PARALAX-Gold.zip">Download the Gold executable, source and assets</a></p><p><a href="warhammer.mp4">Watch Warhammer 1990</a> · <a href="TDW-Warhammer-1990.zip">Download Warhammer and assets</a></p><p><a href="tdw.mp4">Watch The Dream Warriors</a> · <a href="TDW-WA-1990.zip">Download the Dream Warriors build and source</a></p><p><a href="mystix.mp4">Watch MYSTIX Gold</a> · <a href="MYSTIX.lha">Download the MYSTIX Amiga build</a></p></noscript>
+    <noscript><p><a href="paralax-menu.mp4">Watch the PARALAX menu tour</a></p><p><a href="paralax-gold.mp4">Watch PARALAX Gold</a> · <a href="PARALAX-Gold.zip">Download the Gold executable, source and assets</a></p><p><a href="warhammer.mp4">Watch The Dream Warriors · Demo 1990</a> · <a href="TDW-Warhammer-1990.zip">Download Demo 1990 and assets</a></p><p><a href="tdw.mp4">Watch The Dream Warriors · Another W.A. Import</a> · <a href="TDW-WA-1990.zip">Download the Dream Warriors build and source</a></p><p><a href="mystix.mp4">Watch MYSTIX Gold</a> · <a href="MYSTIX.lha">Download the MYSTIX Amiga build</a></p></noscript>
   </main>
   <footer>
     <strong>Source archive</strong>
@@ -190,7 +190,7 @@
       for (const link of links) {
         link.setAttribute('aria-current', String(link.hash === '#' + edition))
       }
-      document.title = edition === 'paralax' ? 'PARALAX 1990 Intro' : selected.textContent + ' | PARALAX 1990 Intro'
+      document.title = edition === 'paralax' ? 'PARALAX 1990 Intro' : (selected.getAttribute('aria-label') || selected.textContent) + ' | PARALAX 1990 Intro'
       const archive = { 'paralax-menu': 'docs/paralax-menu.mp4', 'paralax-gold': 'paralax-gold', tdw: 'tdw', warhammer: 'warhammer' }
       const sourceLink = document.getElementById('source-link')
       const menu = edition === 'paralax-menu'

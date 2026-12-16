@@ -68,7 +68,7 @@ footer strong { margin-right: auto }
   .kicker { display: none }
   h1 { order: -2; font-size: clamp(30px,7.8vw,48px) }
   h1 span { display: inline; font-size: .75em }
-  #paralax-gold-title span, #tdw-title span { display: block }
+  #paralax-gold-title span, #tdw-title span, #warhammer-title span { display: block }
   figure { order: -1; width: 100% }
   .intro,dl { margin: 0 }
   header,footer { font-size: 13px; padding: 17px 0; gap: 10px }
@@ -83,11 +83,6 @@ footer strong { margin-right: auto }
 
 nav a[href="#warhammer"][aria-current="true"] { background: #ffe56b }
 article[data-edition="warhammer"] { --ice: #ffe56b }
-#warhammer-title { font-size: clamp(42px, 4.5vw, 60px) }
-@media (max-width: 840px) {
-  #warhammer-title { font-size: clamp(30px, 7.8vw, 48px) }
-  #warhammer-title span { display: block }
-}
 @media (max-width: 960px) {
   nav { display: grid; grid-template-columns: repeat(3, 1fr); text-align: center }
   nav a { font-size: 14px }
