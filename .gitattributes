@@ -47,3 +47,4 @@ burket-utils-iii/Scroll.txt -text -whitespace
 burket-utils-iii/HERR binary
 burket-utils-iii/*.adf binary
 burket-utils-iii/S/startup-sequence text eol=lf
+tdw-devpac2/**/*.asm -text -whitespace

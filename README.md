@@ -91,6 +91,8 @@ Dated 1990, the original PARALAX ASM was recovered in 2026. The source was in th
 | [Restored · 2026](restored/) | A PAL build with updated credits, Tarquin’s PARALAX artwork, replacement lettering and a four-channel player for the supplied *Funky Cold Medina* MOD. The original `alanta.mod` remains missing. |
 | [MYSTIX Gold · 2026](artwork/Mystix.pic1) | Early proposed MYSTIX intro based on the original PARALAX intro code. The original graphics and code were never released. The 2026 restoration adds a mixed-case MYSTIX scroll and retains the four-channel soundtrack. |
 
+[The Dream Warriors · DevPac2 early intros](tdw-devpac2/) preserves two original February 1990 ASM listings and the reconstructed source for *Into the Wolf’s Lair*.
+
 The [Dream Warriors recovery](tdw/README.txt) preserves a separate 1990 intro credited to Robert Nagajek.
 The [GenAm listing](tdw/TdwIntroMusic.LST) and recovered disk assets allowed us to rebuild the animation with its original `mod.riff.wt` music.
 The first 912 lines of the loose music source match `Mystix1.asm`.
