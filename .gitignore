@@ -15,5 +15,6 @@
 /paralax-gold/intro1.rebuilt
 /paralax-gold/Gold.unpacked
 
-# Only the rebuilt menu floppy, with an empty OFS filesystem.
+# Only the rebuilt boot screens on empty OFS volumes.
 !/tdw-documentation/TDW-Documentation.adf
+!/paralax-boppin/Ramjet92.adf

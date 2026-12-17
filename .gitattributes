@@ -29,3 +29,5 @@ paralax-gold/src/*.asm text eol=lf
 tdw-documentation/TDW-Documentation.adf binary
 tdw-documentation/assets/menu.txt -text -whitespace
 tdw-documentation/src/*.asm text eol=lf
+paralax-boppin/Ramjet92.adf binary
+paralax-boppin/Boot.asm text eol=lf

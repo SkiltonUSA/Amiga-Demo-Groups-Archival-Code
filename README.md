@@ -8,6 +8,14 @@ Recorded from `intro1` on the original PARALAX GFX Demo Disk. Code by Roger Ramj
 
 [Download the MP4](https://skiltonusa.github.io/PARALAX-1990-Intro/paralax-gold.mp4) · [Download the executable, ASM and assets](https://skiltonusa.github.io/PARALAX-1990-Intro/PARALAX-Gold.zip) · [Read the disassembly](paralax-gold/src/Gold.asm) · [Original logo artwork and extracted bitmap](artwork/paralax-gold/)
 
+## [▶ Watch PARALAX · Boppin boot screen 1992 (1:00)](https://skiltonusa.github.io/PARALAX-1990-Intro/#paralax-boppin)
+
+[![Outlined PARALAX logo above the Boppin title on a blue background.](docs/paralax-boppin.png)](https://skiltonusa.github.io/PARALAX-1990-Intro/#paralax-boppin)
+
+Roger Ramjet fitted the vector logo, text and drawing code into the first 1,024 bytes of the Boppin floppy. The reconstructed 68000 assembly reproduces every byte. The ADF contains only the boot screen on an empty disk.
+
+[Download the MP4](https://skiltonusa.github.io/PARALAX-1990-Intro/paralax-boppin.mp4) · [Get the bootable ADF and source](https://skiltonusa.github.io/PARALAX-1990-Intro/PARALAX-Boppin-1992.zip) · [Read the disassembly](paralax-boppin/Boot.asm)
+
 ## [▶ Watch the PARALAX GFX Demo Disk menu tour (3:00)](https://skiltonusa.github.io/PARALAX-1990-Intro/#paralax-menu)
 
 [![Blue PARALAX logo above the original artwork selection menu.](docs/paralax-menu.png)](https://skiltonusa.github.io/PARALAX-1990-Intro/#paralax-menu)
@@ -66,9 +74,9 @@ The disk also supplied six of its seven missing dependencies, including both fon
 
 [The Dream Warriors · Demo 1990](warhammer/) survives as the original packed `tdw-m2` executable. The scroll credits Warhammer for the arrangement and thanks TST for the code. The 2026 disassembly and extracted assets rebuild the full executable byte for byte.
 
-All seven recordings use PAL Amiga 500 emulation at 1440 × 1080, 50 fps. The first six have stereo audio. Documentation Disk 1 is silent.
+All eight recordings use PAL Amiga 500 emulation at 1440 × 1080, 50 fps. The Boppin boot screen and Documentation Disk 1 are silent. The other six have stereo audio.
 
-For **Documentation Disk 1**, insert the extracted ADF in DF0 and boot with your own Kickstart 1.3 ROM. Browse with the mouse or arrow keys. After a selection fades out, reset the emulator to return to the menu.
+For **Boppin** and **Documentation Disk 1**, insert the extracted ADF in DF0 and boot with your own Kickstart 1.3 ROM. Left-click to leave the Boppin screen. On Documentation Disk 1, browse with the mouse or arrow keys. After a selection fades out, reset the emulator to return to the menu.
 
 For the other Amiga builds, extract the LHA or ZIP and mount the corresponding folder (`Mystix1-recovered`, `MystixGold`, `TDW-WA-1990`, `TDW-Warhammer-1990` or `PARALAX-Gold`) as a bootable drive.
 Supply your own Kickstart 1.3 ROM. Left click to exit.
