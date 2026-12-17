@@ -1,84 +1,84 @@
-# PARALAX 1990 Intro
+# Amiga Demo Groups Archival Code
 
-## [▶ Watch PARALAX Gold · Original disk intro (3:00)](https://skiltonusa.github.io/PARALAX-1990-Intro/#paralax-gold)
+## [▶ Watch PARALAX Gold · Original disk intro (3:00)](https://skiltonusa.github.io/Amiga-Demo-Groups-Archival-Code/#paralax-gold)
 
-[![Wolf’s gold PARALAX logo over a starfield and reflected scrolling text.](docs/paralax-gold.png)](https://skiltonusa.github.io/PARALAX-1990-Intro/#paralax-gold)
+[![Wolf’s gold PARALAX logo over a starfield and reflected scrolling text.](docs/paralax-gold.png)](https://skiltonusa.github.io/Amiga-Demo-Groups-Archival-Code/#paralax-gold)
 
 Recorded from `intro1` on the original PARALAX GFX Demo Disk. Code by Roger Ramjet, graphics by Wolf, music by Orpheus of D-Mob and scroll text by Pink Panther.
 
-[Download bootable ADF](https://skiltonusa.github.io/PARALAX-1990-Intro/PARALAX-Gold.adf) · [Download the MP4](https://skiltonusa.github.io/PARALAX-1990-Intro/paralax-gold.mp4) · [Download the executable, ASM and assets](https://skiltonusa.github.io/PARALAX-1990-Intro/PARALAX-Gold.zip) · [Read the disassembly](paralax-gold/src/Gold.asm) · [Original logo artwork and extracted bitmap](artwork/paralax-gold/)
+[Download bootable ADF](https://skiltonusa.github.io/Amiga-Demo-Groups-Archival-Code/PARALAX-Gold.adf) · [Download the MP4](https://skiltonusa.github.io/Amiga-Demo-Groups-Archival-Code/paralax-gold.mp4) · [Download the executable, ASM and assets](https://skiltonusa.github.io/Amiga-Demo-Groups-Archival-Code/PARALAX-Gold.zip) · [Read the disassembly](paralax-gold/src/Gold.asm) · [Original logo artwork and extracted bitmap](artwork/paralax-gold/)
 
-## [▶ Watch PARALAX · Boppin boot screen 1992 (1:00)](https://skiltonusa.github.io/PARALAX-1990-Intro/#paralax-boppin)
+## [▶ Watch PARALAX · Boppin boot screen 1992 (1:00)](https://skiltonusa.github.io/Amiga-Demo-Groups-Archival-Code/#paralax-boppin)
 
-[![Outlined PARALAX logo above the Boppin title on a blue background.](docs/paralax-boppin.png)](https://skiltonusa.github.io/PARALAX-1990-Intro/#paralax-boppin)
+[![Outlined PARALAX logo above the Boppin title on a blue background.](docs/paralax-boppin.png)](https://skiltonusa.github.io/Amiga-Demo-Groups-Archival-Code/#paralax-boppin)
 
 Roger Ramjet fitted the vector logo, text and drawing code into the first 1,024 bytes of the Boppin floppy. The reconstructed 68000 assembly reproduces every byte. The ADF contains only the boot screen on an empty disk.
 
-[Download the MP4](https://skiltonusa.github.io/PARALAX-1990-Intro/paralax-boppin.mp4) · [Get the bootable ADF and source](https://skiltonusa.github.io/PARALAX-1990-Intro/PARALAX-Boppin-1992.zip) · [Read the disassembly](paralax-boppin/Boot.asm)
+[Download the MP4](https://skiltonusa.github.io/Amiga-Demo-Groups-Archival-Code/paralax-boppin.mp4) · [Get the bootable ADF and source](https://skiltonusa.github.io/Amiga-Demo-Groups-Archival-Code/PARALAX-Boppin-1992.zip) · [Read the disassembly](paralax-boppin/Boot.asm)
 
-## [▶ Watch the PARALAX GFX Demo Disk menu tour (3:00)](https://skiltonusa.github.io/PARALAX-1990-Intro/#paralax-menu)
+## [▶ Watch the PARALAX GFX Demo Disk menu tour (3:00)](https://skiltonusa.github.io/Amiga-Demo-Groups-Archival-Code/#paralax-menu)
 
-[![Blue PARALAX logo above the original artwork selection menu.](docs/paralax-menu.png)](https://skiltonusa.github.io/PARALAX-1990-Intro/#paralax-menu)
+[![Blue PARALAX logo above the original artwork selection menu.](docs/paralax-menu.png)](https://skiltonusa.github.io/Amiga-Demo-Groups-Archival-Code/#paralax-menu)
 
 The tour opens all ten entries, including the greetings hidden on two blank lines. It returns to the first entry at 2:30 and opens the Gold intro at 2:38. We cut repeated disk loads and resets and added the Gold soundtrack to the silent menu.
 
-[Download interactive menu ADF](https://skiltonusa.github.io/PARALAX-1990-Intro/PARALAX-Menu.adf) · [Download the MP4 with 12 chapters](https://skiltonusa.github.io/PARALAX-1990-Intro/paralax-menu.mp4)
+[Download interactive menu ADF](https://skiltonusa.github.io/Amiga-Demo-Groups-Archival-Code/PARALAX-Menu.adf) · [Download the MP4 with 12 chapters](https://skiltonusa.github.io/Amiga-Demo-Groups-Archival-Code/paralax-menu.mp4)
 
-## [▶ Watch the PARALAX 1990 Intro restoration (3:00)](https://skiltonusa.github.io/PARALAX-1990-Intro/)
+## [▶ Watch the PARALAX 1990 Intro restoration (3:00)](https://skiltonusa.github.io/Amiga-Demo-Groups-Archival-Code/)
 
-[![Watch PARALAX on an emulated PAL Amiga 500. A sine scroller crosses the silver logo and its blue reflection passes behind it.](docs/paralax-1990.png)](https://skiltonusa.github.io/PARALAX-1990-Intro/)
+[![Watch PARALAX on an emulated PAL Amiga 500. A sine scroller crosses the silver logo and its blue reflection passes behind it.](docs/paralax-1990.png)](https://skiltonusa.github.io/Amiga-Demo-Groups-Archival-Code/)
 
-[Download the MP4](https://skiltonusa.github.io/PARALAX-1990-Intro/paralax.mp4) · [Get the Amiga archive](https://skiltonusa.github.io/PARALAX-1990-Intro/PARALAX.lha)
+[Download the MP4](https://skiltonusa.github.io/Amiga-Demo-Groups-Archival-Code/paralax.mp4) · [Get the Amiga archive](https://skiltonusa.github.io/Amiga-Demo-Groups-Archival-Code/PARALAX.lha)
 
-## [▶ Watch MYSTIX Gold (3:00)](https://skiltonusa.github.io/PARALAX-1990-Intro/#mystix)
+## [▶ Watch MYSTIX Gold (3:00)](https://skiltonusa.github.io/Amiga-Demo-Groups-Archival-Code/#mystix)
 
-[![Gold MYSTIX sign with a rippling reflection beneath the MYSTIX credits.](docs/mystix.png)](https://skiltonusa.github.io/PARALAX-1990-Intro/#mystix)
+[![Gold MYSTIX sign with a rippling reflection beneath the MYSTIX credits.](docs/mystix.png)](https://skiltonusa.github.io/Amiga-Demo-Groups-Archival-Code/#mystix)
 
-[Download bootable ADF](https://skiltonusa.github.io/PARALAX-1990-Intro/MYSTIX-Gold.adf) · [Download the MP4](https://skiltonusa.github.io/PARALAX-1990-Intro/mystix.mp4?v=gold-scroll) · [Get the Amiga archive](https://skiltonusa.github.io/PARALAX-1990-Intro/MYSTIX.lha?v=gold-scroll) · [Source and assets](https://skiltonusa.github.io/PARALAX-1990-Intro/MYSTIX-Gold-Source.zip)
+[Download bootable ADF](https://skiltonusa.github.io/Amiga-Demo-Groups-Archival-Code/MYSTIX-Gold.adf) · [Download the MP4](https://skiltonusa.github.io/Amiga-Demo-Groups-Archival-Code/mystix.mp4?v=gold-scroll) · [Get the Amiga archive](https://skiltonusa.github.io/Amiga-Demo-Groups-Archival-Code/MYSTIX.lha?v=gold-scroll) · [Source and assets](https://skiltonusa.github.io/Amiga-Demo-Groups-Archival-Code/MYSTIX-Gold-Source.zip)
 
-## [▶ Watch The Dream Warriors · Another W.A. Import (3:00)](https://skiltonusa.github.io/PARALAX-1990-Intro/#tdw)
+## [▶ Watch The Dream Warriors · Another W.A. Import (3:00)](https://skiltonusa.github.io/Amiga-Demo-Groups-Archival-Code/#tdw)
 
-[![The Dream Warriors present Another W.A. Import with a rainbow scroller above its blue reflection.](docs/tdw.png)](https://skiltonusa.github.io/PARALAX-1990-Intro/#tdw)
+[![The Dream Warriors present Another W.A. Import with a rainbow scroller above its blue reflection.](docs/tdw.png)](https://skiltonusa.github.io/Amiga-Demo-Groups-Archival-Code/#tdw)
 
-[Download the MP4](https://skiltonusa.github.io/PARALAX-1990-Intro/tdw.mp4) · [Get the build and source ZIP](https://skiltonusa.github.io/PARALAX-1990-Intro/TDW-WA-1990.zip) · [Read the recovered assembly](tdw/src/TdwIntroMusic.asm)
+[Download the MP4](https://skiltonusa.github.io/Amiga-Demo-Groups-Archival-Code/tdw.mp4) · [Get the build and source ZIP](https://skiltonusa.github.io/Amiga-Demo-Groups-Archival-Code/TDW-WA-1990.zip) · [Read the recovered assembly](tdw/src/TdwIntroMusic.asm)
 
-## [▶ Watch The Dream Warriors · Demo 1990 (3:00)](https://skiltonusa.github.io/PARALAX-1990-Intro/#warhammer)
+## [▶ Watch The Dream Warriors · Demo 1990 (3:00)](https://skiltonusa.github.io/Amiga-Demo-Groups-Archival-Code/#warhammer)
 
-[![The Dream Warriors logo, yellow year sprites and oversized blue lettering above a red and grey gradient.](docs/warhammer.png)](https://skiltonusa.github.io/PARALAX-1990-Intro/#warhammer)
+[![The Dream Warriors logo, yellow year sprites and oversized blue lettering above a red and grey gradient.](docs/warhammer.png)](https://skiltonusa.github.io/Amiga-Demo-Groups-Archival-Code/#warhammer)
 
-[Download the MP4](https://skiltonusa.github.io/PARALAX-1990-Intro/warhammer.mp4) · [Get the executable, ASM and assets](https://skiltonusa.github.io/PARALAX-1990-Intro/TDW-Warhammer-1990.zip) · [Read the disassembly](warhammer/src/Warhammer.asm)
+[Download the MP4](https://skiltonusa.github.io/Amiga-Demo-Groups-Archival-Code/warhammer.mp4) · [Get the executable, ASM and assets](https://skiltonusa.github.io/Amiga-Demo-Groups-Archival-Code/TDW-Warhammer-1990.zip) · [Read the disassembly](warhammer/src/Warhammer.asm)
 
-## [▶ Watch The Dream Warriors · Documentation Disk 1 (3:00)](https://skiltonusa.github.io/PARALAX-1990-Intro/#tdw-documentation)
+## [▶ Watch The Dream Warriors · Documentation Disk 1 (3:00)](https://skiltonusa.github.io/Amiga-Demo-Groups-Archival-Code/#tdw-documentation)
 
-[![The gold TDW logo above the Documentation Disk 1 menu and starfield.](docs/tdw-documentation.png)](https://skiltonusa.github.io/PARALAX-1990-Intro/#tdw-documentation)
+[![The gold TDW logo above the Documentation Disk 1 menu and starfield.](docs/tdw-documentation.png)](https://skiltonusa.github.io/Amiga-Demo-Groups-Archival-Code/#tdw-documentation)
 
 The walkthrough scrolls through all 27 titles, from Cabal to Zombie. The reconstructed 68000 assembly reproduces the original 38 boot sectors byte for byte. The bootable floppy contains the menu only. The game documents are missing.
 
-[Download the MP4](https://skiltonusa.github.io/PARALAX-1990-Intro/tdw-documentation.mp4) · [Get the bootable ADF, ASM and assets](https://skiltonusa.github.io/PARALAX-1990-Intro/TDW-Documentation-Source.zip) · [Read the recovery notes](tdw-documentation/)
+[Download the MP4](https://skiltonusa.github.io/Amiga-Demo-Groups-Archival-Code/tdw-documentation.mp4) · [Get the bootable ADF, ASM and assets](https://skiltonusa.github.io/Amiga-Demo-Groups-Archival-Code/TDW-Documentation-Source.zip) · [Read the recovery notes](tdw-documentation/)
 
-## [▶ Watch The Dream Warriors · Intro 1 (0:30)](https://skiltonusa.github.io/PARALAX-1990-Intro/#tdw-intro-1)
+## [▶ Watch The Dream Warriors · Intro 1 (0:30)](https://skiltonusa.github.io/Amiga-Demo-Groups-Archival-Code/#tdw-intro-1)
 
-[![The green Dream Warriors logo over a starfield and the Western Australia scroll.](docs/tdw-intro-1.png)](https://skiltonusa.github.io/PARALAX-1990-Intro/#tdw-intro-1)
+[![The green Dream Warriors logo over a starfield and the Western Australia scroll.](docs/tdw-intro-1.png)](https://skiltonusa.github.io/Amiga-Demo-Groups-Archival-Code/#tdw-intro-1)
 
 The video shows the 2026 Western Australia edit. The recovery preserves the original “BLAH” scroll and a byte-exact rebuild of the disk executable.
 
-[Download the MP4](https://skiltonusa.github.io/PARALAX-1990-Intro/tdw-intro-1.mp4) · [Western Australia ZIP](docs/TDW-Intro-1-Western-Australia.zip) · [Original recovery ZIP](docs/TDW-Intro-1-Recovery.zip) · [Source and recovery notes](tdw-intro-1/)
+[Download the MP4](https://skiltonusa.github.io/Amiga-Demo-Groups-Archival-Code/tdw-intro-1.mp4) · [Western Australia ZIP](docs/TDW-Intro-1-Western-Australia.zip) · [Original recovery ZIP](docs/TDW-Intro-1-Recovery.zip) · [Source and recovery notes](tdw-intro-1/)
 
-## [▶ Watch The Dream Warriors · Space Harrier II intro (3:00)](https://skiltonusa.github.io/PARALAX-1990-Intro/#space-harrier)
+## [▶ Watch The Dream Warriors · Space Harrier II intro (3:00)](https://skiltonusa.github.io/Amiga-Demo-Groups-Archival-Code/#space-harrier)
 
-[![The Dream Warriors present Space Harrier II above a reflected scroller.](docs/space-harrier.png)](https://skiltonusa.github.io/PARALAX-1990-Intro/#space-harrier)
+[![The Dream Warriors present Space Harrier II above a reflected scroller.](docs/space-harrier.png)](https://skiltonusa.github.io/Amiga-Demo-Groups-Archival-Code/#space-harrier)
 
 Robert Nagajek’s silent 1990 intro survives with its original Devpac source, both fonts and the PRESENTS logo. The rebuilt executable matches all 17,456 bytes of the disk copy. The game is outside this archive.
 
-[Download bootable ADF](https://skiltonusa.github.io/PARALAX-1990-Intro/TDW-Space-Harrier-II.adf) · [Original assembly](tdw-space-harrier/original/TdwIntro.asm) · [Rebuild instructions](tdw-space-harrier/) · [Source, executable and bootable ADF](https://skiltonusa.github.io/PARALAX-1990-Intro/TDW-Space-Harrier-II.zip)
+[Download bootable ADF](https://skiltonusa.github.io/Amiga-Demo-Groups-Archival-Code/TDW-Space-Harrier-II.adf) · [Original assembly](tdw-space-harrier/original/TdwIntro.asm) · [Rebuild instructions](tdw-space-harrier/) · [Source, executable and bootable ADF](https://skiltonusa.github.io/Amiga-Demo-Groups-Archival-Code/TDW-Space-Harrier-II.zip)
 
-## [▶ Watch The Dream Warriors · Burket Utils III (3:00)](https://skiltonusa.github.io/PARALAX-1990-Intro/#burket-utils-iii)
+## [▶ Watch The Dream Warriors · Burket Utils III (3:00)](https://skiltonusa.github.io/Amiga-Demo-Groups-Archival-Code/#burket-utils-iii)
 
-[![The Dream Warriors present Burket Utils III with a rainbow scroller over the starfield.](docs/Burket-Utils-III.png)](https://skiltonusa.github.io/PARALAX-1990-Intro/#burket-utils-iii)
+[![The Dream Warriors present Burket Utils III with a rainbow scroller over the starfield.](docs/Burket-Utils-III.png)](https://skiltonusa.github.io/Amiga-Demo-Groups-Archival-Code/#burket-utils-iii)
 
 The scroll credits Rojer Ramjet and dates the intro to 3 March 1990. The reconstructed assembly reproduces all 43,576 bytes of the recovered `HERR` executable, including the music and all 13 pauses in the message.
 
-[Download bootable ADF](https://skiltonusa.github.io/PARALAX-1990-Intro/Burket-Utils-III.adf) · [Complete source ZIP](https://skiltonusa.github.io/PARALAX-1990-Intro/Burket-Utils-III.zip) · [Read the assembly](burket-utils-iii/src/Burket.asm) · [Original scroll](burket-utils-iii/Scroll.txt) · [Recovery notes](burket-utils-iii/)
+[Download bootable ADF](https://skiltonusa.github.io/Amiga-Demo-Groups-Archival-Code/Burket-Utils-III.adf) · [Complete source ZIP](https://skiltonusa.github.io/Amiga-Demo-Groups-Archival-Code/Burket-Utils-III.zip) · [Read the assembly](burket-utils-iii/src/Burket.asm) · [Original scroll](burket-utils-iii/Scroll.txt) · [Recovery notes](burket-utils-iii/)
 
 ## Source history
 
@@ -113,4 +113,4 @@ For **Boppin** and **Documentation Disk 1**, insert the extracted ADF in DF0 and
 For the other Amiga builds, extract the LHA or ZIP and mount the corresponding folder (`Mystix1-recovered`, `MystixGold`, `TDW-WA-1990`, `TDW-Warhammer-1990` or `PARALAX-Gold`) as a bootable drive.
 Supply your own Kickstart 1.3 ROM. Left click to exit.
 
-[Build and restoration notes](restored/README.md) · [Archive checksums](SHA256SUMS) · [Original tag](https://github.com/SkiltonUSA/PARALAX-1990-Intro/tree/original-1990) · [Restored tag](https://github.com/SkiltonUSA/PARALAX-1990-Intro/tree/restored-2026)
+[Build and restoration notes](restored/README.md) · [Archive checksums](SHA256SUMS) · [Original tag](https://github.com/SkiltonUSA/Amiga-Demo-Groups-Archival-Code/tree/original-1990) · [Restored tag](https://github.com/SkiltonUSA/Amiga-Demo-Groups-Archival-Code/tree/restored-2026)

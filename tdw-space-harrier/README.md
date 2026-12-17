@@ -1,6 +1,6 @@
 # The Dream Warriors · Space Harrier II intro
 
-[Watch the silent PAL recording](https://skiltonusa.github.io/PARALAX-1990-Intro/#space-harrier) · [Original Devpac source](original/TdwIntro.asm) · [Buildable 68000 source](src/TdwIntro.asm)
+[Watch the silent PAL recording](https://skiltonusa.github.io/Amiga-Demo-Groups-Archival-Code/#space-harrier) · [Original Devpac source](original/TdwIntro.asm) · [Buildable 68000 source](src/TdwIntro.asm)
 
 This is the standalone Amiga intro that announces **Space Harrier II**. The game is outside this archive. The intro displays the Dream Warriors title, a purple PRESENTS bitmap, stars and a reflected sine scroller. It has no music.
 

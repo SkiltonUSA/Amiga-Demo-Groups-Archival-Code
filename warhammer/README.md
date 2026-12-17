@@ -1,6 +1,6 @@
 # The Dream Warriors · Demo 1990
 
-[Watch three minutes of the original demo](https://skiltonusa.github.io/PARALAX-1990-Intro/#warhammer) · [Download the executable, assembly and assets](https://skiltonusa.github.io/PARALAX-1990-Intro/TDW-Warhammer-1990.zip)
+[Watch three minutes of the original demo](https://skiltonusa.github.io/Amiga-Demo-Groups-Archival-Code/#warhammer) · [Download the executable, assembly and assets](https://skiltonusa.github.io/Amiga-Demo-Groups-Archival-Code/TDW-Warhammer-1990.zip)
 
 The scrolling message credits **Warhammer** for putting the demo together and rearranging it, and thanks **TST** for the code. Four yellow sprites spell 1990 above a waving TDW logo and a large blue scroll. The recording captures the recovered **tdw-m2** executable in PAL Amiga 500 emulation. It starts just before the music, with no added soundtrack or repeated footage.
 

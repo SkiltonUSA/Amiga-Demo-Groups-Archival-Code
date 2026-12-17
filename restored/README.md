@@ -57,7 +57,7 @@ four-channel soundtrack is unchanged. The scroll reads
 
 [Download the MYSTIX source and assets](../docs/MYSTIX-Gold-Source.zip).
 
-[Watch both captures](https://skiltonusa.github.io/PARALAX-1990-Intro/#mystix).
+[Watch both captures](https://skiltonusa.github.io/Amiga-Demo-Groups-Archival-Code/#mystix).
 
 ## Soundtrack
 

@@ -1,6 +1,6 @@
 # The Dream Warriors · Intro 1
 
-[Watch the Western Australia scroll in UAE (0:30)](https://skiltonusa.github.io/PARALAX-1990-Intro/#tdw-intro-1)
+[Watch the Western Australia scroll in UAE (0:30)](https://skiltonusa.github.io/Amiga-Demo-Groups-Archival-Code/#tdw-intro-1)
 
 ![The green Dream Warriors logo above the Western Australia scroller](../docs/tdw-intro-1.png)
 

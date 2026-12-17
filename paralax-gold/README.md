@@ -1,6 +1,6 @@
 # PARALAX Gold · GFX Demo Disk No. 1
 
-[Watch the intro](https://skiltonusa.github.io/PARALAX-1990-Intro/#paralax-gold) · [Download the executable, source and assets](https://skiltonusa.github.io/PARALAX-1990-Intro/PARALAX-Gold.zip)
+[Watch the intro](https://skiltonusa.github.io/Amiga-Demo-Groups-Archival-Code/#paralax-gold) · [Download the executable, source and assets](https://skiltonusa.github.io/Amiga-Demo-Groups-Archival-Code/PARALAX-Gold.zip)
 
 The PARALAX/Wildside scroll credits **Roger Ramjet of Wildside** for code, **Orpheus of D-Mob** for music and **Pink Panther** for the message. **Wolf** signed the gold logo.
 

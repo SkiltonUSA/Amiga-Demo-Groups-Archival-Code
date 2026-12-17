@@ -2,9 +2,9 @@
 
 The original floppy carries the text “Coding by Roger Ramjet 1992” and the signature “R.Ramjet”. This archive preserves only the 1,024-byte boot screen. The game and Kickstart ROM are excluded.
 
-[![Recovered boot screen running on PUAE](PARALAX-Boppin.png)](https://skiltonusa.github.io/PARALAX-1990-Intro/#paralax-boppin)
+[![Recovered boot screen running on PUAE](PARALAX-Boppin.png)](https://skiltonusa.github.io/Amiga-Demo-Groups-Archival-Code/#paralax-boppin)
 
-[Watch the one-minute recording](https://skiltonusa.github.io/PARALAX-1990-Intro/#paralax-boppin) · [Download the MP4](https://skiltonusa.github.io/PARALAX-1990-Intro/paralax-boppin.mp4)
+[Watch the one-minute recording](https://skiltonusa.github.io/Amiga-Demo-Groups-Archival-Code/#paralax-boppin) · [Download the MP4](https://skiltonusa.github.io/Amiga-Demo-Groups-Archival-Code/paralax-boppin.mp4)
 
 ## View it
 

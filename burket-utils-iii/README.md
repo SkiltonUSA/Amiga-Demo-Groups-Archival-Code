@@ -10,7 +10,7 @@ You can also run `HERR` from AmigaDOS. The optional macOS launcher uses FS-UAE a
 
 ## Source and provenance
 
-The Wolf disk preserved the complete executable. Its original assembly listing has not been located. This 2026 reconstruction uses the [related GenAm 2.08 listing](https://github.com/SkiltonUSA/PARALAX-1990-Intro/blob/main/tdw/TdwIntroMusic.LST) and its [vasm adaptation](https://github.com/SkiltonUSA/PARALAX-1990-Intro/tree/main/tdw/src). The header of that source credits Robert Nagajek in February 1990.
+The Wolf disk preserved the complete executable. Its original assembly listing has not been located. This 2026 reconstruction uses the [related GenAm 2.08 listing](https://github.com/SkiltonUSA/Amiga-Demo-Groups-Archival-Code/blob/main/tdw/TdwIntroMusic.LST) and its [vasm adaptation](https://github.com/SkiltonUSA/Amiga-Demo-Groups-Archival-Code/tree/main/tdw/src). The header of that source credits Robert Nagajek in February 1990.
 
 Restoring the two captions in Text4 and Text5 to BURKET UTILS and III reproduces the HERR program after restoring GenAm's relocation order and Chip RAM flags. All 43,576 bytes match the uncompressed disk executable. This validates the resulting program, including all instructions and data. It cannot establish the exact labels or comments of the lost source.
 

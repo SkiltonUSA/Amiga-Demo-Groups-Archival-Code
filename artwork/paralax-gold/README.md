@@ -1,6 +1,6 @@
 # PARALAX Gold · Wolf of Paralax
 
-[Watch the original intro](https://skiltonusa.github.io/PARALAX-1990-Intro/#paralax-gold) · [Download the MP4](https://skiltonusa.github.io/PARALAX-1990-Intro/paralax-gold.mp4)
+[Watch the original intro](https://skiltonusa.github.io/Amiga-Demo-Groups-Archival-Code/#paralax-gold) · [Download the MP4](https://skiltonusa.github.io/Amiga-Demo-Groups-Archival-Code/paralax-gold.mp4)
 
 ![Wolf’s original gold PARALAX logo, signed and captioned “16 Colours intro picture”](PARALAX_16.png)
 
