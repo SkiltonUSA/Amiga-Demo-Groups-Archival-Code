@@ -1,6 +1,6 @@
 # The Dream Warriors · Burket Utils III
 
-This is the musical intro from the Herr Wolf recovery. The disk program is named `HERR`. Its scroll credits **ROJER RAMJET** and gives the completion date as **3 March 1990**. The kit contains the intro alone. The utilities collection is outside this recovery.
+This is the musical intro recovered from the Wolf disk. The disk program is named `HERR`. Its scroll credits **ROJER RAMJET** and gives the completion date as **3 March 1990**. The kit contains the intro alone. The utilities collection is outside this recovery.
 
 ## Play
 
@@ -10,7 +10,7 @@ You can also run `HERR` from AmigaDOS. The optional macOS launcher uses FS-UAE a
 
 ## Source and provenance
 
-The Herr Wolf disk preserved the complete executable. Its original assembly listing has not been located. This 2026 reconstruction uses the [related GenAm 2.08 listing](https://github.com/SkiltonUSA/PARALAX-1990-Intro/blob/main/tdw/TdwIntroMusic.LST) and its [vasm adaptation](https://github.com/SkiltonUSA/PARALAX-1990-Intro/tree/main/tdw/src). The header of that source credits Robert Nagajek in February 1990.
+The Wolf disk preserved the complete executable. Its original assembly listing has not been located. This 2026 reconstruction uses the [related GenAm 2.08 listing](https://github.com/SkiltonUSA/PARALAX-1990-Intro/blob/main/tdw/TdwIntroMusic.LST) and its [vasm adaptation](https://github.com/SkiltonUSA/PARALAX-1990-Intro/tree/main/tdw/src). The header of that source credits Robert Nagajek in February 1990.
 
 Restoring the two captions in Text4 and Text5 to BURKET UTILS and III reproduces the HERR program after restoring GenAm's relocation order and Chip RAM flags. All 43,576 bytes match the uncompressed disk executable. This validates the resulting program, including all instructions and data. It cannot establish the exact labels or comments of the lost source.
 
