@@ -72,6 +72,14 @@ Robert Nagajek’s silent 1990 intro survives with its original Devpac source, b
 
 [Download bootable ADF](https://skiltonusa.github.io/PARALAX-1990-Intro/TDW-Space-Harrier-II.adf) · [Original assembly](tdw-space-harrier/original/TdwIntro.asm) · [Rebuild instructions](tdw-space-harrier/) · [Source, executable and bootable ADF](https://skiltonusa.github.io/PARALAX-1990-Intro/TDW-Space-Harrier-II.zip)
 
+## [▶ Watch The Dream Warriors · Burket Utils III (3:00)](https://skiltonusa.github.io/PARALAX-1990-Intro/#burket-utils-iii)
+
+[![The Dream Warriors present Burket Utils III with a rainbow scroller over the starfield.](docs/Burket-Utils-III.png)](https://skiltonusa.github.io/PARALAX-1990-Intro/#burket-utils-iii)
+
+The scroll credits Rojer Ramjet and dates the intro to 3 March 1990. The reconstructed assembly reproduces all 43,576 bytes of the recovered `HERR` executable, including the music and all 13 pauses in the message.
+
+[Download bootable ADF](https://skiltonusa.github.io/PARALAX-1990-Intro/Burket-Utils-III.adf) · [Complete source ZIP](https://skiltonusa.github.io/PARALAX-1990-Intro/Burket-Utils-III.zip) · [Read the assembly](burket-utils-iii/src/Burket.asm) · [Original scroll](burket-utils-iii/Scroll.txt) · [Recovery notes](burket-utils-iii/)
+
 ## Source history
 
 Dated 1990, the original PARALAX ASM was recovered in 2026. The source was in the process of being adapted for MYSTIX. Although the code references MYSTIX, it is not proprietary to MYSTIX.
@@ -92,7 +100,7 @@ The disk also supplied six of its seven missing dependencies, including both fon
 
 The recordings use PAL Amiga 500 emulation at 50 fps. The Boppin boot screen, Documentation Disk 1 and the Space Harrier II intro are silent.
 
-**PARALAX Gold, the PARALAX menu, MYSTIX Gold and the Space Harrier II intro** each have a separate 880 KiB ADF. Boot one in DF0 on a PAL A500 with Kickstart 1.3, 1 MiB Chip RAM and 512 KiB slow RAM. Left-click to exit a standalone intro.
+**PARALAX Gold, the PARALAX menu, MYSTIX Gold, Burket Utils III and the Space Harrier II intro** each have a separate 880 KiB ADF. Boot one in DF0 on a PAL A500 with Kickstart 1.3, 1 MiB Chip RAM and 512 KiB slow RAM. Left-click to exit a standalone intro.
 
 **Menu controls** — Move the mouse up or use the up arrow to reach later entries. Left-click or press Return to open a picture. Right-click or press Space on the first entry to launch Gold. Reset the emulator to select again.
 

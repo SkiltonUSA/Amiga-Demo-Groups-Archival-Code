@@ -41,3 +41,9 @@ tdw-space-harrier/TDW binary
 tdw-space-harrier/*.adf binary
 tdw-space-harrier/S/startup-sequence text eol=lf
 docs/*.adf binary
+burket-utils-iii/**/*.asm -text -whitespace
+burket-utils-iii/src/data/* binary
+burket-utils-iii/Scroll.txt -text -whitespace
+burket-utils-iii/HERR binary
+burket-utils-iii/*.adf binary
+burket-utils-iii/S/startup-sequence text eol=lf
