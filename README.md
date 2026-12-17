@@ -56,6 +56,14 @@ The walkthrough scrolls through all 27 titles, from Cabal to Zombie. The reconst
 
 [Download the MP4](https://skiltonusa.github.io/PARALAX-1990-Intro/tdw-documentation.mp4) · [Get the bootable ADF, ASM and assets](https://skiltonusa.github.io/PARALAX-1990-Intro/TDW-Documentation-Source.zip) · [Read the recovery notes](tdw-documentation/)
 
+## [▶ Watch The Dream Warriors · Intro 1 (0:30)](https://skiltonusa.github.io/PARALAX-1990-Intro/#tdw-intro-1)
+
+[![The green Dream Warriors logo over a starfield and the Western Australia scroll.](docs/tdw-intro-1.png)](https://skiltonusa.github.io/PARALAX-1990-Intro/#tdw-intro-1)
+
+The video shows the 2026 Western Australia edit. The recovery preserves the original “BLAH” scroll and a byte-exact rebuild of the disk executable.
+
+[Download the MP4](https://skiltonusa.github.io/PARALAX-1990-Intro/tdw-intro-1.mp4) · [Western Australia ZIP](docs/TDW-Intro-1-Western-Australia.zip) · [Original recovery ZIP](docs/TDW-Intro-1-Recovery.zip) · [Source and recovery notes](tdw-intro-1/)
+
 ## Source history
 
 Dated 1990, the original PARALAX ASM was recovered in 2026. The source was in the process of being adapted for MYSTIX. Although the code references MYSTIX, it is not proprietary to MYSTIX.

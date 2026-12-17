@@ -18,3 +18,6 @@
 # Only the rebuilt boot screens on empty OFS volumes.
 !/tdw-documentation/TDW-Documentation.adf
 !/paralax-boppin/Ramjet92.adf
+# TDW Intro 1 playback disks rebuilt from the archived sources.
+!/tdw-intro-1/Recovery/TDW-Intro-1.adf
+!/tdw-intro-1/Western-Australia/TDW-Intro-1.adf
