@@ -6,7 +6,7 @@
 
 Recorded from `intro1` on the original PARALAX GFX Demo Disk. Code by Roger Ramjet, graphics by Wolf, music by Orpheus of D-Mob and scroll text by Pink Panther.
 
-[Download the MP4](https://skiltonusa.github.io/PARALAX-1990-Intro/paralax-gold.mp4) · [Download the executable, ASM and assets](https://skiltonusa.github.io/PARALAX-1990-Intro/PARALAX-Gold.zip) · [Read the disassembly](paralax-gold/src/Gold.asm) · [Original logo artwork and extracted bitmap](artwork/paralax-gold/)
+[Download bootable ADF](https://skiltonusa.github.io/PARALAX-1990-Intro/PARALAX-Gold.adf) · [Download the MP4](https://skiltonusa.github.io/PARALAX-1990-Intro/paralax-gold.mp4) · [Download the executable, ASM and assets](https://skiltonusa.github.io/PARALAX-1990-Intro/PARALAX-Gold.zip) · [Read the disassembly](paralax-gold/src/Gold.asm) · [Original logo artwork and extracted bitmap](artwork/paralax-gold/)
 
 ## [▶ Watch PARALAX · Boppin boot screen 1992 (1:00)](https://skiltonusa.github.io/PARALAX-1990-Intro/#paralax-boppin)
 
@@ -22,7 +22,7 @@ Roger Ramjet fitted the vector logo, text and drawing code into the first 1,024 
 
 The tour opens all ten entries, including the greetings hidden on two blank lines. It returns to the first entry at 2:30 and opens the Gold intro at 2:38. We cut repeated disk loads and resets and added the Gold soundtrack to the silent menu.
 
-[Download the MP4 with 12 chapters](https://skiltonusa.github.io/PARALAX-1990-Intro/paralax-menu.mp4)
+[Download interactive menu ADF](https://skiltonusa.github.io/PARALAX-1990-Intro/PARALAX-Menu.adf) · [Download the MP4 with 12 chapters](https://skiltonusa.github.io/PARALAX-1990-Intro/paralax-menu.mp4)
 
 ## [▶ Watch the PARALAX 1990 Intro restoration (3:00)](https://skiltonusa.github.io/PARALAX-1990-Intro/)
 
@@ -92,7 +92,11 @@ The disk also supplied six of its seven missing dependencies, including both fon
 
 The recordings use PAL Amiga 500 emulation at 50 fps. The Boppin boot screen, Documentation Disk 1 and the Space Harrier II intro are silent.
 
-**MYSTIX Gold and Space Harrier II** each have a standalone 880 KiB floppy image. Insert either ADF in DF0 and boot a PAL A500 with Kickstart 1.3, 1 MiB Chip RAM and 512 KiB slow RAM. Left-click to return to AmigaDOS.
+**PARALAX Gold, the PARALAX menu, MYSTIX Gold and the Space Harrier II intro** each have a separate 880 KiB ADF. Boot one in DF0 on a PAL A500 with Kickstart 1.3, 1 MiB Chip RAM and 512 KiB slow RAM. Left-click to exit a standalone intro.
+
+**Menu controls** — Move the mouse up or use the up arrow to reach later entries. Left-click or press Return to open a picture. Right-click or press Space on the first entry to launch Gold. Reset the emulator to select again.
+
+**Keep the menu disk write-protected.** The playback copy preserves the original loader and menu in sectors 0–41, plus 14 files for displaying the pictures and playing Gold. Other files from the source floppy are omitted. A standard OFS checker can flag sectors 2–41 as allocated without a file. They hold the menu, so leave those sectors reserved.
 
 For **Boppin** and **Documentation Disk 1**, insert the extracted ADF in DF0 and boot with your own Kickstart 1.3 ROM. Left-click to leave the Boppin screen. On Documentation Disk 1, browse with the mouse or arrow keys. After a selection fades out, reset the emulator to return to the menu.
 
