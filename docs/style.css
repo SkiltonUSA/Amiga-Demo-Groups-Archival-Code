@@ -28,7 +28,7 @@ nav {
   align-self: center; display: flex; margin-top: 24px; padding: 4px;
   border: 1px solid var(--rule); border-radius: 10px; background: #080c16;
 }
-nav a { font-size: 14px; padding: 10px clamp(9px,1vw,15px); white-space: nowrap; color: #bdc4d6; border-radius: 6px }
+nav a { font-size: 14px; padding: 10px clamp(9px,1vw,12px); white-space: nowrap; color: #bdc4d6; border-radius: 6px }
 nav a[aria-current="true"] { color: #0b1020; background: var(--ice) }
 nav a[href="#paralax-gold"][aria-current="true"] { background: #ffbf60 }
 article[data-edition="paralax-gold"] { --ice: #ffbf60 }
@@ -89,13 +89,14 @@ nav a[href="#paralax-boppin"][aria-current="true"] { background: #ff9ce9 }
 article[data-edition="paralax-boppin"] { --ice: #ff9ce9 }
 nav a[href="#tdw-intro-1"][aria-current="true"] { background: #67f18c }
 article[data-edition="tdw-intro-1"] { --ice: #67f18c }
-@media (max-width: 1250px) {
-  nav { display: grid; grid-template-columns: repeat(3, 1fr); text-align: center }
+nav a[href="#space-harrier"][aria-current="true"] { background: #d9a5ff }
+article[data-edition="space-harrier"] { --ice: #d9a5ff }
+@media (max-width: 1440px) {
+  nav { display: grid; grid-template-columns: repeat(5, 1fr); text-align: center }
   nav a { font-size: 14px; padding: 10px 12px }
 }
-@media (max-width: 700px) {
+@media (max-width: 900px) {
   nav { display: grid; grid-template-columns: repeat(2, 1fr); width: 100% }
   nav a { font-size: 13px }
-  nav a:last-child { grid-column: 1 / -1 }
   .primary { font-size: 14px; padding: 12px }
 }

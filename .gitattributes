@@ -35,3 +35,8 @@ tdw-intro-1/*/*.adf binary
 tdw-intro-1/*/Programs/* binary
 tdw-intro-1/*/Source/TDW1.partial.S -text -whitespace
 tdw-intro-1/*/Source/TDW1-vasm.asm -text -whitespace
+tdw-space-harrier/**/*.asm -text -whitespace
+tdw-space-harrier/src/data/* binary
+tdw-space-harrier/TDW binary
+tdw-space-harrier/*.adf binary
+tdw-space-harrier/S/startup-sequence text eol=lf

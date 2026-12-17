@@ -64,6 +64,14 @@ The video shows the 2026 Western Australia edit. The recovery preserves the orig
 
 [Download the MP4](https://skiltonusa.github.io/PARALAX-1990-Intro/tdw-intro-1.mp4) · [Western Australia ZIP](docs/TDW-Intro-1-Western-Australia.zip) · [Original recovery ZIP](docs/TDW-Intro-1-Recovery.zip) · [Source and recovery notes](tdw-intro-1/)
 
+## [▶ Watch The Dream Warriors · Space Harrier II intro (3:00)](https://skiltonusa.github.io/PARALAX-1990-Intro/#space-harrier)
+
+[![The Dream Warriors present Space Harrier II above a reflected scroller.](docs/space-harrier.png)](https://skiltonusa.github.io/PARALAX-1990-Intro/#space-harrier)
+
+Robert Nagajek’s silent 1990 intro survives with its original Devpac source, both fonts and the PRESENTS logo. The rebuilt executable matches all 17,456 bytes of the disk copy. The game is outside this archive.
+
+[Original assembly](tdw-space-harrier/original/TdwIntro.asm) · [Rebuild instructions](tdw-space-harrier/) · [Source, executable and bootable ADF](https://skiltonusa.github.io/PARALAX-1990-Intro/TDW-Space-Harrier-II.zip)
+
 ## Source history
 
 Dated 1990, the original PARALAX ASM was recovered in 2026. The source was in the process of being adapted for MYSTIX. Although the code references MYSTIX, it is not proprietary to MYSTIX.
