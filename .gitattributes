@@ -40,3 +40,4 @@ tdw-space-harrier/src/data/* binary
 tdw-space-harrier/TDW binary
 tdw-space-harrier/*.adf binary
 tdw-space-harrier/S/startup-sequence text eol=lf
+docs/*.adf binary

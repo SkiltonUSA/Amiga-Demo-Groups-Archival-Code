@@ -34,7 +34,7 @@ The tour opens all ten entries, including the greetings hidden on two blank line
 
 [![Gold MYSTIX sign with a rippling reflection beneath the MYSTIX credits.](docs/mystix.png)](https://skiltonusa.github.io/PARALAX-1990-Intro/#mystix)
 
-[Download the MP4](https://skiltonusa.github.io/PARALAX-1990-Intro/mystix.mp4?v=gold-scroll) · [Get the Amiga archive](https://skiltonusa.github.io/PARALAX-1990-Intro/MYSTIX.lha?v=gold-scroll) · [Source and assets](https://skiltonusa.github.io/PARALAX-1990-Intro/MYSTIX-Gold-Source.zip)
+[Download bootable ADF](https://skiltonusa.github.io/PARALAX-1990-Intro/MYSTIX-Gold.adf) · [Download the MP4](https://skiltonusa.github.io/PARALAX-1990-Intro/mystix.mp4?v=gold-scroll) · [Get the Amiga archive](https://skiltonusa.github.io/PARALAX-1990-Intro/MYSTIX.lha?v=gold-scroll) · [Source and assets](https://skiltonusa.github.io/PARALAX-1990-Intro/MYSTIX-Gold-Source.zip)
 
 ## [▶ Watch The Dream Warriors · Another W.A. Import (3:00)](https://skiltonusa.github.io/PARALAX-1990-Intro/#tdw)
 
@@ -70,7 +70,7 @@ The video shows the 2026 Western Australia edit. The recovery preserves the orig
 
 Robert Nagajek’s silent 1990 intro survives with its original Devpac source, both fonts and the PRESENTS logo. The rebuilt executable matches all 17,456 bytes of the disk copy. The game is outside this archive.
 
-[Original assembly](tdw-space-harrier/original/TdwIntro.asm) · [Rebuild instructions](tdw-space-harrier/) · [Source, executable and bootable ADF](https://skiltonusa.github.io/PARALAX-1990-Intro/TDW-Space-Harrier-II.zip)
+[Download bootable ADF](https://skiltonusa.github.io/PARALAX-1990-Intro/TDW-Space-Harrier-II.adf) · [Original assembly](tdw-space-harrier/original/TdwIntro.asm) · [Rebuild instructions](tdw-space-harrier/) · [Source, executable and bootable ADF](https://skiltonusa.github.io/PARALAX-1990-Intro/TDW-Space-Harrier-II.zip)
 
 ## Source history
 
@@ -90,7 +90,9 @@ The disk also supplied six of its seven missing dependencies, including both fon
 
 [The Dream Warriors · Demo 1990](warhammer/) survives as the original packed `tdw-m2` executable. The scroll credits Warhammer for the arrangement and thanks TST for the code. The 2026 disassembly and extracted assets rebuild the full executable byte for byte.
 
-All eight recordings use PAL Amiga 500 emulation at 1440 × 1080, 50 fps. The Boppin boot screen and Documentation Disk 1 are silent. The other six have stereo audio.
+The recordings use PAL Amiga 500 emulation at 50 fps. The Boppin boot screen, Documentation Disk 1 and the Space Harrier II intro are silent.
+
+**MYSTIX Gold and Space Harrier II** each have a standalone 880 KiB floppy image. Insert either ADF in DF0 and boot a PAL A500 with Kickstart 1.3, 1 MiB Chip RAM and 512 KiB slow RAM. Left-click to return to AmigaDOS.
 
 For **Boppin** and **Documentation Disk 1**, insert the extracted ADF in DF0 and boot with your own Kickstart 1.3 ROM. Left-click to leave the Boppin screen. On Documentation Disk 1, browse with the mouse or arrow keys. After a selection fades out, reset the emulator to return to the menu.
 
