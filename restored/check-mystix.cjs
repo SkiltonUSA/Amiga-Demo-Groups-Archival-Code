@@ -33,3 +33,17 @@ assert.equal(opaque, 16340)
 for (let y = 67; y < 70; y++)
   for (let x = 0; x < 352; x++) assert.equal(pen(x,y), 0)
 console.log('Verified centred MYSTIX sign, clear gap and mirrored fade')
+
+const message = 'Imported by Mystix, graphics by Tarquinn, code by Rojet Ramject and WarHammer.... greeting to all.  This is a place holder Text'
+const program = readFileSync('MystixGold')
+const font = readFileSync('mystix-font.bin')
+assert(program.includes(font))
+assert(program.includes(Buffer.from(message + ' '.repeat(18) + '\xff', 'latin1')))
+assert(!program.includes('IMPORTED BY PARALAX'))
+for (const char of new Set(message)) {
+  const n = char.charCodeAt(0) - 32
+  const offset = Math.floor(n / 20) * 640 + (n % 20) * 2
+  const ink = Array.from({length: 16}, (_, y) => font.readUInt16BE(offset + y * 40))
+  assert.equal(ink.some(Boolean), char !== ' ', 'Unexpected glyph for ' + char)
+}
+console.log('Verified the MYSTIX scroll, glyphs and loop marker')

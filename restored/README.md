@@ -50,7 +50,13 @@ palette in the three blank lines below the sign. A 64-frame cycle shifts
 the reflected rows by one pixel either side of centre. The sign stays
 still while the red wave passes in front and the blue wave behind it.
 
-This 2026 variation retains the PARALAX scroll text and soundtrack.
+The MYSTIX edition has a separate mixed-case font and message. Its
+four-channel soundtrack is unchanged. The scroll reads
+
+> Imported by Mystix, graphics by Tarquinn, code by Rojet Ramject and WarHammer.... greeting to all.  This is a place holder Text
+
+[Download the MYSTIX source and assets](../docs/MYSTIX-Gold-Source.zip).
+
 [Watch both captures](https://skiltonusa.github.io/PARALAX-1990-Intro/#mystix).
 
 ## Soundtrack
@@ -103,7 +109,7 @@ The seven missing referenced files are:
   before trying it on modern or valuable hardware.
 - Robert Nagajek, aka Roger Ramjet, wrote the original assembly.
   This edition uses PARALAX in both titles and the import
-  line. The final scroll reads `INTRO CODED BY ROGER RAMJET 90.   GRAPHICS BY TARQUIN`.
+  line. The PARALAX scroll reads `INTRO CODED BY ROGER RAMJET 90.   GRAPHICS BY TARQUIN`.
 
 ## Build
 

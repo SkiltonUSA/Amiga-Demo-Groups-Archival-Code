@@ -22,7 +22,7 @@ logo:
 	node logo.cjs "$(PNG)"
 
 clean:
-	rm -f Mystix1 Mystix1.o MystixGold MystixGold.o mystix.bin
+	rm -f Mystix1 Mystix1.o MystixGold MystixGold.o mystix.bin mystix-font.bin
 
 .PHONY: mystix
 mystix: MystixGold
@@ -32,8 +32,11 @@ mystix: MystixGold
 MystixGold: MystixGold.o
 	$(VLINK) -b amigahunk -kick1 -s -o $@ $<
 
-MystixGold.o: Mystix1-recovered.asm compat.i medina.i medina.mod recovery-fonts.bin mystix.bin
+MystixGold.o: Mystix1-recovered.asm compat.i medina.i medina.mod mystix-font.bin mystix.bin
 	$(VASM) -DMYSTIX_GOLD=1 -m68000 -Fhunk -nosym -I. -o $@ Mystix1-recovered.asm
+
+mystix-font.bin: fonts.cjs
+	node fonts.cjs mystix
 
 mystix.bin: mystix-logo.cjs ../artwork/Mystix.pic1
 	node mystix-logo.cjs ../artwork/Mystix.pic1

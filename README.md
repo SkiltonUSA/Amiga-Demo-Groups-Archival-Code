@@ -32,9 +32,9 @@ The tour opens all ten entries, including the greetings hidden on two blank line
 
 ## [▶ Watch MYSTIX Gold (3:00)](https://skiltonusa.github.io/PARALAX-1990-Intro/#mystix)
 
-[![Gold MYSTIX sign with a rippling reflection beneath the PARALAX greetings.](docs/mystix.png)](https://skiltonusa.github.io/PARALAX-1990-Intro/#mystix)
+[![Gold MYSTIX sign with a rippling reflection beneath the MYSTIX credits.](docs/mystix.png)](https://skiltonusa.github.io/PARALAX-1990-Intro/#mystix)
 
-[Download the MP4](https://skiltonusa.github.io/PARALAX-1990-Intro/mystix.mp4) · [Get the Amiga archive](https://skiltonusa.github.io/PARALAX-1990-Intro/MYSTIX.lha)
+[Download the MP4](https://skiltonusa.github.io/PARALAX-1990-Intro/mystix.mp4?v=gold-scroll) · [Get the Amiga archive](https://skiltonusa.github.io/PARALAX-1990-Intro/MYSTIX.lha?v=gold-scroll) · [Source and assets](https://skiltonusa.github.io/PARALAX-1990-Intro/MYSTIX-Gold-Source.zip)
 
 ## [▶ Watch The Dream Warriors · Another W.A. Import (3:00)](https://skiltonusa.github.io/PARALAX-1990-Intro/#tdw)
 
@@ -73,7 +73,7 @@ Dated 1990, the original PARALAX ASM was recovered in 2026. The source was in th
 | [Original · 1990](original/Mystix1.asm) | The unmodified assembly listing is credited to **Robert Nagajek**, aka **Roger Ramjet**. Seven referenced files were missing, including the original *Funky Cold Medina* riff, graphics and fonts. |
 | [PARALAX Gold · GFX Demo Disk](paralax-gold/) | The reconstructed 68000 intro and overlay loader rebuild the original 103,180-byte `intro1` exactly. Includes Wolf’s logo, the font, the scroll and the four-channel `orpheus44` module. |
 | [Restored · 2026](restored/) | A PAL build with updated credits, Tarquin’s PARALAX artwork, replacement lettering and a four-channel player for the supplied *Funky Cold Medina* MOD. The original `alanta.mod` remains missing. |
-| [MYSTIX Gold · 2026](artwork/Mystix.pic1) | Early proposed MYSTIX intro based on the original PARALAX intro code. The original graphics and code were never released. The PARALAX scroll text and music are unchanged for archival purposes. |
+| [MYSTIX Gold · 2026](artwork/Mystix.pic1) | Early proposed MYSTIX intro based on the original PARALAX intro code. The original graphics and code were never released. The 2026 restoration adds a mixed-case MYSTIX scroll and retains the four-channel soundtrack. |
 
 The [Dream Warriors recovery](tdw/README.txt) preserves a separate 1990 intro credited to Robert Nagajek.
 The [GenAm listing](tdw/TdwIntroMusic.LST) and recovered disk assets allowed us to rebuild the animation with its original `mod.riff.wt` music.

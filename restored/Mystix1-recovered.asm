@@ -586,7 +586,11 @@ LogoEnd:
             endc
 
 ; The surviving sine scroller uses 16x16 replacement letters.
+            ifd         MYSTIX_GOLD
+Font        incbin      "mystix-font.bin"
+            else
 Font        incbin      "recovery-fonts.bin",0,3200
+            endc
 
 			even
 
@@ -615,6 +619,11 @@ PauseValue	ds.w		1
 
 ; the scrolly text goes here ...
 
+            ifd         MYSTIX_GOLD
+ScrollText  dc.b        'Imported by Mystix, graphics by Tarquinn, code by Rojet Ramject and WarHammer....'
+            dc.b        ' greeting to all.  This is a place holder Text'
+            dc.b        '                  '
+            else
 ScrollText	dc.b		' P A R A L A X      P A R A L A X '
 			dc.b		' IMPORTED BY PARALAX  WESTERN  AUSTRALIA   GREETS'
 			dc.b		' TO ALL OUR FANS AND CONTACTS HERE AND OVER SEAS'
@@ -634,6 +643,8 @@ ScrollText	dc.b		' P A R A L A X      P A R A L A X '
 			
 			
 			
+            endc
+
 ; the 255 ends the text, so don't get rid of it!
 
 			dc.b		255

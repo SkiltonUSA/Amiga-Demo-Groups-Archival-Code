@@ -11,12 +11,27 @@ const letters = {
   Y:'11110a04040404', Z:'1f01020408101f', '.':'00000000000606',
   0:'0e11131519110e', 8:'0e11110e11110e', 9:'0e11110f01010e'
 }
+// MYSTIX uses the empty ASCII slots of the 16x16 font. Leave PARALAX intact.
+const mystix = process.argv[2] === 'mystix'
+if (mystix) Object.assign(letters, {
+  ',':'00000000000604',
+  a:'00000e010f110f', b:'10101e1111111e', c:'00000f1010100f',
+  d:'01010f1111110f', e:'00000e111f100e', f:'0609081c080808',
+  g:'00000f110f010e', h:'10101e11111111', i:'04000c0404040e',
+  j:'0200060202120c', k:'10101214181412', l:'0c04040404040e',
+  m:'00001a15151515', n:'00001e11111111', o:'00000e1111110e',
+  p:'00001e111e1010', q:'00000f110f0101', r:'00001619101010',
+  s:'00000f100e011e', t:'00081c08080906', u:'0000111111110f',
+  v:'00001111110a04', w:'0000111115150a', x:'0000110a040a11',
+  y:'000011110f010e', z:'00001f0204081f'
+})
 // Both font tables use 40 bytes per row and start at ASCII space.
-const data = Buffer.alloc(3200 + 8960)
+const data = Buffer.alloc(mystix ? 3200 : 3200 + 8960)
 for (const [letter, hex] of Object.entries(letters)) {
   const n = letter.charCodeAt(0) - 32
   const rows = Buffer.from(hex, 'hex')
   for (const [base, cols, width, height, sx, sy] of [[0,20,16,16,3,2],[3200,13,24,28,4,4]]) {
+    if (base >= data.length) continue
     const start = base + Math.floor(n / cols) * height * 40 + (n % cols) * width / 8
     for (let y = 0; y < height; y++) {
       const row = rows[Math.floor((y - (height - 7 * sy) / 2) / sy)] || 0
@@ -28,4 +43,4 @@ for (const [letter, hex] of Object.entries(letters)) {
     }
   }
 }
-require('node:fs').writeFileSync('recovery-fonts.bin', data)
+require('node:fs').writeFileSync(mystix ? 'mystix-font.bin' : 'recovery-fonts.bin', data)
